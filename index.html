@@ -854,7 +854,9 @@ function analyze(S){
   S.johuEl=GAN_EL[S.johu[0]];
   S.extremeSeason=[5,6,7,11,0,1].includes(mb);
 }
-function johuBonus(S,e){const W=[1,.6,.35,.2];const seen=[];let v=0;S.johu.forEach(s=>{const el=GAN_EL[s];if(!seen.includes(el)){if(el===e)v=W[seen.length]||.2;seen.push(el)}});return v*(S.extremeSeason?1.5:.8)}
+// 조후 가점은 다섯 기운 평균을 빼서 쓴다: 한여름·한겨울생이라고 운 전체가 후해지지 않게, 어떤 기운이 더 반가운지만 남긴다
+function johuBonus(S,e){if(!S._jb){const r=[0,1,2,3,4].map(x=>johuRaw(S,x)),m=r.reduce((a,b)=>a+b,0)/5;S._jb=r.map(v=>v-m)}return S._jb[e]}
+function johuRaw(S,e){const W=[1,.6,.35,.2];const seen=[];let v=0;S.johu.forEach(s=>{const el=GAN_EL[s];if(!seen.includes(el)){if(el===e)v=W[seen.length]||.2;seen.push(el)}});return v*(S.extremeSeason?1.5:.8)}
 function elFavor(S,e){const R=S.yong.role[e];return {용신:2,희신:1,한신:0,구신:-1,기신:-2}[R]+johuBonus(S,e)}
 // 지지: 지장간 비율로 보고, 원국과 삼합·반합·방합이 되면 합화 기운을 섞는다
 function brFavor(S,b){let v=0;for(const [s,d] of JJG[b])v+=elFavor(S,GAN_EL[s])*d/30;
@@ -867,7 +869,7 @@ function brFavor(S,b){let v=0;for(const [s,d] of JJG[b])v+=elFavor(S,GAN_EL[s])*
   return v}
 function luckNum(S,s,b){return elFavor(S,GAN_EL[s])*0.8+brFavor(S,b)*1.2}
 // 문턱: 무작위 표본 대운 점수의 상위 30%=좋음, 하위 30%=조심 (낙관 쏠림 방지)
-function luckFavor(S,s,b){const v=luckNum(S,s,b);return v>=1.87?['g','좋음']:v<=-0.24?['b','조심']:['m','보통']}
+function luckFavor(S,s,b){const v=luckNum(S,s,b);return v>=1.09?['g','좋음']:v<=-0.98?['b','조심']:['m','보통']}
 
 
 
@@ -910,7 +912,7 @@ function deukCheck(S){const dmEl=GAN_EL[S.dm];const help=b=>JJG[b].reduce((x,[s,
 
 /* ================= 인생 그래프 (재미용) ================= */
 function favorNum(S,s,b){return luckNum(S,s,b)}
-const BIZ_M=0.926,BIZ_SD=0.675,BIZ_K=0.815;
+const BIZ_M=0.926,BIZ_SD=0.675,BIZ_K=1.055;
 function bizOf(S,W){const X=structOf(S),t=S.tgCount,r=S.ratio,st=X.st;const why=[];let x=0;
   x+=2*X.sh(2);if(t['편재']>0){x+=st('편재')?.6:.3;why.push(st('편재')?'천간에 뜬 편재(크게 굴리는 돈)':'원국의 편재(크게 굴리는 돈)')}
   if(X.ok.sss){x+=.5;why.push('재를 낳는 식상(식상생재)')}
@@ -957,7 +959,7 @@ function lifeCurve(S){
   const hardest=[...Dv].sort((a,b)=>b.diff-a.diff).slice(0,12);const hD={};hardest.forEach(o=>{hD[o.dai]=(hD[o.dai]||0)+1});
   const hardDai=+Object.entries(hD).sort((a,b)=>b[1]-a[1])[0][0];
   const topYears=[...work].sort((a,b)=>b.wealth-a.wealth).slice(0,3).map(o=>o.year).sort();
-  const level=DA<32.2?['이지',1]:DA<40.8?['노멀',2]:DA<48.8?['하드',3]:DA<57.5?['베리 하드',4]:['헬',5];
+  const level=DA<43.7?['이지',1]:DA<51.7?['노멀',2]:DA<59.2?['하드',3]:DA<66.9?['베리 하드',4]:['헬',5];
   // ── 세 갈래: 25~64세 대운별 재물 평균의 폭으로 잘 풀림·안 풀림을 잡는다
   const r1=x=>Math.round(x*10)/10;const dg={};work.forEach(o=>{(dg[o.dai]=dg[o.dai]||[]).push(o.wealth)});
   const dav=Object.entries(dg).filter(([k,a])=>a.length>=4).map(([k,a])=>({d:+k,v:a.reduce((x,y)=>x+y,0)/a.length}));
@@ -1065,10 +1067,10 @@ function P_(w,a,b){if(!HJ_READ['甲']){[...GAN].forEach((c,i)=>HJ_READ[c]=GANK[i
   const code=c.charCodeAt(0);if(!(code>=0xAC00&&code<=0xD7A3))return b;const jong=(code-0xAC00)%28;if(!jong)return b;if(a==='으로'&&jong===8)return b;return a}
 function jo(w,a,b){return w+P_(w,a,b)}
 function elPill(e){return `<span class="pill ${ELC[e]}">${ELH[e]} ${ELK[e]}</span>`}
-const DAQ=[14.83,26,28.84,30.75,32.21,33.68,35.03,36.28,37.46,38.55,39.72,40.84,42,43.25,44.48,45.62,47.17,48.81,51.11,54.5,64.78],
- MOQ=[3.3, 8.7, 10.4, 11.7, 12.7, 13.6, 14.5, 15.4, 16.2, 17.2, 18.2, 19.3, 20.4, 21.7, 23.2, 24.9, 27, 30.1, 35.1, 44.2, 111.2],
+const DAQ=[29.74, 38.23, 40.46, 42.26, 43.69, 44.91, 46.21, 47.32, 48.5, 49.63, 50.7, 51.7, 52.77, 53.85, 55, 56.22, 57.48, 59.22, 61.43, 64.3, 73.1],
+ MOQ=[4.3, 8.4, 10.1, 11.4, 12.5, 13.5, 14.4, 15.4, 16.4, 17.3, 18.3, 19.4, 20.6, 21.9, 23.6, 25.5, 27.7, 30.8, 36.1, 45.7, 128.7],
  GHQ=[32,49,53,55,57,59,60,62,63,64,66,67,68,69,71,72,74,76,78,82,99],TIER_PCT=[3,10,26,29,20,9,3,0];
-const MONEY_K=8.49,BOWL_T=[10.4, 14.5, 21.9, 35.1];
+const MONEY_K=12.051,BOWL_T=[10.1, 14.4, 22.3, 36.1];
 function qPct(Q,x){if(x<=Q[0])return 0;if(x>=Q[20])return 100;for(let i=1;i<21;i++)if(x<=Q[i])return Math.round((i-1+(x-Q[i-1])/((Q[i]-Q[i-1])||1))*5);return 100}
 function grpEl(S,g){return mod(GAN_EL[S.dm]+g,5)}
 
@@ -1924,12 +1926,12 @@ function bothTags(S){const Z=zwOf(S);const tot=S.grpScore.reduce((a,b)=>a+b,0);c
   const sj=[...new Set([...DM_TAG[S.dm],GRP_TAG[g]])];const zw=[...new Set(zwMain(Z,0).flatMap(n=>ZW_TX[n].tag))];
   return {sj,zw,g,both:sj.filter(t=>zw.includes(t)),onlyS:sj.filter(t=>!zw.includes(t)),onlyZ:zw.filter(t=>!sj.includes(t))}}
 function bothCmp(S){const Z=zwOf(S),L=S.life||lifeCurve(S);S.life=L;const RK=rankOf(S,L),X=spouseOf(S),ZR=zwRankOf(S);
-  const roleP={용신:90,희신:70,한신:50,구신:30,기신:15}[X.role];
+  const roleP=Math.max(1,spouseDeok(S).pct);
   const zp=k=>qPct(ZWQ,zwScore(Z,Z.pal[k].b));
   const rows=[
     {k:'재물',saju:qPct(MOQ,L.money),sajuTx:`평생 벌 돈 약 ${fmtEok(L.money)}`,zw:zp(4),zwTx:`재백궁 ${zwPalLine(Z,4)}`},
     {k:'일',saju:Math.max(1,qPct(SCQ,RK.sc)),sajuTx:`${RK.P.name} 길, 평범하면 ${RK.Mv.ds}단 ${RK.P.ladder[RK.mid-1]}`,zw:ZR.pm,zwTx:`${ZR.P.name} 길, 평범하면 ${ZR.Mv.ds}단 ${ZR.P.ladder[ZR.mid-1]}`},
-    {k:'배우자',saju:roleP,sajuTx:`배우자 별이 ${X.role}`,zw:zp(2),zwTx:`부처궁 ${zwPalLine(Z,2)}`},
+    {k:'배우자',saju:roleP,sajuTx:`배우자 별 ${X.role} · 배우자 자리 ${spouseDeok(S).dRole}`,zw:zp(2),zwTx:`부처궁 ${zwPalLine(Z,2)}`},
     {k:'그릇',saju:Math.round(Math.min(99,Math.max(1,(S.ratio-.15)/.7*100))),sajuTx:`${S.strength}, 돕는 기운 ${Math.round(S.ratio*100)}%`,zw:zp(0),zwTx:`명궁 ${zwPalLine(Z,0)}`}];
   rows.forEach(r=>{r.v=r.saju>=60&&r.zw>=60?'둘 다 강하다':r.saju<=40&&r.zw<=40?'둘 다 약하다':Math.abs(r.saju-r.zw)>=35?'두 법이 엇갈린다':'둘 다 중간이다';r.agree=!/엇갈/.test(r.v)});
   const decs=zwDecades(Z).filter(d=>d.age[0]<=80);const zb=decs.slice().sort((a,b)=>b.score-a.score)[0];const sb=S.daeun[L.bestDai];
@@ -2012,7 +2014,7 @@ function bothPages(S,sea){const Z=zwOf(S),C=bothCmp(S);const out=[];const add=(c
    add('일 · 자미두수의 사다리',{sea,el:4},[`자미두수로 본 사다리다. 평범하면 <b>${C.ZR.Mv.ds}단</b>, 잘 풀리면 ${C.ZR.Hv.ds}단, 안 풀리면 ${C.ZR.Lv.ds}단이다.`,Math.abs(C.RK.Mv.d-C.ZR.Mv.d)<1?'평범할 때 자리는 두 법이 거의 같은 높이를 가리킨다.':`평범할 때 자리가 두 법에서 ${Math.abs(C.RK.Mv.d-C.ZR.Mv.d).toFixed(1)}단 차이 난다. 그 사이 어딘가로 보면 된다.`],{block:'zwrank'})}
   // 9장 배우자
   {const r=R('배우자'),X=spouseOf(S),ZX=zwSpouse(S),nm=X.male?'아내':'남편';
-    add('인연',{sea,el:grpEl(S,X.male?2:3),fx:'petal'},[`배우자를 보자. 두 법을 놓고 보면 <b>${r.v}</b>.`,`사주: 배우자 별이 ${X.role}이라 ${pct(r.saju)}다.`,`자미두수: 부처궁 ${zwPalLine(Z,2)}, ${pct(r.zw)}다.`],{block:'cmp',cmp:r});
+    add('인연',{sea,el:grpEl(S,X.male?2:3),fx:'petal'},[`배우자를 보자. 두 법을 놓고 보면 <b>${r.v}</b>.`,`사주: 배우자 별이 ${X.role}, 배우자 자리(일지)가 ${spouseDeok(S).dRole}이라 ${pct(r.saju)}다.`,`자미두수: 부처궁 ${zwPalLine(Z,2)}, ${pct(r.zw)}다.`],{block:'cmp',cmp:r});
     const sc=spouseCard(S);const zr=ZX.rows;
     add('인연 · 두 법이 그린 배우자',{sea,el:grpEl(S,X.male?2:3),fx:'petal'},[`니 ${nm} 될 사람을 두 법으로 각각 그렸다. 사주는 배우자 별의 오행으로, 자미두수는 부처궁의 큰 별로 그린다.`,
       `생김새: 사주는 ${sc[0][1]}, 자미두수는 ${zr[0][1]}이다.`,`나이: 사주는 ${sc[3][1]}, 자미두수는 ${zr[3][1]}${P_(zr[3][1],'이다','다')}. 둘 다 민간 통변이라 재미로 들어라.`],{block:'sp2'});
@@ -2280,6 +2282,14 @@ function spouseOf(S){const male=S.inp.gender==='M',dm=S.dm,dmEl=GAN_EL[dm],g=mal
   const role=S.yong.role[el];
   const ss=[...S.ssY,...S.ssD];
   return {male,el,where,dTG,dUns,dEl,age,zheng,pian,role,yeok:ss.includes('역마살'),dohwa:ss.includes('도화살')||ss.includes('년살'),hong:S.spec.flat().includes('홍염살'),POS}}
+/* 배우자 덕: 배우자 별의 쓰임(남=재성, 여=관성)과 배우자 자리(일지)의 쓰임, 일지가 충을 맞았는지를 같이 본다.
+   별 하나로만 보면 남자 쪽에 기신 판정이 몰리는데(재성은 신약 사주의 기신이 되기 쉬움), 일지는 남녀가 같은 자리라 그 쏠림을 덜어 준다 */
+const SPQ=[-2.3,-1.475,-1.325,-1.13,-0.95,-0.855,-0.675,-0.565,-0.45,-0.36,-0.24,-0.08,0,0.135,0.27,0.405,0.495,0.675,0.9,1.15,1.8];
+function spouseDeok(S){if(S._sd)return S._sd;const X=spouseOf(S),rv={용신:2,희신:1,한신:0,구신:-1,기신:-2};const v1=rv[X.role];
+  let dv=0;for(const [s,d] of JJG[S.D.b])dv+=rv[S.yong.role[GAN_EL[s]]]*d/30;const clash=(S.brRel[1]||[]).some(x=>x[0].startsWith('충'));
+  const w1=X.where.length?.45:.25,w2=X.where.length?.45:.65;const v=w1*v1+w2*dv+(clash?-.5:0);const pct=qPct(SPQ,v);
+  const lab=pct>=80?'크다':pct>=60?'있다':pct>=40?'보통':pct>=20?'적은 편':'숙제가 많다';
+  return S._sd={v,pct,lab,v1,dv,clash,dRole:S.yong.role[JI_EL[S.D.b]]}}
 function spouseStory(S){const X=spouseOf(S),L=SP_LOOK,nm=X.male?'아내':'남편',star=X.male?'재성':'관성';
   const p1=[`이번엔 니 ${nm} 될 사람을 그려 보자. 사주에서 ${nm}${P_(nm,'은','는')} 두 군데서 본다. 하나는 ${nm} 별인 <b>${star}</b>, 또 하나는 ${nm} 자리인 <b>일지</b>다.`];
   const lookEl=X.where.length?X.el:X.dEl;
@@ -2297,11 +2307,11 @@ function spouseStory(S){const X=spouseOf(S),L=SP_LOOK,nm=X.male?'아내':'남편
   p2.push(ag+' 나이 얘기는 옛 책에 없는 민간 통변이라 근거가 약하다.');
   const meet=[];if(X.where.some(x=>x.i===2))meet.push('직장이나 학교처럼 늘 다니는 곳');if(X.where.some(x=>x.i===3))meet.push('집안 어른이나 오랜 지인의 소개');if(X.where.some(x=>x.i===0))meet.push('일로 엮인 자리나 늦게 들어간 모임');if(X.yeok)meet.push('여행이나 출장처럼 먼 곳');if(X.dohwa)meet.push('사람 많은 모임');
   if(meet.length)p2.push(`만나는 곳은 ${meet.slice(0,3).join(', ')}일 가능성이 크다.`);
-  p2.push({용신:`${nm} 별이 니 용신이다. 배우자 덕을 크게 보는 사주니라.`,희신:`${nm} 별이 희신이라 곁에 있으면 일이 술술 풀린다.`,한신:`${nm} 별이 보탬도 짐도 아닌 한신이라, 서로 하기 나름이다.`,구신:`${nm} 별이 구신이라 기대는 것보다 각자 서는 게 편한 사이다.`,기신:`${nm} 별이 기신이라 덕보다 숙제가 많은 인연이다. 서로 역할을 나눠 맡으면 탈이 없다.`}[X.role]+` 같은 성별 무작위 3천 명 가운데 ${SP_ROLE_PCT[X.male?'M':'F'][X.role]}%가 이 판정을 받는다. ${X.male?'남자는 재성을':'여자는 관성을'} 배우자 별로 보는 옛 법 때문에 ${X.male?'남자 쪽에 기신 판정이 많이 나온다':'여자 쪽엔 한신 판정이 많이 나온다'}는 점도 알고 보거라.`);
+  p2.push({용신:`${nm} 별이 니 용신이다. 배우자 덕을 크게 보는 사주니라.`,희신:`${nm} 별이 희신이라 곁에 있으면 일이 술술 풀린다.`,한신:`${nm} 별이 보탬도 짐도 아닌 한신이라, 서로 하기 나름이다.`,구신:`${nm} 별이 구신이라 기대는 것보다 각자 서는 게 편한 사이다.`,기신:`${nm} 별이 기신이라 덕보다 숙제가 많은 인연이다. 서로 역할을 나눠 맡으면 탈이 없다.`}[X.role]+(()=>{const D=spouseDeok(S);return ` 별 하나로 끝내지 않고 ${nm} 자리(일지)도 같이 본다. 일지 기운은 니 사주에 ${D.dRole}${D.dv>=.5?'이라 보탬이 되는 자리다':D.dv<=-.5?'이라 짐이 되는 자리다':'이라 보탬도 짐도 크지 않은 자리다'}.${D.clash?' 일지가 충을 맞아 함께 사는 자리가 자주 흔들린다.':''} 둘을 합친 배우자 덕은 <b>${D.lab}</b>, 백 명 가운데 ${D.pct}명을 앞선다. 남자는 재성, 여자는 관성을 배우자 별로 보는 옛 법은 별만 보면 남자 쪽에 기신 판정이 많이 나와서, 남녀가 같은 자리인 일지를 같이 넣어 쏠림을 줄였다.`})());
   return {p1,p2,X}}
 function spouseCard(S){const X=spouseOf(S),lookEl=X.where.length?X.el:X.dEl,nm=X.male?'아내':'남편';
   const age=X.age==null?'크게 안 가림':X.age>=1.2?'연상·나이 차':X.age>=.4?'동갑~조금 위':X.age>-.4?'동갑 언저리':X.age>-1.2?'동갑~조금 아래':'연하';
-  return [['생김새',`${ELK[lookEl]}(${ELH[lookEl]}) 형상 · ${SP_LOOK[lookEl].v}`],['성품',SP_MIND[X.dTG].split('. ')[0].replace(/이다$/,'')],['하는 일',SP_JOB[X.el].replace(/처럼.*$/,'')],['나이',age],['배우자 덕',`${{용신:'크다',희신:'있다',한신:'보통',구신:'적은 편',기신:'숙제가 많다'}[X.role]} (같은 성별 ${SP_ROLE_PCT[X.male?'M':'F'][X.role]}%)`]]}
+  return [['생김새',`${ELK[lookEl]}(${ELH[lookEl]}) 형상 · ${SP_LOOK[lookEl].v}`],['성품',SP_MIND[X.dTG].split('. ')[0].replace(/이다$/,'')],['하는 일',SP_JOB[X.el].replace(/처럼.*$/,'')],['나이',age],['배우자 덕',(()=>{const D=spouseDeok(S);return `${D.lab} (백 명 중 ${D.pct}명을 앞섬)`})()]]}
 function childStory(S){const male=S.inp.gender==='M',gc=S.grpCount;const g=male?3:1;const nm=male?'관성':'식상';
   const o=[`자식은 ${male?'남자에겐 나를 다스리는 관성':'여자에겐 내가 낳는 식상'}${P_(male?'남자에겐 나를 다스리는 관성':'여자에겐 내가 낳는 식상','으로','로')} 본다. 이것도 『연해자평』의 법이니라.`];
   o.push(gc[g]===0?`원국에 ${nm}${P_(nm,'이','가')} 드러나지 않았으니 자식 인연이 늦거나, 낳더라도 서로 제 길을 가는 사이가 되기 쉽다.`:gc[g]>=3?`${nm}${P_(nm,'이','가')} 넉넉하니 자식 복이 있다. 대신 자식 걱정도 그만큼 따라오느니라.`:`${nm}${P_(nm,'이','가')} 적당히 있으니 자식과의 인연은 무난하다.`);
@@ -2323,8 +2333,8 @@ const RANK_PATH={
  org:{name:'조직',lead:'회사나 관청 같은 조직',ladder:['신입·평사원','대리·주임','과장','차장·팀장','부장·실장','상무급 임원','전무·부사장','대표이사·기관장'],old:['심부름하는 사령','아전','고을 현감','군수','목사','관찰사','판서','정승']},
  biz:{name:'사업',lead:'제 장사나 사업',ladder:['남의 가게 일꾼','혼자 꾸리는 장사','번듯한 가게 주인','직원 몇 둔 사장','가게·지점 여럿 둔 사장','직원 수십 명 회사 대표','이름난 중견기업 주인','업계를 쥔 큰 기업가'],old:['봇짐장수','보부상','점포 주인','객주','큰 객주','상단 행수','거상','팔도를 쥔 거상']},
  pro:{name:'전문가',lead:'기술이나 지식으로 서는 전문 분야',ladder:['배우는 견습','실무자','손에 익은 숙련자','팀을 이끄는 선임','이름이 알려진 전문가','손꼽히는 대가','업계·학계의 권위자','그 분야 일인자'],old:['도제','일꾼','장인','도편수','명장','대장인','국수','당대 제일']}};
-const SCQ=[-15.4, 4, 8.65, 11.36, 13.64, 15.49, 17.21, 18.87, 20.45, 22, 23.3, 24.74, 26.17, 27.72, 29.2, 30.79, 32.47, 34.32, 36.76, 40.3, 62.79];
-const RANK_TH=[0.9, 10.4, 20.1, 28.6, 35.6, 42.7],RANK_TOP=55.5,RANK_SUB=['아래쪽','가운데','위쪽'];
+const SCQ=[-18.64, -0.31, 4.48, 7.31, 9.69, 11.57, 13.24, 14.93, 16.44, 17.9, 19.43, 20.79, 22.19, 23.61, 25.28, 26.8, 28.41, 30.19, 32.62, 35.88, 56.71];
+const RANK_TH=[-3.5, 6.4, 16.2, 24.7, 31.5, 38.5],RANK_TOP=51.1,RANK_SUB=['아래쪽','가운데','위쪽'];
 /* 8단 × 위·가운데·아래 = 24칸. 점수 x → {t:단, s:0~2, n:비교용 순번} */
 function rankLv(x,maxT){const tierOf=v=>1+RANK_TH.filter(w=>v>=w).length;let t=x>=RANK_TOP?8:tierOf(x);if(maxT&&t>maxT)t=maxT;
   const lo=t===1?-12:t===8?RANK_TOP:RANK_TH[t-2],hi=t===8?70:t===7?RANK_TOP:RANK_TH[t-1];const f=Math.max(0,Math.min(.999,(x-lo)/(hi-lo)));const s=Math.floor(f*3),d=t+Math.floor(f*10)/10;return {t,s,d,n:t*3+s,ds:d.toFixed(1)}}
