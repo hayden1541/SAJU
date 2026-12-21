@@ -441,6 +441,9 @@ html,body{background:#121110}
   .story.st-blk .st-scene #stBig{display:block}
   .story.intro .st-body{justify-content:center}
 }
+.tl{border:1px solid var(--line,#2c2824);border-radius:10px;overflow:hidden;margin-top:4px}.tl table{width:100%;border-collapse:collapse;font-family:var(--sans);font-size:12.5px}
+.tl th{font-weight:500;color:var(--t3);text-align:left;padding:7px 8px;border-bottom:1px solid #2c2824}.tl td{padding:7px 8px;border-top:1px solid #221f1c;color:var(--t2);vertical-align:top;line-height:1.4}
+.tl td:first-child{color:var(--t3);white-space:nowrap}.tl tr.now td{background:rgba(236,230,218,.05);color:var(--tx)}.tl em{font-style:normal;font-size:11px;margin-left:3px}.tl em.g{color:#8fc0a2}.tl em.b{color:#e2907a}.tl em.m{color:var(--t3)}
 </style>
 </head>
 <body>
@@ -1395,7 +1398,7 @@ function flawsOf(S){const t=S.tgCount,gc=S.grpCount,r=S.ratio,has=n=>t[n]>0,st=n
       {d:'재물과 일거리(재성)',s:'돈과 일에 끌려다니다 몸과 공부를 놓치기 쉽다.',a:['일의 양을 체력 기준으로 자르거라.','자격과 실력부터 쌓거라.']},
       {d:'압박과 책임(관성)',s:'눈치와 책임에 눌려 제 뜻을 못 펴고, 스트레스가 몸으로 온다.',a:['감당 못 할 책임은 거절하거라.','기댈 수 있는 윗사람과 제도를 만들어 두거라.']},
       {d:'받는 기운(인성)',s:'생각과 준비만 길고 실행이 늦다. 남에게 기대는 기간이 길어진다.',a:['배운 건 바로 써먹거라.','마감 있는 일을 맡거라.']}][g];
-    F.push({k:`${GROUP[g]} 기신`,han:'忌神',sev:4,def:`구조적인 큰 병은 없다. 대신 ${G.d}이 니 사주엔 짐(기신)인데, 그게 원국에서 차지하는 몫이 ${Math.round(sh(g)*100)}%다`,at:`${GROUP[g]}이 ${tgPos(S,TEN.slice(g*2,g*2+2)).join('·')||'지장간 속'}에 있다`,sym:G.s,act:G.a,medEl:S.yong.el,medTx:`용신인 ${ELK[S.yong.el]}(${ELH[S.yong.el]}) 기운이 짐을 덜어 준다`})}
+    F.push({k:`${GROUP[g]} 기신`,han:'忌神',sev:4,def:`구조적인 큰 병은 없다. 대신 ${G.d}${jl(G.d,'이','가')} 니 사주엔 짐(기신)인데, 그게 원국에서 차지하는 몫이 ${Math.round(sh(g)*100)}%다`,at:`${GROUP[g]}이 ${tgPos(S,TEN.slice(g*2,g*2+2)).join('·')||'지장간 속'}에 있다`,sym:G.s,act:G.a,medEl:S.yong.el,medTx:`용신인 ${ELK[S.yong.el]}(${ELH[S.yong.el]}) 기운이 짐을 덜어 준다`})}
   return F}
 function medDaeun(S,el){const now=ageNow(S);return S.daeun.filter(d=>d.age+9>=now&&d.age<=85&&(GAN_EL[d.s]===el||JI_EL[d.b]===el)).slice(0,2)}
 /* ===== 자미두수 명반 (『자미두수전서』 안성법) ===== */
@@ -1483,70 +1486,485 @@ function zwPalLine(Z,k){const p=Z.pal[k];const st=zwStars(p);const opp=Z.byB[zm(
   return st?st.map(n=>zwKH(n)+(Z.hua[n]!=null?` ${ZW_HUA_K[Z.hua[n]]}`:'')).join(', '):`주성 없음(맞은편 ${opp.name}의 ${opp.maj.length?opp.maj.map(zwK).join('·'):'별'}을 빌려 본다)`}
 function zwMain(Z,k){const p=Z.pal[k];return p.maj.length?p.maj:Z.byB[zm(p.b+6)].maj}
 function zwBrSay(n,b){const l=zwBr(n,b);if(l==null)return '';return `이 별은 ${JI[b]}궁에서 <b>${ZW_BRN[l]}(${ZW_BRH[l]})</b> 자리다. `+(l<=1?'밝은 자리라 좋은 성질이 제대로 드러난다.':l<=3?'제법 밝아 좋은 성질이 대체로 산다.':l===4?'밝지도 어둡지도 않아 주변 별에 따라 달라진다.':'어두운 자리라 좋은 성질이 덜 드러나고 단점이 먼저 나오기 쉽다.')}
-function zwPages(S,sea){const Z=zwOf(S);const out=[];const add=(chap,scene,paras,extra)=>out.push(Object.assign({chap,scene,paras},extra||{}));const nm=nm2(S);
-  const M=zwMain(Z,0),mp=Z.pal[0],L=Z.lunar,HB=JI[S.H.b];
-  add('자미두수 · 들어가며',{sea,el:4,big:'紫',bigMode:'stroke'},[`이번엔 자미두수(紫微斗數)로 보자. 송나라 진희이(陳希夷)가 전했다는 법으로, 『자미두수전서(紫微斗數全書)』에 정리돼 있다. 사주가 여덟 글자로 보는 법이라면, 자미두수는 하늘의 별 백여 개를 열두 궁에 벌여 놓고 본다.`,
-    `기준은 음력 날짜와 태어난 시다. 니는 음력 ${L.y}년 ${L.leap?'윤':''}${L.m}월 ${L.d}일 ${HB}시(${JIK[S.H.b]}시)에 났다.`+(Z.leapAdj?' 윤달 보름 뒤에 나서 다음 달로 쳐서 판을 세웠다.':''),
-    '별의 밝기(묘·왕·득·리·평·불·함)는 현대 자미두수 프로그램이 흔히 기본으로 쓰는 『자미두수전서』 계열 7단계 표를 따랐다. 중주파 같은 다른 학파는 몇몇 자리를 다르게 보니, 밝기 판정은 학파에 따라 달라질 수 있다.']);
-  add('자미두수 · 명반',{sea,el:4},[`이게 니 명반(命盤)이다. 열두 칸마다 맡은 일이 있다. <b>명궁</b>이 니 자신이고, 시계 반대로 형제·부처·자녀·재백·질액·천이·노복·관록·전택·복덕·부모궁이 이어진다.`],{block:'zwchart'});
-  const mk=mp.maj.length?mp.maj:null;
-  add('자미두수 · 명궁',{sea,el:ZW_STAR[M[0]]?ZW_STAR[M[0]].el:4,big:M[0]?M[0][0]:'命',bigMode:'outline'},
-    [mk?`니 명궁은 ${JI[mp.b]}궁이고 <b>${zwJoin(mk)}</b>${P_(zwK(mk[mk.length-1]),'이','가')} 앉았다.`:`니 명궁은 ${JI[mp.b]}궁인데 큰 별이 없는 빈 궁이다. 이럴 땐 맞은편 천이궁의 <b>${zwJoin(M)}</b>${P_(zwK(M[M.length-1]),'을','를')} 빌려 본다. 빈 궁은 주변 영향을 많이 받는다는 뜻이니라.`,
-     ...M.slice(0,2).map(n=>`${zwK(n)}${P_(zwK(n),'은','는')} ${ZW_STAR[n].nick}이다. ${ZW_STAR[n].core} ${zwBrSay(n,mk?mp.b:zm(mp.b+6))}`)]);
-  const g=mp.min.filter(n=>ZW_GOOD.includes(n)||n==='天馬'),bd=mp.min.filter(n=>ZW_BAD.includes(n));
-  const hm=[...mp.maj,...mp.min].filter(n=>Z.hua[n]!=null);
-  add('자미두수 · 명궁',{sea,el:4},[
-    g.length?`명궁 곁에 붙은 작은 별은 ${g.map(n=>`${zwK(n)}(${ZW_MIN_SAY[n]})`).join(', ')}이다.`:'명궁에 돕는 작은 별은 없다.',
-    bd.length?`살성도 있다. ${bd.map(n=>`${zwK(n)}(${ZW_MIN_SAY[n]})`).join(', ')}. 명궁의 살성은 성질이 거칠어지거나 일이 꼬이는 자리로 본다.`:'명궁에 살성은 없다.',
-    hm.length?`명궁에서 일어난 사화는 ${hm.map(n=>`${zwK(n)} ${ZW_HUA_K[Z.hua[n]]}`).join(', ')}이다. ${ZW_HUA_SAY[Z.hua[hm[0]]]}는 뜻이 니 자신에게 걸려 있다.`:'']);
-  const bp=Z.byB[Z.body];
-  add('자미두수 · 신궁과 국',{sea,el:4},[`몸이 머무는 <b>신궁(身宮)</b>은 ${bp.name}에 있다. 신궁은 중년 이후 힘을 쏟게 되는 자리로 보니, 니는 나이 들수록 <b>${ZW_THEME[bp.k]}</b> 쪽에 무게가 실린다.`,
-    `명궁 간지의 납음으로 <b>${Z.juName}</b>${P_('국','이','가')} 나왔다. 그래서 첫 대한이 ${Z.ju}세에 시작한다. 명주(命主)는 ${zwK(Z.mingZhu)}, 신주(身主)는 ${zwK(Z.shenZhu)}${P_(zwK(Z.shenZhu),'이다','다')}.`]);
-  const huaL=ZW_SIHUA[Z.ys].map((n,i)=>{const b=Z.pos[n];const p=Z.byB[b];return `<b>${zwK(n)} ${ZW_HUA_K[i]}</b> → ${p.name}(${ZW_THEME[p.k]}). ${ZW_HUA_SAY[i]}.`});
-  add('자미두수 · 생년사화',{sea,el:4,interact:'tap',hint:'아무 데나 눌러 봐라'},[`태어난 해 천간 ${GAN[Z.ys]}(${GANK[Z.ys]})${P_(GANK[Z.ys],'으로','로')} 네 별이 변한다. 이걸 사화(四化)라 한다. 자미두수에서 가장 많이 보는 대목이니라.`,...huaL]);
-  const dom=[[4,'재백궁 · 돈'],[8,'관록궁 · 일'],[2,'부처궁 · 배우자']];
-  dom.forEach(([k,title])=>{const p=Z.pal[k];const st=zwMain(Z,k);const sc=zwScore(Z,p.b),pc=qPct(ZWQ,sc);const fld=k===4?'money':k===8?'job':'love';
-    const bad=[...p.min].filter(n=>ZW_BAD.includes(n)),good=p.min.filter(n=>ZW_GOOD.includes(n));
-    add('자미두수 · '+title,{sea,el:ZW_STAR[st[0]]?ZW_STAR[st[0]].el:4},[`${p.name}(${JI[p.b]}궁)에 앉은 별: ${zwPalLine(Z,k)}.`,
-      st.length?`${zwK(st[0])}${P_(zwK(st[0]),'이','가')} 보는 ${ZW_THEME[k]}${P_(ZW_THEME[k],'은','는')} <b>${ZW_STAR[st[0]][fld]}</b>이다. ${zwBrSay(st[0],p.maj.length?p.b:zm(p.b+6))}`:'',
-      (good.length?`돕는 별 ${good.map(zwK).join('·')}, `:'')+(bad.length?`살성 ${bad.map(zwK).join('·')}${P_(zwK(bad[bad.length-1]),'이','가')} 있다. `:'')+`삼방사정(본궁·맞은편·삼합)의 길성·살성·사화를 셈하면 <b>${zwLabel(pc)}</b>이다. 같은 셈법으로 무작위 6천 명을 매기면 아래에서 ${pc}% 자리다.`])});
-  const decs=zwDecades(Z);const now=ageNow(S);const lv=d=>{const pc=qPct(ZWDQ,d.score);return pc>=67?'좋음':pc>=34?'보통':'조심'};
-  const cur=decs.find(d=>now>=d.age[0]&&now<=d.age[1]);const best=decs.filter(d=>d.age[0]<=80).sort((a,b)=>b.score-a.score)[0];
-  add('자미두수 · 대한',{sea,el:4},[`자미두수의 십 년 운은 <b>대한(大限)</b>이라 한다. ${Z.fwd?'시계 방향':'시계 반대 방향'}으로 한 궁씩 옮겨 간다. 칸마다 그 궁의 삼방사정과 그 궁 천간의 사화를 함께 셈해 좋음·보통·조심을 붙였다.`,
-    cur?`지금은 ${cur.age[0]}~${cur.age[1]}세 대한으로, ${cur.p.name} 자리다(${lv(cur)}).`:'',best?`가장 좋은 대한은 <b>${best.age[0]}~${best.age[1]}세 ${best.p.name}</b> 자리다.`:''],{block:'zwdec'});
-  const yb=mod(new Date().getFullYear()-4,12),ysn=mod(new Date().getFullYear()-4,10);const yp=Z.byB[yb];const yh={};ZW_SIHUA[ysn].forEach((n,i)=>yh[n]=i);const ysc=qPct(ZWDQ,zwScore(Z,yb,yh));
-  const ji=ZW_SIHUA[ysn][3];
-  add('자미두수 · 올해',{sea,el:4},[`올해 ${new Date().getFullYear()}년 ${GAN[ysn]}${JI[yb]}년은 니 명반의 <b>${yp.name}</b>(${ZW_THEME[yp.k]}) 자리로 들어온다. 이걸 유년명궁이라 한다.`,
-    `올해 사화로 ${zwK(ZW_SIHUA[ysn][0])}${P_(zwK(ZW_SIHUA[ysn][0]),'이','가')} 화록, ${zwK(ji)}${P_(zwK(ji),'이','가')} 화기가 된다. 화기가 떨어지는 곳은 니 명반의 ${Z.byB[Z.pos[ji]].name}(${ZW_THEME[Z.byB[Z.pos[ji]].k]})이니 그쪽 일은 서두르지 말거라.`,
-    `올해 판을 셈하면 <b>${ysc>=67?'좋은 편':ysc>=34?'보통':'조심할 편'}</b>이다(아래에서 ${ysc}% 자리).`]);
+/* ===== 자미두수 풀이 v2 (초보자용 풀이, 사주와 같은 장 구성) ===== */
+const ZW_TX={
+ '紫微':{money:'큰돈을 굴리고 다루는 쪽',job:'사람을 거느리고 판을 짜는 자리',love:'체면과 격을 따지는 짝',
+  good:'밝은 자리에선 판을 쥐고 사람을 부리는 힘이 제대로 선다. 어디 가도 대접받고, 맡은 자리를 키워 놓는다.',
+  bad:'어두운 자리에선 이름만 크고 실속이 없다. 떠받드는 사람 말만 듣다가 판단을 그르친다.',
+  tip:'귀에 단 말만 하는 사람을 멀리하고, 쓴소리 하는 사람 하나를 곁에 두거라.',
+  ppl:'자존심 세고 위에 서려는 사람',body:'위장과 소화, 머리로 열이 몰리는',out:'밖에 나가면 대접받고 윗사람 눈에 잘 띈다.',home:'번듯하고 격 있는 집을 원해 집에 돈이 많이 든다.',mind:'마음속에 체면이 크다. 인정받아야 마음이 편하다.',
+  look:'풍채가 있고 얼굴이 둥글거나 네모난, 점잖은 인상',age:'연상이거나 나보다 격이 높아 보이는 사람',tag:['앞장','고집','원칙']},
+ '天機':{money:'머리로 벌어 들쭉날쭉한 쪽',job:'기획·분석·참모·기술처럼 머리를 쓰는 일',love:'말이 통하고 영리한 짝',
+  good:'밝은 자리에선 머리가 빛나고 계획이 맞아떨어진다. 참모로 쓰면 판을 살린다.',
+  bad:'어두운 자리에선 궁리가 잔꾀가 되고 걱정이 병이 된다. 이것저것 바꾸다 남는 게 없다.',
+  tip:'계획은 세 번 고치면 거기서 멈추고 실행하거라.',
+  ppl:'머리 좋고 말이 빠른데 변덕도 있는 사람',body:'간과 신경, 잠',out:'밖에서 이리저리 많이 움직이고 정보를 잘 물어 온다.',home:'이사가 잦고 집을 자주 고친다.',mind:'생각이 쉬지 않는다. 쉬어도 쉰 것 같지 않다.',
+  look:'마르고 날렵하며 눈이 반짝이는, 영리해 보이는 인상',age:'나이보다 말이 통하는 게 먼저인 사람, 조금 어린 쪽과도 맞는다',tag:['궁리','변화','말']},
+ '太陽':{money:'이름이 먼저 서고 돈은 따라오는 쪽',job:'공직·교육·방송처럼 드러나는 일',love:'활달하고 시원시원한 짝',
+  good:'밝은 자리에선 이름이 나고 남을 비춰 주는 자리에 선다. 베푼 만큼 사람이 모인다.',
+  bad:'어두운 자리에선 애만 쓰고 공은 남이 가져간다. 눈과 피로를 조심해야 한다.',
+  tip:'베푸는 건 좋은데, 니 몫을 먼저 챙긴 다음에 베풀거라.',
+  ppl:'시원시원하고 남 챙기기 좋아하는 사람',body:'눈과 머리, 혈압',out:'밖에서 이름이 나고 공적인 자리에 나선다.',home:'볕 잘 드는 넓은 집을 좋아하고 집에 사람이 많이 드나든다.',mind:'남의 일까지 떠안아 마음이 늘 바쁘다.',
+  look:'얼굴이 환하고 이마가 넓으며 목소리가 시원한 인상',age:'기운이 세고 끌고 가는 사람, 대개 연상',tag:['앞장','보살핌','사교']},
+ '武曲':{money:'재물을 쥐는 힘이 강한 쪽',job:'금융·기술·군경처럼 날을 세우는 일',love:'늦게 만나야 오래 가는 인연',
+  good:'밝은 자리에선 돈을 쥐는 손이 단단하고 결단이 빠르다. 실무와 숫자에 강하다.',
+  bad:'어두운 자리에선 고집과 외로움이 앞선다. 돈 때문에 사람과 틀어지기 쉽다.',
+  tip:'돈 얘기는 딱 부러지게 하되, 사람 얘기는 한 박자 부드럽게 하거라.',
+  ppl:'말수 적고 딱 부러지는 사람',body:'폐와 기관지, 코와 뼈',out:'밖에서 일로 부딪쳐 돈을 만든다.',home:'집을 사도 실속부터 따진다. 모은 돈을 집으로 바꾸는 쪽이다.',mind:'마음이 단단한 대신 외롭다. 속엣말을 잘 안 한다.',
+  look:'골격이 단단하고 표정이 굳은, 차가워 보여도 믿음직한 인상',age:'나이 차가 좀 나는 사람, 늦게 만날수록 좋다',tag:['재물','추진','독립']},
+ '天同':{money:'큰 욕심 없이 고르게 들어오는 쪽',job:'서비스·복지·예술·먹거리처럼 사람을 편하게 하는 일',love:'따뜻하고 순한 짝',
+  good:'밝은 자리에선 복이 저절로 따르고 사람들이 편하게 여긴다. 나이 들수록 살기가 나아진다.',
+  bad:'어두운 자리에선 게으름과 미루는 버릇이 발목을 잡는다. 감정에 휘둘리기 쉽다.',
+  tip:'편한 것만 고르지 말고, 일 년에 한 번은 힘든 일을 일부러 맡거라.',
+  ppl:'순하고 정 많은 사람',body:'신장과 방광, 붓기',out:'밖에서 사람들이 잘 챙겨 주고 먹을 복이 따른다.',home:'아늑하고 편한 집을 좋아한다.',mind:'즐기고 쉬는 걸 안다. 복을 누릴 줄 아는 마음이다.',
+  look:'얼굴이 둥글고 살집이 조금 있는, 순하고 앳된 인상',age:'나이 어리거나 어려 보이는 사람',tag:['보살핌','안정','감성']},
+ '廉貞':{money:'굴곡이 큰 쪽',job:'법·행정·영업·연예처럼 판세를 읽는 일',love:'감정이 진하고 오르내림이 큰 인연',
+  good:'밝은 자리에선 원칙과 수완을 함께 쥐어 조직에서 힘을 쓴다. 판세를 읽는 눈이 있다.',
+  bad:'어두운 자리에선 감정과 욕심이 앞서 시비와 구설이 붙는다. 관청 일과 법 문제를 조심하라 했다.',
+  tip:'이기고 싶은 판일수록 규칙을 먼저 지키거라. 니 약점은 감정이 앞설 때 나온다.',
+  ppl:'자존심 세고 승부욕 강한 사람',body:'피와 순환, 염증',out:'밖에서 경쟁이 붙고 사람 사이 정치가 생긴다.',home:'집 문제로 다툼이 생기기 쉬우니 문서를 꼼꼼히 봐야 한다.',mind:'마음속에 늘 승부가 있다. 지면 오래 끓는다.',
+  look:'눈썹이 짙고 눈매가 또렷한, 강단 있어 보이는 인상',age:'나이보다 감정의 결이 맞는 게 먼저인 사람',tag:['원칙','추진','사교']},
+ '天府':{money:'모으고 지키는 힘이 강한 쪽',job:'관리·재무·부동산처럼 지키고 불리는 일',love:'든든하고 살림을 아는 짝',
+  good:'밝은 자리에선 곳간이 차고 관리 능력이 빛난다. 큰 탈 없이 지키며 불려 간다.',
+  bad:'어두운 자리에선 지키려다 기회를 놓친다. 겉치레에 돈이 샌다.',
+  tip:'지키는 건 니 장기다. 다만 십 년에 한 번은 새 판에 발을 담그거라.',
+  ppl:'점잖고 믿음직한 사람',body:'위장과 소화, 살이 붙는',out:'밖에서 대접받고 안정된 자리를 얻는다.',home:'집과 땅 복이 있다. 부동산이 재산이 된다.',mind:'마음이 넉넉하고 안정을 좋아한다.',
+  look:'얼굴이 둥글고 체격이 듬직한, 후덕한 인상',age:'연상이거나 살림을 아는 어른스러운 사람',tag:['안정','재물','보살핌']},
+ '太陰':{money:'차곡차곡 모으는 쪽',job:'재무·부동산·디자인·예술처럼 섬세한 일',love:'부드럽고 다정한 짝',
+  good:'밝은 자리에선 재물을 차곡차곡 모으고 섬세한 재주가 빛난다. 집과 땅 복도 따른다.',
+  bad:'어두운 자리에선 걱정이 깊고 일이 안에서 막힌다. 속을 안 드러내 오해를 산다.',
+  tip:'속에 담아 두지 말고 말로 꺼내거라. 니가 말 안 하면 아무도 모른다.',
+  ppl:'섬세하고 조용한 사람',body:'신장과 호르몬, 눈, 몸이 차가운',out:'밖보다 안에서 힘을 쓰는 사람이라, 밖에선 조용히 실속을 챙긴다.',home:'집에 애착이 크다. 집과 땅을 모으는 쪽이다.',mind:'감성이 깊고 밤에 생각이 많다.',
+  look:'피부가 희고 선이 고운, 부드럽고 단아한 인상',age:'동갑이거나 조금 아래, 다정한 사람',tag:['감성','재물','안정']},
+ '貪狼':{money:'굴리고 쓰는 돈이 큰 쪽',job:'영업·예능·외식·무역처럼 사람과 어울리는 일',love:'인기가 많고 사귐이 굴곡진 인연',
+  good:'밝은 자리에선 재주와 사교성으로 판을 넓힌다. 늦게라도 크게 이룬다.',
+  bad:'어두운 자리에선 욕심과 유혹에 흔들린다. 술·노름·이성 문제를 조심하라 했다.',
+  tip:'손대는 일을 셋으로 줄이거라. 넷째부터는 욕심이다.',
+  ppl:'재주 많고 놀기 좋아하는 사람',body:'간·신장과 생식기, 술로 상하는',out:'밖에서 사람을 많이 사귀고 기회를 잡는다.',home:'집을 꾸미고 즐기는 데 돈을 쓴다.',mind:'욕심과 호기심이 마음을 끌고 다닌다.',
+  look:'눈웃음이 있고 매력이 도는, 사람을 끄는 인상',age:'연하이거나 어려 보이는 사람',tag:['사교','변화','재물']},
+ '巨門':{money:'말과 지식으로 버는 쪽',job:'교육·법·상담·방송처럼 말로 먹고사는 일',love:'말다툼을 조심해야 하는 인연',
+  good:'밝은 자리에선 말과 분석이 칼이 되어 말로 먹고산다. 따질수록 진실에 닿는다.',
+  bad:'어두운 자리에선 시비와 구설이 끊이지 않는다. 의심이 사람을 밀어낸다.',
+  tip:'옳은 말도 세 번 중 한 번은 삼키거라. 니 말은 생각보다 날카롭다.',
+  ppl:'말 많고 따지기 좋아하는 사람',body:'입과 목, 위장',out:'밖에서 말 때문에 구설이 생기지만 말로 기회도 잡는다.',home:'집 문제로 말썽이 나기 쉽다. 낡은 집이나 오래된 터와 인연이 있다.',mind:'의심이 많아 마음 편한 날이 적다.',
+  look:'입매가 또렷하고 말솜씨가 있는, 똑 부러진 인상',age:'나이보다 말다툼을 줄일 수 있는 사람이 먼저',tag:['말','궁리','고집']},
+ '天相':{money:'안정적으로 들어오는 쪽',job:'비서·인사·행정·중재처럼 받쳐 주는 일',love:'성실하고 반듯한 짝',
+  good:'밝은 자리에선 공정하고 반듯해 믿음을 얻는다. 남을 도우며 저도 선다.',
+  bad:'어두운 자리에선 남 일에 끌려다니고 줏대가 흔들린다.',
+  tip:'남을 돕되, 거절할 줄도 알아야 니 자리가 산다.',
+  ppl:'반듯하고 예의 바른 사람',body:'피부와 비뇨기',out:'밖에서 귀인을 만나고 남의 일을 맡는다.',home:'집이 깔끔하고 반듯하다.',mind:'조화를 바라는 마음이라 남과 부딪치면 속이 상한다.',
+  look:'차림새가 단정하고 얼굴이 고른, 반듯한 인상',age:'동갑 언저리의 성실한 사람',tag:['원칙','보살핌','안정']},
+ '天梁':{money:'큰 욕심 없이 먹고사는 쪽',job:'의료·교육·공직·보험처럼 보살피는 일',love:'나이 차가 있거나 서로 보살피는 인연',
+  good:'밝은 자리에선 어른 복과 오래 사는 복이 있고 남을 지켜 주는 자리에 선다.',
+  bad:'어두운 자리에선 잔소리와 고집으로 외로워진다. 남의 일에 휘말려 손해를 본다.',
+  tip:'조언은 한 번만 하거라. 두 번부터는 잔소리로 들린다.',
+  ppl:'어른스럽고 잔소리 많은 사람',body:'위장과 심장',out:'밖에서 어른과 귀인이 돌봐 준다.',home:'물려받는 집이나 터와 인연이 있다.',mind:'마음이 일찍 늙는다. 걱정은 많아도 버티는 힘이 있다.',
+  look:'이마가 넓고 차분한, 나이보다 어른스러운 인상',age:'나이 차가 나는 사람, 대개 연상',tag:['보살핌','원칙','고집']},
+ '七殺':{money:'크게 벌고 크게 흔들리는 쪽',job:'군경·창업·운동·현장처럼 몸으로 부딪치는 일',love:'성격 강한 사람끼리 부딪치는 인연',
+  good:'밝은 자리에선 혼자 판을 뚫고 큰일을 해낸다. 위기에 강하다.',
+  bad:'어두운 자리에선 성급하게 들이받다 다친다. 오르내림이 크다.',
+  tip:'들이받기 전에 하룻밤만 참거라. 그 하룻밤이 니 인생 굴곡을 반으로 줄인다.',
+  ppl:'성격 급하고 강한 사람',body:'폐와 대장, 다치는',out:'밖에 나가야 힘이 난다. 떠돌며 일하는 팔자다.',home:'집을 자주 옮기거나 집에 오래 붙어 있지 못한다.',mind:'쉬어도 쉬는 게 아니다. 늘 싸울 준비가 돼 있다.',
+  look:'눈빛이 강하고 몸이 단단한, 기가 센 인상',age:'성격 센 사람, 늦게 만나는 게 낫다',tag:['추진','독립','고집']},
+ '破軍':{money:'들어오고 나가는 폭이 큰 쪽',job:'창업·개혁·운송·제조처럼 바꾸고 새로 짓는 일',love:'변화가 많은 인연',
+  good:'밝은 자리에선 낡은 판을 깨고 새 판을 세워 크게 일어선다.',
+  bad:'어두운 자리에선 벌이기만 하고 마무리를 못 한다. 돈과 사람이 들고 난다.',
+  tip:'새 판을 벌이기 전에 지금 판을 정리했는지부터 보거라.',
+  ppl:'거침없고 변화가 많은 사람',body:'신장·비뇨와 다치는',out:'밖에서 크게 벌이고 크게 바꾼다.',home:'집을 뜯어고치거나 여러 번 옮긴다.',mind:'가만있으면 불안하다. 새 판을 벌여야 마음이 산다.',
+  look:'이목구비가 크고 거친 데가 있는, 개성 강한 인상',age:'나이 차가 크거나 만남과 헤어짐이 빠른 사람',tag:['변화','추진','독립']}};
+const ZW_TAG_SAY={앞장:'앞에 서려는 기질',추진:'밀어붙이는 힘',궁리:'머리 쓰고 궁리하는 버릇',말:'말솜씨',감성:'섬세한 감성',원칙:'원칙을 지키는 성격',사교:'사람을 사귀는 재주',안정:'지키고 안정을 찾는 성향',변화:'바꾸고 옮기는 기질',재물:'돈 감각',보살핌:'남을 챙기는 마음',독립:'혼자 서려는 기질',고집:'고집'};
+const ZW_PAIR={
+ '紫微+天府':'임금 별과 곳간 별이 한 칸에 있다. 『자미두수전서』에 「紫府同宮，終身福厚」라 했다. 평생 복이 두텁다는 말이니라. 대신 둘 다 위에 서려는 별이라 고집이 세다.',
+ '紫微+貪狼':'임금 별이 욕망 별을 만났다. 옛사람은 이걸 도화범주(桃花犯主), 복숭아꽃이 임금을 흔든다고 했다. 재주와 끼가 넘치는데 유혹에 약하다.',
+ '紫微+天相':'임금 별이 도장 별을 쥐었다. 관리와 행정에 강하고 체면과 격식을 중히 여긴다.',
+ '紫微+七殺':'임금 별이 칼을 쥐었다. 권한을 쥐고 밀어붙이는 힘이 센데, 혼자 정하고 혼자 밀다 사람을 잃는 게 흠이다.',
+ '紫微+破軍':'임금 별이 개척 별을 만났다. 판을 갈아엎고 새로 세우는 기질이라 오르내림이 크다.',
+ '天機+太陰':'지혜 별과 달 별이 한 칸에 있다. 궁리와 감성이 같이 있어 기획·재무·디자인처럼 섬세한 일에 강하다. 생각이 많아 이동과 변화가 잦다.',
+ '天機+巨門':'지혜 별과 말의 별이 한 칸에 있다. 분석과 말솜씨가 날카로워 연구·법·교육에 맞는데, 따지다가 사람을 잃는다.',
+ '天機+天梁':'지혜 별과 그늘 별이 한 칸에 있다. 『자미두수전서』에 「機梁會合善談兵」이라 했다. 둘이 만나면 전략을 잘 짜고 말을 잘한다는 뜻이니라. 참모·기획·상담에 맞는다.',
+ '太陽+太陰':'해와 달이 한 칸에 있다. 밖으로도 안으로도 밝으려 해서 마음이 이리저리 흔들리는데, 재주는 두루 있다.',
+ '太陽+巨門':'해 별과 말의 별이 한 칸에 있다. 해가 말을 비추니 말로 이름을 얻는다. 교육·방송·외국과 인연이 깊다.',
+ '太陽+天梁':'해 별과 그늘 별이 한 칸에 있다. 남을 비추고 보살피는 자리라 공직·의료·교육에 맞는다.',
+ '武曲+天府':'재물 별과 곳간 별이 한 칸에 있다. 벌고 지키는 힘을 다 쥐었다. 돈 쪽으로는 손꼽히는 짝이다.',
+ '武曲+貪狼':'재물 별과 욕망 별이 한 칸에 있다. 옛 책은 이 짝이 젊어서는 잘 일어나지 않는다고 했다. 서른 넘어 쌓은 재주가 돈이 되는 늦복 짝이다.',
+ '武曲+天相':'재물 별이 도장 별을 쥐었다. 돈 관리와 실무가 반듯하다.',
+ '武曲+七殺':'재물 별과 장수 별이 한 칸에 있어 날이 두 겹이다. 결단은 빠른데 몸을 다치거나 돈이 크게 흔들릴 수 있다.',
+ '武曲+破軍':'재물 별과 개척 별이 한 칸에 있다. 돈을 크게 벌이고 크게 바꾸니 들고 나는 폭이 크다.',
+ '天同+太陰':'복 별과 달 별이 한 칸에 있다. 다정하고 섬세해 사람이 따르는데 마음이 여리다.',
+ '天同+巨門':'복 별과 말의 별이 한 칸에 있다. 겉은 순해도 속에 불만이 쌓이는 짝이라 말로 풀어야 산다.',
+ '天同+天梁':'복 별과 그늘 별이 한 칸에 있다. 남을 돌보는 일에 맞고, 나이 들수록 편해진다.',
+ '廉貞+天府':'원칙의 별이 곳간을 얻었다. 욕심을 제도 안에서 쓰니 관리·재무에서 힘을 쓴다.',
+ '廉貞+貪狼':'원칙과 욕망의 별(염정), 욕망과 재주의 별(탐랑)이 한 칸에 있어 욕망이 두 겹이다. 끼와 재주가 넘치고 이성 인연이 많은데, 그 때문에 탈도 난다. 욕심을 일에 쏟으면 무기가 되고 놀이에 쏟으면 짐이 된다.',
+ '廉貞+天相':'원칙의 별이 도장 별을 쥐었다. 반듯하고 법을 지키니 행정·법무·관리에 맞다.',
+ '廉貞+七殺':'원칙의 별이 칼을 쥐었다. 승부욕이 세서 현장·군경·경쟁 판에서 이긴다.',
+ '廉貞+破軍':'원칙의 별과 개척 별이 부딪친다. 크게 깨고 크게 짓는데 사고와 시비를 조심해야 한다.'};
+const ZW_PAL_DESC=['나 자신, 타고난 성격과 그릇','형제자매와 동료, 같이 일하는 사람','배우자와 연애','자식, 그리고 제자나 아랫사람','돈을 버는 방식과 씀씀이','몸과 잔병','바깥, 이동, 그리고 남들 눈에 비친 나','친구와 부하, 거래처','일과 직업, 사회에서의 자리','집과 부동산, 집안 분위기','마음, 취미, 누리는 복','부모와 윗사람, 공부와 문서'];
+const ZW_BODY_SAY={0:'명궁과 신궁이 한 칸이라, 나이 들수록 남 눈치보다 제 뜻대로 사는 쪽에 무게가 실린다. 겉과 속이 같은 사람이다.',
+ 2:'신궁이 배우자 칸에 있어, 나이 들수록 배우자와 가정이 삶의 중심이 된다. 누구와 사느냐가 인생을 크게 가른다.',
+ 4:'신궁이 돈 칸에 있어, 나이 들수록 돈 버는 일에 몸을 담근다. 돈을 손에 쥐어야 마음이 놓이는 사람이다.',
+ 6:'신궁이 바깥 칸에 있어, 나이 들수록 밖으로 돈다. 고향이나 한 곳에 붙어 있기보다 옮겨 다니며 산다.',
+ 8:'신궁이 일 칸에 있어, 나이 들수록 일이 곧 삶이 된다. 일을 놓으면 기운도 같이 빠지는 사람이다.',
+ 10:'신궁이 마음 칸에 있어, 나이 들수록 마음 편한 것과 즐길거리를 찾는다. 돈보다 사는 재미가 먼저인 사람이다.'};
+const ZW_HUA_PAL=[
+ ['니 자신에게 복이 붙었다. 사람과 기회가 저절로 모인다.','형제·동료 덕을 본다. 같이 하는 일에서 돈이 난다.','배우자 덕이 있고 연애 인연이 순하게 들어온다.','자식이나 아랫사람 덕을 본다. 가르치고 키우는 일에서 복이 난다.','돈 복이 직접 들었다. 버는 길이 넓다.','몸에 복이 들어 잔병이 적고 회복이 빠르다.','밖에 나가야 복이 붙는다. 이동·해외·바깥일에서 기회가 온다.','친구와 거래처 덕을 본다. 사람 장사가 된다.','일복이 있다. 하는 일이 잘 풀리고 자리가 오른다.','집과 부동산 복이 있다.','마음이 넉넉하고 즐길 줄 안다. 누리는 복이다.','부모·윗사람 덕을 보고 공부와 문서 일이 순하다.'],
+ ['주도권을 쥐려는 기질이 세다. 결단이 빠르고 앞에 선다.','형제·동료 가운데 힘 있는 사람이 있거나, 니가 그 사이에서 주도권을 쥔다.','배우자가 기가 세거나 집안 주도권을 쥔다.','자식이 제 주장이 강하다. 아랫사람을 다루는 힘이 있다.','돈을 쥐고 굴리는 힘이 있다. 돈 쓰는 결정을 니가 한다.','몸이 튼튼한 대신 무리하다 탈이 난다.','밖에서 힘을 쓴다. 바깥 활동에서 권한이 생긴다.','부하와 친구를 거느리는 힘이 있다.','일에서 권한을 쥔다. 관리자·책임자 자리와 인연이 있다.','집과 재산을 쥐고 굴리는 힘이 있다.','고집이 세고 스스로 정한 기준이 높다.','윗사람이 엄하거나, 문서와 계약에서 니가 주도권을 쥔다.'],
+ ['이름과 체면이 선다. 점잖다는 평을 듣는다.','형제·동료 사이에서 평판이 좋다.','배우자가 교양 있고 체면을 아는 사람이다.','자식이 공부와 이름으로 선다.','돈이 크진 않아도 깨끗하게 들어온다. 신용이 곧 재산이다.','아플 때 좋은 의사를 만나 병이 순하게 지나간다.','밖에서 평판이 좋고 귀인을 만난다.','좋은 친구를 둔다. 사귐이 점잖다.','일에서 이름이 난다. 자격과 시험에 강하다.','집안이 점잖고 집이 깔끔하다.','마음이 맑고 품위를 챙긴다.','공부·시험·문서 일에 귀인이 든다.'],
+ ['니 자신에게 집착과 막힘이 걸렸다. 스스로를 들볶는 버릇을 다스려야 한다.','형제·동료와 얽혀 손해 보기 쉽다. 돈거래를 삼가라.','배우자 문제로 마음고생이 있다. 늦게 결혼하거나 서로 거리를 두는 게 낫다.','자식 걱정이 따르고 아랫사람 일로 속을 썩인다.','돈에 집착이 생기고 돈이 막히거나 샌다. 빚과 보증을 멀리하라.','몸에 약한 고리가 있다. 검진을 거르지 마라.','밖에서 일이 꼬인다. 이동·출장에서 사고와 구설을 조심하라.','친구·부하·거래처 때문에 손해를 본다. 사람을 가려 사귀라.','일이 막히거나 일에 매달린다. 자리를 자주 옮기게 된다.','집 문제로 속을 썩는다. 부동산 계약은 두 번 보라.','마음 편할 날이 적다. 생각이 꼬리를 문다.','부모·윗사람과 부딪치거나 문서에 탈이 난다. 계약서는 꼼꼼히 보라.']];
+const ZW_MIN_LONG={'左輔':'곁에서 거드는 손이다. 이 별이 앉은 방의 일엔 도와주는 사람이 붙는다.','右弼':'좌보와 짝을 이루는 돕는 별이다. 뜻밖의 데서 손이 온다.',
+ '文昌':'글과 시험의 별이다. 문서·자격·공부 쪽에 재주가 붙는다.','文曲':'말과 예능의 별이다. 말솜씨와 끼가 그 방에서 빛난다.',
+ '天魁':'낮의 귀인, 윗사람이 끌어 주는 별이다.','天鉞':'밤의 귀인, 뜻밖의 사람이 돕는 별이다.',
+ '祿存':'재물을 지키는 별이다. 알뜰하게 모으는 대신 인색해 보일 수 있다. 양옆에 늘 경양과 타라를 끼고 다닌다.','天馬':'움직임의 별이다. 그 방의 일은 이동과 변화 속에서 생긴다.',
+ '擎羊':'칼 같은 살성이다. 다툼과 상처, 수술을 본다. 잘 쓰면 결단력이 된다.','陀羅':'끄는 살성이다. 일이 늦어지고 질질 끈다. 끈기로 바꿔 쓰면 된다.',
+ '火星':'불같이 급한 살성이다. 갑자기 터지는 일, 욱하는 성질을 본다.','鈴星':'속으로 끓는 살성이다. 겉은 조용한데 앙금이 오래 남는다.',
+ '地空':'비우는 살성이다. 헛된 기대와 손실을 보는데, 엉뚱한 발상이 되기도 한다.','地劫':'빼앗는 살성이다. 갑작스러운 손재와 틀어지는 계획을 본다.'};
+const ZW_GE={
+ sapolang:{name:'살파랑(殺破狼)',han:'殺',desc:'명궁에 칠살·파군·탐랑 가운데 하나가 앉으면, 이 셋이 늘 네 칸 묶음 안에서 만난다. 변화와 개척의 판이다. 가만있으면 오히려 안 풀리고, 판을 벌이고 바꿀 때 일어선다. 대신 오르내림이 크다.',adv:'움직여야 풀리는 판이니 겁내지 말고 벌이되, 벌인 것의 절반은 끝까지 마무리하고 다음으로 넘어가거라.'},
+ jiwol:{name:'기월동량(機月同梁)',han:'梁',desc:'천기·태음·천동·천량이 엮인 판이다. 『자미두수전서』에 「機月同梁作吏人」이라 했다. 옛날로 치면 관청의 아전, 지금으로 치면 조직 안에서 실무와 기획을 맡는 사람이란 뜻이니라. 머리와 꼼꼼함으로 서는 판이라 큰 모험보다 안정된 틀 안에서 빛난다.',adv:'남의 판에서 실력을 쌓는 게 니 길이다. 크게 걸기보다 오래 쌓거라.'},
+ geoil:{name:'거일(巨日)',han:'巨',desc:'거문과 태양이 엮인 판이다. 말과 이름의 판이라 가르치고 알리고 따지는 일에서 선다. 해가 밝으면 말이 빛나고, 어두우면 말이 화를 부른다.',adv:'니 무기는 말이다. 말로 벌고 말로 잃으니, 할 말과 안 할 말을 가리거라.'},
+ jabu:{name:'자부염무상(紫府廉武相)',han:'府',desc:'자미·천부·염정·무곡·천상이 엮인 판이다. 다스리고 지키는 판이라 조직과 관리, 재무에서 자리를 잡는다. 안정 속에서 크는 대신 고집과 체면이 걸림돌이다.',adv:'자리를 지키는 힘이 니 복이다. 체면 때문에 실속을 버리지 말거라.'}};
+const ZW_FLAW_ACT=[
+ ['하루에 한 번, 결과 말고 오늘 한 일을 적어 두거라. 스스로 들볶는 버릇은 기록으로 끊는다.','큰 결정은 하룻밤 자고 다시 보거라. 첫 판단은 집착에 끌려가기 쉽다.','혼자 끙끙대지 말고 믿는 사람 하나에게 털어놓거라.'],
+ ['형제·동료와 돈거래, 보증은 하지 마라.','동업은 지분과 역할을 문서로 나눈 다음에 하거라.','경쟁 상대를 적으로 만들지 말고 선만 지키거라.'],
+ ['결혼은 서두르지 말고 사계절은 겪어 보고 정하거라.','배우자와 돈과 집안일을 처음부터 나눠 정하거라.','서운한 건 그날 말로 풀거라. 쌓아 두면 터진다.'],
+ ['자식이나 아랫사람에게 기대를 걸지 말고 제 길을 가게 두거라.','가르칠 땐 결과보다 과정을 칭찬하거라.','아랫사람 일로 보증 서거나 대신 책임지지 마라.'],
+ ['수입의 일부를 손 안 대는 통장으로 먼저 떼어 두거라.','빚, 보증, 한 방에 거는 투자는 멀리하거라.','큰돈 쓰기 전에 하루 묵히는 버릇을 들이거라.'],
+ ['해마다 건강검진을 거르지 마라.','잠과 끼니부터 지키거라. 몸이 보내는 작은 신호를 넘기지 마라.','과로와 무리한 운동을 몰아서 하지 마라.'],
+ ['이동·출장 땐 일정을 넉넉히 잡고 서두르지 마라.','밖에서 들은 말은 한 번 더 확인하거라.','먼 데서 하는 큰일은 믿을 사람을 곁에 두고 하거라.'],
+ ['사람은 넓게 사귀되 돈과 비밀은 좁게 나누거라.','거래처와는 말 말고 문서로 남기거라.','부하에게 맡긴 일은 중간에 한 번 확인하거라.'],
+ ['자리를 옮기기 전에 다음 자리를 먼저 잡아 두거라.','한 우물을 파서 기술이나 자격 하나를 쥐거라.','일이 막힐 땐 사람 탓보다 방식을 바꿔 보거라.'],
+ ['부동산 계약서는 두 번 읽고, 남에게 한 번 더 보이거라.','집은 무리해서 사지 말고 형편 안에서 고르거라.','집안 문제는 미루지 말고 그때그때 정리하거라.'],
+ ['생각이 꼬리를 물면 몸을 움직이거라. 걷기만 해도 된다.','즐길거리 하나를 오래 붙들거라. 마음이 쉴 곳이 된다.','남과 견주는 버릇을 줄이거라.'],
+ ['계약서와 서류는 끝까지 읽고 서명하거라.','윗사람과 부딪칠 땐 말보다 글로 정리해 전하거라.','공부와 자격은 미루지 말고 젊을 때 따 두거라.']];
+const ZW_FLAW_ACT2={
+ '主星陷地':['첫인상에 기대지 말고 결과물로 보여 주거라. 니 실력은 두 번째 만남부터 보인다.','니 별의 단점을 종이에 적어 두고, 큰 결정 앞에서 한 번 읽거라.','밝은 별이 앉은 방, 니 명반에서 강하게 나온 쪽에서 승부를 보거라.'],
+ '命宮煞星':['화가 나면 바로 답하지 말고 한 시간 뒤에 답하거라.','몸 쓰는 운동으로 거친 기운을 빼거라.','다툼이 붙은 자리에선 니가 먼저 글로 정리하거라.'],
+ '空劫夾命':['한 번에 다 걸지 말고 나눠서 걸거라.','계획엔 늘 두 번째 길을 마련해 두거라.','허무해질 때 붙들 공부나 취미 하나를 오래 가져가거라.'],
+ '命無正曜':['스스로 정한 기준 세 가지를 적어 두고 흔들릴 때 보거라.','누구와 어울리느냐가 니 운이다. 사람을 가려 사귀거라.','남의 판에 끌려가기 전에 니 몫부터 정하거라.']};
+const ZW_PATH={'紫微':'org','太陽':'org','廉貞':'org','天府':'org','天相':'org','武曲':'biz','貪狼':'biz','七殺':'biz','破軍':'biz','天機':'pro','天同':'pro','太陰':'pro','巨門':'pro','天梁':'pro'};
+const ZRQ=[-4.98,-0.89,0.09,0.79,1.39,1.84,2.27,2.65,3.04,3.42,3.77,4.15,4.52,4.89,5.37,5.9,6.46,7.08,7.81,8.83,13.03],ZR_TOP=12.34;
+const ZW_TIER_CUM=[0,3,13,39,68,88,97,100];
+
+function zwFx(sea){return ['petal','ember','leaf','snow'][sea]}
+function zwPctSay(p){return `백 명을 줄 세우면 니보다 낮은 사람이 ${p}명쯤 된다.`}
+function zwBrWord(l){return l<=1?'밝음':l<=3?'조금 밝음':l===4?'보통':'어두움'}
+function zwBrShort(n,b){const l=zwBr(n,b);return l==null?'':`${ZW_BRN[l]}(${ZW_BRH[l]}), ${zwBrWord(l)}`}
+function zwSub(n,a,b){return zwK(n)+P_(zwK(n),a,b)}
+function zwStarEl(n){return ZW_STAR[n]?ZW_STAR[n].el:4}
+function zwGe(Z){const M=zwMain(Z,0);if(M.some(n=>['七殺','破軍','貪狼'].includes(n)))return 'sapolang';if(M.some(n=>['巨門','太陽'].includes(n)))return 'geoil';if(M.some(n=>['天機','太陰','天同','天梁'].includes(n)))return 'jiwol';return 'jabu'}
+function zwBundle(Z,b){const ps=[0,6,4,8].map(o=>Z.byB[zm(b+o)]);const g=[],bd=[],h=[];ps.forEach(p=>{p.min.forEach(n=>{if(ZW_GOOD.includes(n))g.push(n);if(ZW_BAD.includes(n))bd.push(n)});[...p.maj,...p.min].forEach(n=>{if(Z.hua[n]!=null)h.push([n,Z.hua[n]])})});return {ps,g,bd,h}}
+function zwHuaJ(Z,p){const hm=[...p.maj,...p.min].filter(n=>Z.hua[n]!=null);return hm.length?P_(ZW_HUA_K[Z.hua[hm[hm.length-1]]],'이','가'):''}
+function jl(s,a,b){return P_(String(s).replace(/<[^>]+>/g,'').replace(/\([^)]*\)/g,'').trim(),a,b)}
+function zwPalHuaSay(Z,p){const hm=[...p.maj,...p.min].filter(n=>Z.hua[n]!=null);return hm.length?hm.map(n=>`${zwK(n)} ${ZW_HUA_K[Z.hua[n]]}(${['복','힘','이름','막힘'][Z.hua[n]]})`).join(', '):''}
+function zwStrengthSay(Z,k,label){const p=Z.pal[k],pc=qPct(ZWQ,zwScore(Z,p.b)),B=zwBundle(Z,p.b);
+  return `${label||p.name} 네 칸 묶음 안에 돕는 별 ${B.g.length}개, 해치는 별 ${B.bd.length}개가 있다. 다 셈하면 <b>${zwLabel(pc)}</b>이다. ${zwPctSay(pc)}`}
+function zwPalStarSay(Z,k){const p=Z.pal[k];const M=zwMain(Z,k),b=p.maj.length?p.b:zm(p.b+6);const T=n=>ZW_TX[n];
+  const f=n=>{const t=T(n);switch(k){case 1:return `곁의 형제나 동료 가운데 <b>${t.ppl}</b>이 있다`;case 3:return `자식이나 아랫사람이 <b>${t.ppl}</b>일 가능성이 크다`;case 7:return `어울리는 친구나 부하, 거래처에 <b>${t.ppl}</b>이 많다`;case 11:return `부모나 윗사람이 <b>${t.ppl}</b>이다`;
+    case 5:return `몸은 <b>${t.body} 쪽</b>을 살펴야 한다`;case 6:return t.out.replace(/\.$/,'');case 9:return t.home.replace(/\.$/,'');case 10:return t.mind.replace(/\.$/,'');
+    case 4:return `${zwSub(n,'이','가')} 보는 돈은 <b>${t.money}</b>이다`;case 8:return `${zwSub(n,'이','가')} 맞는 일은 <b>${t.job}</b>${P_(t.job,'이다','다')}`;case 2:return `${zwSub(n,'이','가')} 보는 배우자 인연은 <b>${t.love}</b>${P_(t.love,'이다','다')}`;default:return ZW_STAR[n].core}};
+  return M.map((n,i)=>(i===0?'':'또 ')+f(n)+`. ${zwSub(n,'은','는')} 이 칸에서 ${zwBrShort(n,b)}이다.`)}
+function zwPalHead(Z,k){const p=Z.pal[k],opp=Z.byB[zm(p.b+6)];
+  return `${p.name}${P_(p.name,'은','는')} ${ZW_PAL_DESC[k]}${P_(ZW_PAL_DESC[k],'을','를')} 보는 방이다. 니 ${p.name}${P_(p.name,'은','는')} ${JI[p.b]}(${JIK[p.b]}) 칸이고, `+(p.maj.length?`큰 별 <b>${zwJoin(p.maj)}</b>${P_(zwK(p.maj[p.maj.length-1]),'이','가')} 앉았다.`:`큰 별이 없는 빈 방이다. 빈 방은 맞은편 ${opp.name}의 <b>${zwJoin(opp.maj)}</b>${P_(zwK(opp.maj[opp.maj.length-1]),'을','를')} 빌려 본다.`)}
+function zwPalExtra(Z,k){const p=Z.pal[k];const g=p.min.filter(n=>ZW_GOOD.includes(n)||n==='天馬'),bd=p.min.filter(n=>ZW_BAD.includes(n)),hs=zwPalHuaSay(Z,p);const o=[];
+  if(g.length)o.push(`돕는 별 ${g.map(n=>`${zwK(n)}(${ZW_MIN_SAY[n]})`).join(', ')}${P_(zwK(g[g.length-1]),'이','가')} 붙었다.`);
+  if(bd.length)o.push(`해치는 별 ${bd.map(n=>`${zwK(n)}(${ZW_MIN_SAY[n]})`).join(', ')}도 앉았다.`);
+  if(hs)o.push(`사화 가운데 ${hs}${zwHuaJ(Z,p)} 이 방에 떨어졌다.`);return o.join(' ')}
+function zwFlaws(S){const Z=zwOf(S);const P=k=>Z.pal[k];const c=[];const jiN=ZW_SIHUA[Z.ys][3],ji=Z.byB[Z.pos[jiN]];
+  if(Z.pos[jiN]===Z.pos['祿存'])c.push({w:5,k:'양타협기',han:'羊陀夾忌',pal:ji.k,def:`막힘 별 ${zwK(jiN)} 화기가 든 ${ji.name} 양옆을 해치는 별 경양과 타라가 끼고 있다. 『자미두수전서』는 「羊陀夾忌為敗局」이라 해서 일을 그르치는 판으로 꼽았다`,sym:`${ZW_THEME[ji.k]} 일이 한번 꼬이면 양쪽에서 조여 오듯 빠져나오기 어렵다.`});
+  else if(ji.k===0)c.push({w:4.5,k:'명궁화기',han:'命宮化忌',pal:0,def:`막힘 별 ${zwK(jiN)} 화기가 니 명궁에 떨어졌다`,sym:'스스로를 들볶고 한 가지에 매달리다 기회를 놓치기 쉽다. 남 탓보다 제 탓을 먼저 해서 속이 곪는다.'});
+  else c.push({w:{2:3.4,4:3.4,8:3.4,10:3,5:3}[ji.k]||2.6,k:`${ZW_PAL[ji.k]} 화기`,han:`${ZW_PAL_H[ji.k]}化忌`,pal:ji.k,def:`막힘 별 ${zwK(jiN)} 화기가 ${ji.name}(${ZW_THEME[ji.k]})에 떨어졌다`,sym:ZW_HUA_PAL[3][ji.k]});
+  const sp=Z.pos['地空'],sj=Z.pos['地劫'],nb=[zm(Z.ming+1),zm(Z.ming-1)];
+  if(sp!==sj&&nb.includes(sp)&&nb.includes(sj))c.push({w:4,k:'공겁협명',han:'空劫夾命',pal:0,def:'비우는 별 지공과 빼앗는 별 지겁이 명궁 양옆을 끼고 있다',sym:'애써 쌓은 게 허무하게 빠져나가거나 다 된 계획이 틀어지는 일을 겪는다.'});
+  const b0=P(0).min.filter(n=>ZW_BAD.includes(n));
+  if(b0.length)c.push({w:b0.length>=2?4:2.5,k:'명궁 살성',han:'命宮煞星',pal:0,def:`명궁에 해치는 별 ${b0.map(zwK).join('·')}${P_(zwK(b0[b0.length-1]),'이','가')} 앉았다`,sym:'성질이 급하거나 거칠어져 사람과 부딪치고, 일이 매끄럽게 넘어가지 않는다.'});
+  const lv=P(0).maj.map(n=>zwBr(n,P(0).b));
+  if(lv.length&&lv.every(l=>l>=5))c.push({w:3.5,k:'주성 함지',han:'主星陷地',pal:0,def:`명궁의 큰 별 ${P(0).maj.map(zwK).join('·')}${P_(zwK(P(0).maj[P(0).maj.length-1]),'이','가')} 모두 어두운 자리에 앉았다`,sym:'타고난 장점보다 단점이 먼저 드러난다. 첫인상에서 손해를 보고 실력이 늦게 인정받는다.'});
+  if(!P(0).maj.length)c.push({w:2.5,k:'명궁 빈 방',han:'命無正曜',pal:0,def:'명궁에 큰 별이 없는 빈 방이다',sym:'주변 사람과 환경에 따라 마음이 쉽게 흔들린다. 스스로 정한 기준이 없으면 남의 판에 끌려다닌다.'});
+  [4,8,2].forEach(k=>{const kk=P(k).min.filter(n=>n==='地空'||n==='地劫');if(kk.length)c.push({w:2.8,k:`${ZW_PAL[k]} 공겁`,han:`${ZW_PAL_H[k]}空劫`,pal:k,def:`${P(k).name}에 비우는 별 ${kk.map(zwK).join('·')}${P_(zwK(kk[kk.length-1]),'이','가')} 앉았다`,sym:{4:'번 돈이 모이지 않고 엉뚱한 데로 샌다.',8:'일이 다 된 듯하다 틀어진다. 이직과 공백이 생긴다.',2:'배우자에게 기대한 것과 실제가 어긋난다.'}[k]})});
+  c.sort((a,b)=>b.w-a.w);c.forEach(f=>f.act=ZW_FLAW_ACT2[f.han]||ZW_FLAW_ACT[f.pal]);return c}
+function zwMedDec(S,k){const Z=zwOf(S),now=ageNow(S),pb=Z.pal[k].b;return zwDecades(Z).filter(d=>d.age[1]>=now&&d.age[0]<=85&&Object.keys(d.hua).some(n=>d.hua[n]===0&&Z.pos[n]===pb)).slice(0,2)}
+function zwLvOf(p){p=Math.max(0,Math.min(99.9,p));let t=1;while(t<7&&p>=ZW_TIER_CUM[t])t++;const lo=ZW_TIER_CUM[t-1],hi=ZW_TIER_CUM[t];const f=Math.max(0,Math.min(.999,(p-lo)/(hi-lo)));const s=Math.floor(f*3),d=t+Math.floor(f*10)/10;return {t,s,d,n:t*3+s,ds:d.toFixed(1)}}
+function zwRankRaw(Z){const base=zwScore(Z,Z.pal[8].b)+.5*zwScore(Z,Z.pal[0].b);const ds=zwDecades(Z).filter(d=>d.age[1]>=30&&d.age[0]<=59);const v=ds.map(d=>d.score);const avg=v.reduce((a,b)=>a+b,0)/v.length;
+  return {mid:base+.4*avg,up:base+.4*Math.max(...v),dn:base+.4*Math.min(...v),ds}}
+function zwRankOf(S){const Z=zwOf(S);const w={org:0,biz:0,pro:0};zwMain(Z,8).forEach(n=>w[ZW_PATH[n]]+=1);zwMain(Z,0).forEach(n=>w[ZW_PATH[n]]+=.5);zwMain(Z,4).forEach(n=>w[ZW_PATH[n]]+=.25);
+  const ord=Object.keys(w).sort((a,b)=>w[b]-w[a]);const path=ord[0],alt=w[ord[1]]>0?ord[1]:null;const r=zwRankRaw(Z);
+  const pm=qPct(ZRQ,r.mid);let Mv=zwLvOf(pm),Hv=r.up>=ZR_TOP?{t:8,s:0,d:8,n:24,ds:'8.0'}:zwLvOf(qPct(ZRQ,r.up)),Lv=zwLvOf(qPct(ZRQ,r.dn));if(Hv.n<Mv.n)Hv=Mv;if(Lv.n>Mv.n)Lv=Mv;
+  const best=r.ds.slice().sort((a,b)=>b.score-a.score)[0],worst=r.ds.slice().sort((a,b)=>a.score-b.score)[0];
+  return {path,alt,P:RANK_PATH[path],Mv,Hv,Lv,mid:Mv.t,hi:Hv.t,lo:Lv.t,pm,best,worst,raw:r}}
+function zwSpouse(S){const Z=zwOf(S),p=Z.pal[2],M=zwMain(Z,2),n=M[0],t=ZW_TX[n],male=S.inp.gender==='M';const pc=qPct(ZWQ,zwScore(Z,p.b));
+  return {Z,p,M,n,t,male,pc,nm:male?'아내':'남편',rows:[['생김새',t.look],['성품',ZW_STAR[n].core.split('. ')[0].replace(/\.$/,'')],['하는 일',t.job.replace(/처럼.*$/,'')],['나이',t.age],['배우자 덕',`${zwLabel(pc)} (백 명 중 ${pc}명을 앞섬)`]]}}
+function zwLoveYear(S,y){const Z=zwOf(S),yb=mod(y-4,12),ys=mod(y-4,10);const yh={};ZW_SIHUA[ys].forEach((n,i)=>yh[n]=i);const sp=Z.pal[2].b;const o=[];let v=0;
+  const lu=ZW_SIHUA[ys][0],ji=ZW_SIHUA[ys][3];
+  if(Z.pos[lu]===sp){v+=2;o.push(`그해 복 별(${zwK(lu)} 화록)이 배우자 칸에 든다`)}
+  if(yb===sp||[4,8,6].some(x=>zm(yb+x)===sp)){v+=1.2;o.push('그해 무대가 배우자 칸과 한 묶음이다')}
+  const hl=zm(3-Z.yb),tx=zm(9-Z.yb);if(yb===hl||yb===tx){v+=1.5;o.push(yb===hl?'혼인을 부르는 홍란(紅鸞) 별 칸이 그해 무대가 된다':'기쁜 일을 부르는 천희(天喜) 별 칸이 그해 무대가 된다')}
+  if(Z.pos[ji]===sp){v-=.5;o.push(`막힘 별(${zwK(ji)} 화기)이 배우자 칸에 들어 다툼을 조심할 해`)}
+  const star=Math.max(1,Math.min(5,Math.round(1+v)));return {y,s:ys,b:yb,v,star,notes:o}}
+function zwLoveText(o){return `<b>${o.y}년</b> ${'★'.repeat(o.star)+'☆'.repeat(5-o.star)} — ${o.notes.length?o.notes.join(', ')+'.':'연애 쪽으로는 조용한 해다.'}`}
+function zwDecLv(d){const pc=qPct(ZWDQ,d.score);return pc>=67?'좋음':pc>=34?'보통':'조심'}
+function zwDecSay(Z,d){const lu=Object.keys(d.hua).find(n=>d.hua[n]===0),ji=Object.keys(d.hua).find(n=>d.hua[n]===3);const pl=n=>Z.byB[Z.pos[n]];
+  return [`이 십 년의 무대는 <b>${d.p.name}</b>(${ZW_THEME[d.p.k]})이다. 십 년 동안 이 칸이 임시 명궁이 된다는 뜻이니, 그동안은 ${ZW_THEME[d.p.k]} 일이 삶의 한가운데로 온다.`,
+    `이 십 년엔 ${zwSub(lu,'이','가')} 복 별(화록)이 되어 <b>${pl(lu).name}</b>에 복이 들고, ${zwSub(ji,'이','가')} 막힘 별(화기)이 되어 <b>${pl(ji).name}</b> 쪽이 막힌다.`]}
+function zwYear(S,y){const Z=zwOf(S),yb=mod(y-4,12),ys=mod(y-4,10);const yh={};ZW_SIHUA[ys].forEach((n,i)=>yh[n]=i);const yp=Z.byB[yb];const pc=qPct(ZWDQ,zwScore(Z,yb,yh));
+  const lu=ZW_SIHUA[ys][0],ji=ZW_SIHUA[ys][3];return {y,yb,ys,yp,pc,lu,ji,lab:pc>=67?'좋은 편':pc>=34?'보통':'조심할 편',
+   say:`<b>${y}년 ${GANK[ys]}${JIK[yb]}년</b>(${pc>=67?'좋음':pc>=34?'보통':'조심'}) — 그해 무대는 ${yp.name}(${ZW_THEME[yp.k]})이다. 복 별은 ${zwK(lu)}${P_(zwK(lu),'이','가')} 되어 ${Z.byB[Z.pos[lu]].name}에, 막힘 별은 ${zwK(ji)}${P_(zwK(ji),'이','가')} 되어 ${Z.byB[Z.pos[ji]].name}에 든다.`}}
+function zwQuoteOf(Z){const p=Z.pal[0],M=p.maj,q=[];
+  if(M.includes('太陽')&&p.b===6)q.push('해 별이 午 칸, 하늘 한가운데 앉았다. 옛 책은 이걸 「日麗中天」, 해가 중천에 빛나는 자리라 해서 높이 쳤다.');
+  if(M.includes('太陰')&&p.b===0)q.push('달 별이 子 칸에 앉았다. 옛 책은 이걸 「水澄桂萼」, 맑은 물에 달빛이 비치는 자리라 해서 높이 쳤다.');
+  if(M.includes('巨門')&&(p.b===0||p.b===6))q.push('말의 별이 子·午 칸에 앉았다. 옛 책은 이걸 「石中隱玉」, 돌 속에 옥이 숨은 자리라 했다. 처음엔 몰라주다 늦게 빛이 난다는 뜻이니라.');
+  const sm=zm(Z.ming+1),sm2=zm(Z.ming-1);if([sm,sm2].includes(Z.pos['太陽'])&&[sm,sm2].includes(Z.pos['太陰'])&&Z.pos['太陽']!==Z.pos['太陰'])q.push('해 별과 달 별이 명궁 양옆을 끼고 있다. 일월협명(日月夾命)이라 해서 귀하게 쳤다.');
+  if([sm,sm2].includes(Z.pos['文昌'])&&[sm,sm2].includes(Z.pos['文曲'])&&Z.pos['文昌']!==Z.pos['文曲'])q.push('문창·문곡이 명궁 양옆을 끼고 있다. 창곡협명(昌曲夾命)이라 글과 말재주가 남다르다.');
+  if(p.min.includes('左輔')&&p.min.includes('右弼'))q.push('좌보·우필이 명궁에 함께 앉았다. 곁에서 돕는 손이 두 겹이다.');
+  return q}
+function zwPatterns(Z){const o=[];Z.pal.forEach(p=>{const all=[...p.maj,...p.min];
+  if(all.includes('天馬')&&(all.includes('祿存')||all.some(n=>Z.hua[n]===0)))o.push(`${p.name}에 움직임 별 천마와 돈 별(${all.includes('祿存')?'녹존':'화록'})이 같이 있다. 녹마교치(祿馬交馳)라 해서 움직일수록 돈이 붙는 자리다.`);
+  if(p.maj.includes('貪狼')&&(p.min.includes('火星')||p.min.includes('鈴星')))o.push(`${p.name}에서 탐랑이 ${p.min.includes('火星')?'화성':'영성'}${P_(p.min.includes('火星')?'화성':'영성','과','와')} 만났다. ${p.min.includes('火星')?'화탐격(火貪格)':'영탐격(鈴貪格)'}이라 해서 뜻밖의 큰돈이나 갑작스러운 기회를 본다. 그만큼 빨리 나가기도 한다.`);
+  if((all.includes('祿存')||all.some(n=>Z.hua[n]===0))&&(p.min.includes('地空')||p.min.includes('地劫')))o.push(`${p.name}에 돈 별과 비우는 별이 함께 있다. 『자미두수전서』에 「祿逢沖破，吉處藏凶」이라 했다. 좋은 것 속에 흉이 숨었다는 말이니, 그 방의 이득은 쉽게 새어 나간다.`)});return o}
+
+function zwPages(S,sea){const Z=zwOf(S);const out=[];const add=(chap,scene,paras,extra)=>out.push(Object.assign({chap,scene,paras:paras.filter(Boolean)},extra||{}));
+  const who=pname(S),L=Z.lunar,HB=JI[S.H.b],male=S.inp.gender==='M';const mp=Z.pal[0],M=zwMain(Z,0),mEmpty=!mp.maj.length,mb=mEmpty?zm(mp.b+6):mp.b;
+  const el0=zwStarEl(M[0]),night=[0,1,10,11].includes(S.H.b),fx=zwFx(sea);
+  // 1장 태어난 날
+  add('자미두수 · 니가 태어난 날',{sea,el:4,night,house:true,fx,interact:'brush',hint:'손가락으로 쓸어 봐라. 안개가 걷힌다'},[
+    `허허, ${who}. 이번엔 별로 니 팔자를 보자. <b>자미두수(紫微斗數)</b>라는 법이니라.`,
+    `니는 음력으로 ${L.y}년 ${L.leap?'윤':''}${L.m}월 ${L.d}일, <b>${HOUR_DESC[S.H.b]}</b>인 ${HB}시(${JIK[S.H.b]}시)에 났다.`+(Z.leapAdj?' 윤달 보름 뒤에 나서 다음 달로 쳐서 판을 세웠다.':''),
+    '사주는 양력 절기로 달을 나누지만, 자미두수는 음력 날짜를 그대로 쓴다. 같은 사람을 두고도 두 법은 출발점부터 다르니라.']);
+  add('자미두수 · 니가 태어난 날',{sea,el:4,big:'紫',bigMode:'stroke'},[
+    '자미두수는 송나라 진희이(陳希夷)가 전했다는 법이고, 『자미두수전서(紫微斗數全書)』라는 책으로 묶였다. 첫머리에 「斗數至玄至微，理旨難明」이라 했다. 이 법이 깊고 미묘해 이치를 밝히기 어렵다는 말이니라.',
+    '어렵게 들려도 얼개는 단순하다. 하늘에 열두 칸짜리 판을 그리고, 태어난 날과 시에 따라 별을 그 칸에 뿌린다. 어느 칸에 어떤 별이 떨어졌나를 읽는 게 전부다. 할애비는 많이 쓰는 별 서른 개 남짓만 골라 쓴다.']);
+  add('자미두수 · 니가 태어난 날',{sea,el:4,interact:'tap',hint:'아무 데나 눌러 봐라'},[
+    `판은 이렇게 세운다. 열두 칸 가운데 寅(인) 칸에서 출발해 태어난 달만큼 앞으로 가고, 거기서 태어난 시만큼 거꾸로 오면 그 칸이 <b>명궁(命宮)</b>, 곧 '나'를 보는 칸이다. 니 명궁은 <b>${JI[Z.ming]}(${JIK[Z.ming]}) 칸</b>이다.`,
+    `명궁이 정해지면 나머지 열한 칸에 형제·배우자·자식·돈·몸 같은 이름이 차례로 붙는다. 그다음 태어난 날로 가장 큰 별인 <b>자미성(紫微星)</b> 자리를 찾는다. 니 자미성은 ${JI[Z.pos['紫微']]} 칸에 떨어졌고, 나머지 큰 별 열셋은 자미성에서 정해진 간격만큼 떨어져 놓인다.`]);
+  // 2장 명반 읽는 법
+  add('명반 읽는 법',{sea,el:4},[`이게 니 <b>명반(命盤)</b>, 별을 뿌려 놓은 판이다. 처음 보면 한자투성이라 눈에 안 들어올 게다. 하나씩 읽는 법을 일러 주마.`,
+    `가운데엔 니 이름과 생일이 있고, 그걸 둘러싼 열두 칸이 인생의 열두 방이다. 붉은 기운이 도는 칸이 '나'(명궁)이고, 흰 테두리 칸이 지금 니가 지나는 십 년이다.`],{block:'zwchart'});
+  add('명반 읽는 법 · 열두 방',{sea,el:4},['칸마다 맡은 일이 있다. 명궁은 나 자신, 형제궁은 형제·동료, 부처궁은 배우자, 자녀궁은 자식·아랫사람, 재백궁은 돈, 질액궁은 몸이다.',
+    '천이궁은 바깥과 이동, 노복궁은 친구·부하, 관록궁은 일, 전택궁은 집, 복덕궁은 마음과 취미, 부모궁은 부모·윗사람이다. 이름이 어려우면 칸 위쪽에 붙은 두 글자(명·형제·부처…)만 보면 된다.',
+    `칸 맨 아래 작은 두 글자(예: ${GAN[mp.s]}${JI[mp.b]})는 그 칸의 간지고, 오른쪽 숫자(예: ${mp.dec[0]}-${mp.dec[1]})는 그 칸이 니 인생의 무대가 되는 나이다.`]);
+  add('명반 읽는 법 · 별과 밝기',{sea,el:4},['칸마다 굵게 쓴 한자가 <b>큰 별(주성)</b> 열네 개다. 그 방의 주인이라 보면 된다. 주인 성격이 그 방의 일을 정한다.',
+    '그 아래 작은 글씨는 <b>곁별</b>이다. 초록 글씨는 돕는 별(좌보·우필·문창·문곡·천괴·천월·녹존)이고, 붉은 글씨는 해치는 별(경양·타라·화성·영성·지공·지겁)이다. 해치는 별을 살성(煞星)이라 부른다.',
+    '큰 별 옆 작은 한자는 <b>밝기</b>다. 같은 별도 어느 칸에 앉느냐에 따라 힘이 다르다. 廟(묘)·旺(왕)이 가장 밝고, 得(득)·利(리)가 그다음, 平(평)이 보통, 不(불)·陷(함)이 어둡다. 밝으면 그 별의 좋은 성질이, 어두우면 나쁜 성질이 먼저 나온다.',
+    '밝기 표는 학파마다 조금씩 다르다. 할애비는 요즘 자미두수 프로그램이 흔히 기본으로 쓰는 『자미두수전서』 계열 7단계 표를 따랐다. 중주파(中州派) 같은 다른 학파는 몇몇 칸을 다르게 보니 알고 보거라.']);
+  add('명반 읽는 법 · 사화와 네 칸 묶음',{sea,el:4},['별 옆에 색 딱지로 붙은 祿·權·科·忌는 <b>사화(四化)</b>다. 태어난 해에 따라 별 네 개의 성질이 바뀐다. 록(祿)은 복과 돈, 권(權)은 힘, 과(科)는 이름, 기(忌)는 막힘과 집착이다. 이 넷이 어느 방에 떨어졌나가 자미두수의 알맹이니라.',
+    `한 방을 볼 땐 그 방 하나만 보지 않는다. 마주 보는 방, 그리고 네 칸씩 떨어진 두 방까지 넷을 묶어 본다. 이걸 <b>삼방사정(三方四正)</b>이라 하는데, 할애비는 쉽게 '네 칸 묶음'이라 부르마. 니 명궁 ${JI[mp.b]} 칸은 ${JI[zm(mp.b+6)]}·${JI[zm(mp.b+4)]}·${JI[zm(mp.b+8)]} 칸과 한 묶음이다.`,
+    '할애비가 강하다 약하다 할 땐, 네 칸 묶음 안의 돕는 별·해치는 별·사화·밝기를 셈해서 무작위로 뽑은 6천 명과 견준 것이다. 그래서 "백 명 중 니보다 낮은 사람이 몇 명"이라는 식으로 말해 주마.']);
+  // 3장 명궁
+  add('명궁 · 니 본바탕',{sea,el:el0,big:'命',bigMode:'stroke'},[
+    mEmpty?`이제 '나'를 보자. 니 명궁 ${JI[mp.b]} 칸엔 큰 별이 없다. 이걸 빈 방, 공궁(空宮)이라 한다. 빈 방은 맞은편 천이궁의 <b>${zwJoin(M)}</b>${P_(zwK(M[M.length-1]),'을','를')} 빌려 쓴다.`:`이제 '나'를 보자. 니 명궁 ${JI[mp.b]} 칸에는 큰 별 <b>${zwJoin(M)}</b>${P_(zwK(M[M.length-1]),'이','가')} 앉았다.`,
+    mEmpty?'빈 방으로 난 사람은 주변 환경과 곁에 있는 사람에 따라 모습이 잘 바뀐다. 누구와 어울리느냐가 남보다 더 중요하다.':M.length>1?`큰 별이 둘이면 두 성격이 한 몸에 섞여 있다는 뜻이다. 하나씩 보고, 둘이 만나 어떻게 되는지 보자.`:`큰 별이 하나면 그 별 성격이 진하게 드러난다.`]);
+  M.slice(0,2).forEach(n=>{const T=ZW_TX[n],l=zwBr(n,mb);
+    add('명궁 · 니 본바탕',{sea,el:zwStarEl(n),big:n[0],bigMode:'outline'},[`<b>${zwK(n)}(${n})</b>${P_(zwK(n),'은','는')} ${ZW_STAR[n].nick}이다.`,ZW_STAR[n].core]);
+    add('명궁 · 니 본바탕',{sea,el:zwStarEl(n)},[zwBrSay(n,mb),l<=3?T.good:l===4?`${T.good} 다만 주변 별이 거칠면 이런 면도 나온다. ${T.bad}`:T.bad,`그래서 할애비가 하나 일러 두마. ${T.tip}`])});
+  {const key=M.length>1?M.slice(0,2).sort((a,b)=>ZW_MAJ.indexOf(a)-ZW_MAJ.indexOf(b)).join('+'):null;const opp=Z.byB[zm(mb+6)];const q=zwQuoteOf(Z);
+    add('명궁 · 두 별의 만남',{sea,el:el0},[key&&ZW_PAIR[key]?ZW_PAIR[key]:mEmpty?`빌려 온 ${zwSub(M[0],'이','가')} 홀로 니 성격을 끌고 간다. 빈 방이라 그 성질이 반쯤만 드러나고, 나머지는 곁에 있는 사람과 환경이 채운다.`:`${zwSub(M[0],'이','가')} 홀로 앉았다. 혼자 앉은 별은 맞은편 칸 별과 짝지어 본다. 맞은편 ${opp.name}에 ${opp.maj.length?`${zwJoin(opp.maj)}${P_(zwK(opp.maj[opp.maj.length-1]),'이','가')} 있어, ${zwK(M[0])}의 성질에 ${zwK(opp.maj[0])}의 ${ZW_STAR[opp.maj[0]].nick} 기운이 섞인다.`:'큰 별이 없어 니 별 혼자 판을 끌고 간다.'}`,...q])}
+  {const g=zwGe(Z),G=ZW_GE[g];add('명궁 · 판의 모양',{sea,el:el0,big:G.han,bigMode:'outline'},[`명궁의 큰 별이 어떤 무리에 속하느냐로 판의 모양을 나눈다. 사주로 치면 격국 같은 거다. 니 판은 <b>${G.name}</b>이다.`,G.desc])}
+  {const g=mp.min.filter(n=>ZW_GOOD.includes(n)||n==='天馬'),bd=mp.min.filter(n=>ZW_BAD.includes(n)),hs=zwPalHuaSay(Z,mp);
+    add('명궁 · 곁별과 사화',{sea,el:el0,interact:'tap',hint:'아무 데나 눌러 봐라'},[
+      g.length?`명궁 곁에 붙은 돕는 별은 ${g.map(n=>`<b>${zwK(n)}</b>(${ZW_MIN_SAY[n]})`).join(', ')}이다. ${ZW_MIN_LONG[g[0]]}`:'명궁엔 돕는 곁별이 없다. 남의 도움보다 제 힘으로 길을 내야 하는 판이다.',
+      bd.length?`해치는 별도 있다. ${bd.map(n=>`<b>${zwK(n)}</b>(${ZW_MIN_SAY[n]})`).join(', ')}. ${ZW_MIN_LONG[bd[0]]}`:'명궁에 해치는 별은 없다. 성질이 크게 거칠어질 걱정은 덜었다.',
+      hs?`사화 가운데 ${hs}${zwHuaJ(Z,mp)} 명궁에 떨어졌다. ${ZW_HUA_PAL[Z.hua[[...mp.maj,...mp.min].find(n=>Z.hua[n]!=null)]][0]}`:'명궁엔 사화가 떨어지지 않았다.'])}
+  add('명궁 · 그릇의 크기',{sea,el:el0},[`이제 명궁의 힘을 재 보자. 명궁 하나만 보지 않고 네 칸 묶음(${[0,6,4,8].map(o=>Z.byB[zm(mp.b+o)].name).join('·')})을 같이 본다.`,zwStrengthSay(Z,0,'명궁'),
+    '힘이 세면 판을 벌여도 버티고, 약하면 판을 줄이고 사람을 써야 한다. 사주의 신강·신약과 비슷한 잣대지만 셈하는 재료가 다르니라.']);
+  // 4장 신궁·명주·국
+  {const bp=Z.byB[Z.body];add('신궁과 국',{sea,el:4},[`명궁이 타고난 나라면, <b>신궁(身宮)</b>은 살면서 몸을 담그는 자리다. 서른 중반이 넘으면 이 자리에 힘이 실린다고 본다. 니 신궁은 <b>${bp.name}</b>에 있다.`,ZW_BODY_SAY[bp.k]||'',
+    `<b>명주(命主)</b>는 명궁 자리로 정하는 별, <b>신주(身主)</b>는 태어난 해로 정하는 별이다. 니 명주는 ${zwK(Z.mingZhu)}, 신주는 ${zwK(Z.shenZhu)}${P_(zwK(Z.shenZhu),'이다','다')}. 명주는 타고난 성질을 거들고, 신주는 살면서 기대는 별로 본다.`]);
+   add('신궁과 국',{sea,el:4},[`별을 뿌리기 전에 <b>국(局)</b>을 먼저 정한다. 명궁 칸 간지의 납음(소리 오행)으로 정하는데, 니는 <b>${Z.juName}</b>이다.`,
+    `국 이름에 붙은 숫자가 첫 무대가 열리는 나이다. ${Z.juName}이니 니 인생 첫 십 년 무대(대한)는 ${Z.ju}세에 열린다. 숫자가 작을수록 운이 일찍 돌고, 클수록 늦게 돈다.`,
+    `무대는 십 년마다 한 칸씩 ${Z.fwd?'시계 방향':'시계 반대 방향'}으로 옮겨 간다. 남자는 양년생, 여자는 음년생이 시계 방향으로 가는 게 법이니라.`])}
+  // 5장 사화
+  add('사화 · 네 별의 변신',{sea,el:4,big:'化',bigMode:'stroke'},[`태어난 해 천간이 ${GAN[Z.ys]}(${GANK[Z.ys]})${P_(GANK[Z.ys],'이라','라')}, 그해 별 네 개가 성질을 바꿨다.`,
+    ZW_SIHUA[Z.ys].map((n,i)=>`${zwK(n)} ${ZW_HUA_K[i]}`).join(', ')+'. 이 가운데 가장 크게 보는 게 복 별(화록)과 막힘 별(화기)이다. 복 별이 든 방은 니 인생에서 복이 고이는 곳이고, 막힘 별이 든 방은 평생 숙제로 남는 곳이니라.']);
+  ZW_SIHUA[Z.ys].forEach((n,i)=>{const p=Z.byB[Z.pos[n]];const opp=Z.byB[zm(p.b+6)];
+    add('사화 · 네 별의 변신',{sea,el:zwStarEl(n),big:ZW_HUA[i],bigMode:i===3?'outline':'stroke'},[`<b>${zwK(n)} ${ZW_HUA_K[i]}(化${ZW_HUA[i]})</b>, ${['복과 돈','힘과 권한','이름과 체면','막힘과 집착'][i]}의 변신이 <b>${p.name}</b>(${ZW_THEME[p.k]})에 떨어졌다.`,ZW_HUA_PAL[i][p.k],
+      i===3?`막힘은 마주 보는 ${opp.name}(${ZW_THEME[opp.k]})까지 건드린다. 두 방의 일은 서두르지 말고 두 번 확인하거라.`:i===0?`복은 네 칸 묶음을 타고 번지니 ${opp.name} 쪽 일도 덩달아 덕을 본다.`:''])});
+  // 6장 열두 방
+  [1,3,6,7,9,10,11].forEach(k=>{const p=Z.pal[k],M2=zwMain(Z,k);
+    add(`열두 방 · ${p.name}`,{sea,el:zwStarEl(M2[0]),big:ZW_PAL_H[k][0],bigMode:'outline'},[zwPalHead(Z,k),zwPalStarSay(Z,k).join(' '),zwPalExtra(Z,k),zwStrengthSay(Z,k)])});
+  // 7장 곁별
+  add('곁별 · 돕는 별과 해치는 별',{sea,el:4,interact:'tap',hint:'아무 데나 눌러 봐라'},['이번엔 곁별들이 어느 방에 흩어졌나 보자. 곁별은 큰 별을 거들거나 흔드는 별이다.',
+    '『자미두수전서』에 「諸星吉，逢凶也吉；諸星凶，逢吉也凶」이라 했다. 주인 별이 좋으면 나쁜 곁별을 만나도 크게 안 다치고, 주인 별이 나쁘면 좋은 곁별이 와도 다 못 살린다는 말이다. 그러니 곁별은 큰 별 다음에 곁들여 보는 거니라.']);
+  {const items=ZW_MIN.map(n=>[n,Z.byB[Z.pos[n]]]);for(let i=0;i<items.length;i+=4){const g=items.slice(i,i+4);
+    add('곁별 · 돕는 별과 해치는 별',{sea,el:4,big:g[0][0][0],bigMode:'outline'},g.map(([n,p])=>`<b>${zwK(n)}(${n})</b> · ${p.name} — ${ZW_MIN_LONG[n]} ${ZW_BAD.includes(n)?`${ZW_THEME[p.k]} 쪽에 ${ZW_MIN_SAY[n]}${P_(ZW_MIN_SAY[n],'이','가')} 끼기 쉽다.`:`${ZW_THEME[p.k]} 쪽에 ${ZW_MIN_SAY[n]}${P_(ZW_MIN_SAY[n],'이','가')} 따른다.`}`))}}
+  {const pt=zwPatterns(Z);if(pt.length)add('곁별 · 눈에 띄는 배치',{sea,el:4,interact:'stamp',stamp:'格',hint:'도장을 눌러 봐라'},['별들이 모여 이름 붙은 배치를 이룬 데가 있다.',...pt.slice(0,3)])}
+  // 8장 흠·처방
+  {const F=zwFlaws(S),f=F[0],f2=F[1];const md=zwMedDec(S,f.pal);
+    add('가장 큰 흠',{sea,el:4,big:f.han[0],bigMode:'stroke'},[`니 명반에서 제일 크게 걸리는 게 하나 있다. <b>${f.k}(${f.han})</b>${P_(f.k,'이다','다')}.`,`${f.def}.`,`삶에선 이렇게 드러난다. ${f.sym}`,f2?`그다음으로 걸리는 건 ${f2.k}(${f2.han})${P_(f2.k,'이다','다')}. ${f2.def}. 무게는 첫째보다 가볍다.`:'']);
+    add('가장 큰 흠 · 처방',{sea,el:4,interact:'stamp',stamp:'處方',hint:'도장을 찍어 봐라'},['이렇게 움직이거라.',...f.act.map((a,i)=>`<b>${i+1}.</b> ${a}`),
+      md.length?`약은 복 별이 그 방으로 들어오는 때다. ${md.map(d=>`<b>${d.age[0]}~${d.age[1]}세</b>`).join(', ')} 무대에 복 별이 ${Z.pal[f.pal].name}으로 든다. ${md[0].age[0]<=ageNow(S)?'지금이 그때니 위에 적은 걸 지금 하거라.':'그때까진 위에 적은 행동으로 버티는 수밖에 없다.'}`:`앞으로 남은 무대에선 복 별이 ${Z.pal[f.pal].name}으로 바로 들어오지 않는다. 운을 기다리기보다 위에 적은 행동이 곧 약이니라.`])}
+  // 9장 재물
+  add('재물',{sea,el:zwStarEl(zwMain(Z,4)[0]),fx:'coin',interact:'tap',hint:'눌러 봐라. 엽전이 떨어진다'},['돈 얘기를 해 보자. 자미두수에서 돈은 <b>재백궁(財帛宮)</b>으로 본다.',zwPalHead(Z,4),...zwPalStarSay(Z,4)]);
+  {const dl=zwDecades(Z).filter(d=>d.age[0]<=80);const pb=Z.pal[4].b;const lu=dl.filter(d=>Object.keys(d.hua).some(n=>d.hua[n]===0&&Z.pos[n]===pb)),ji=dl.filter(d=>Object.keys(d.hua).some(n=>d.hua[n]===3&&Z.pos[n]===pb));const tp=Z.pal[9];
+    add('재물',{sea,el:4},[zwPalExtra(Z,4)||'재백궁엔 곁별도 사화도 떨어지지 않아 큰 별 성격대로 간다.',zwStrengthSay(Z,4,'재백궁'),
+      lu.length?`복 별이 재백궁으로 드는 무대는 <b>${lu.map(d=>`${d.age[0]}~${d.age[1]}세`).join(', ')}</b>다. 그 십 년에 돈길이 넓어진다.`:'',ji.length?`막힘 별이 재백궁으로 드는 무대는 ${ji.map(d=>`${d.age[0]}~${d.age[1]}세`).join(', ')}다. 그때는 빚과 보증을 멀리하거라.`:'',
+      `모은 돈이 머무는 곳은 전택궁(집)이다. 니 전택궁은 ${qPct(ZWQ,zwScore(Z,tp.b))>=50?'제법 단단해서 번 돈을 집과 땅으로 묶어 두기 좋다.':'힘이 약한 편이라 번 돈을 집에 묶기보다 따로 떼어 두는 게 낫다.'}`])}
+  // 10장 일
+  add('일',{sea,el:zwStarEl(zwMain(Z,8)[0])},['일 얘기다. 자미두수에서 일과 직업은 <b>관록궁(官祿宮)</b>으로 본다.',zwPalHead(Z,8),...zwPalStarSay(Z,8),zwPalExtra(Z,8),zwStrengthSay(Z,8,'관록궁')]);
+  {const R=zwRankOf(S),P=R.P,nm=(k,v)=>`<b>${v.ds}단 ${P.ladder[k-1]}</b>(옛날로 치면 ${P.old[k-1]})`;
+    add('일 · 오를 자리',{sea,el:zwStarEl(zwMain(Z,8)[0])},[`어디까지 올라갈 수 있나 보자. 할애비는 관록궁과 명궁의 힘에, 서른에서 쉰아홉까지 무대의 좋고 나쁨을 얹어 본다. 사주 풀이와 같은 여덟 단 사다리를 쓰니 둘을 견줘 봐도 된다.`,
+      `관록궁과 명궁의 별로 보면 <b>${P.lead}</b>에서 크는 쪽이다.`+(R.alt?` 두 번째로는 ${RANK_PATH[R.alt].lead}도 맞는다.`:''),
+      `<b>평범하게 가면</b> ${nm(R.mid,R.Mv)} 언저리다. 같은 셈법으로 6천 명을 돌려 보면, ${zwPctSay(R.pm)}`]);
+    add('일 · 오를 자리',{sea,el:zwStarEl(zwMain(Z,8)[0])},[(R.Hv.n===R.Mv.n?'<b>잘 풀려도</b> 평범할 때와 같은 칸이다.':`<b>잘 풀리면</b> ${nm(R.hi,R.Hv)}까지 간다.`)+(R.best?` 그 갈림길은 <b>${R.best.age[0]}~${R.best.age[1]}세 ${R.best.p.name}</b> 무대다.`:''),
+      (R.Lv.n===R.Mv.n?'<b>안 풀려도</b> 평범할 때와 같은 칸에 머문다.':`<b>안 풀리면</b> ${nm(R.lo,R.Lv)}에 머문다.`)+(R.worst?` 조심할 무대는 ${R.worst.age[0]}~${R.worst.age[1]}세 ${R.worst.p.name}이다.`:''),'밝게 칠한 줄이 평범하게 갔을 때다. 소수점은 그 단 안에서 얼마나 올라왔는지다.'],{block:'zwrank'})}
+  // 11장 인연
+  {const X=zwSpouse(S);add('인연',{sea,el:zwStarEl(X.n),fx:'petal'},[`인연은 <b>부처궁(夫妻宮)</b>으로 본다. 남녀 가리지 않고 배우자는 이 방 하나로 본다는 게 사주와 다른 점이다.`,zwPalHead(Z,2),...zwPalStarSay(Z,2)]);
+   add('인연',{sea,el:zwStarEl(X.n),fx:'petal'},[zwPalExtra(Z,2)||'부처궁엔 곁별도 사화도 없어 큰 별 성격대로 간다.',zwStrengthSay(Z,2,'부처궁'),
+     X.pc<34?'약하다는 건 인연이 없다는 말이 아니다. 기대를 낮추고 역할을 나눠 맡으면 탈이 줄어든다는 뜻이니라.':X.pc>=67?'배우자 자리가 단단하니 짝을 잘 고르면 그 덕을 크게 본다.':'보통이란 건 서로 하기 나름이라는 말이다.']);
+   add('인연 · 배우자 그림',{sea,el:zwStarEl(X.n),fx:'petal'},[`이번엔 니 ${X.nm} 될 사람을 그려 보자. 부처궁의 큰 별 ${zwK(X.n)}로 본다.`,`생김새는 <b>${X.t.look}</b>이다.`,`성품은 ${zwK(X.n)}의 성질 그대로다. ${ZW_STAR[X.n].core}`,
+     `하는 일은 <b>${X.t.job}</b> 쪽일 가능성이 크다. 나이는 <b>${X.t.age}</b>${P_(X.t.age,'이','가')} 맞는다. 생김새와 나이는 옛 책에 없는 민간 통변이라 근거가 약하니 재미로 들어라.`],{block:'zwspouse'});
+   if(ageNow(S)>=15){const y0=new Date().getFullYear();add('인연 · 연애운',{sea,el:zwStarEl(X.n),fx:'petal',interact:'tap',hint:'아무 데나 눌러 봐라'},['해마다 연애 기운이 어떻게 드나 보자. 그해 복 별이 배우자 칸에 드는지, 그해 무대가 배우자 칸과 묶이는지, 혼인을 부르는 홍란·천희 별 칸이 무대가 되는지를 본다.',...[0,1,2].map(k=>zwLoveText(zwLoveYear(S,y0+k)))])}
+   add('인연 · 자식',{sea,el:zwStarEl(zwMain(Z,3)[0])},['자식과 아랫사람은 <b>자녀궁(子女宮)</b>으로 본다.',zwPalHead(Z,3),...zwPalStarSay(Z,3),zwPalExtra(Z,3)])}
+  // 12장 몸
+  add('몸',{sea,el:zwStarEl(zwMain(Z,5)[0])},['몸은 <b>질액궁(疾厄宮)</b>으로 본다.',zwPalHead(Z,5),...zwPalStarSay(Z,5),
+    (()=>{const bd=Z.pal[5].min.filter(n=>ZW_BAD.includes(n));return bd.length?`해치는 별 ${bd.map(zwK).join('·')}${P_(zwK(bd[bd.length-1]),'이','가')} 앉아 ${bd.includes('擎羊')?'다치거나 수술할 일, ':''}${bd.some(n=>n==='火星'||n==='鈴星')?'열과 염증, ':''}${bd.includes('陀羅')?'오래 끄는 잔병, ':''}${bd.some(n=>n==='地空'||n==='地劫')?'갑작스러운 탈, ':''}이런 쪽을 조심하거라.`.replace(', 이런',' 이런'):''})(),
+    '이건 옛 별자리 배속일 뿐이니, 몸이 아프면 할애비 말 말고 병원부터 가거라.']);
+  // 13장 운의 길
+  {const decs=zwDecades(Z);const now=ageNow(S);const cur=decs.find(d=>now>=d.age[0]&&now<=d.age[1]);const ci=decs.indexOf(cur);const nx=ci>=0?decs[ci+1]:null;const live=decs.filter(d=>d.age[0]<=80);const best=live.slice().sort((a,b)=>b.score-a.score)[0],worst=live.slice().sort((a,b)=>a.score-b.score)[0];
+    add('운의 길 · 대한표',{sea,el:4},[`자미두수의 십 년 운을 <b>대한(大限)</b>이라 한다. 십 년마다 무대가 되는 칸이 한 칸씩 옮겨 가고, 그 칸의 천간으로 또 네 별이 변한다. 칸마다 그 칸의 네 칸 묶음과 그 십 년의 사화를 셈해 좋음·보통·조심을 붙였다.`,'칸을 눌러 봐라. 그 십 년의 무대가 명반에서 어디인지 보인다.'],{block:'zwdec'});
+    if(cur)add('운의 길 · 지금 무대',{sea,el:zwStarEl(zwMain(Z,cur.p.k)[0]),big:'限',bigMode:'stroke'},[`지금 ${now}세인 너는 <b>${cur.age[0]}~${cur.age[1]}세 무대</b>를 지나고 있다. 할애비 셈으로는 <b>${zwDecLv(cur)}</b>이다.`,...zwDecSay(Z,cur)]);
+    if(nx&&nx.age[0]<=90)add('운의 길 · 다음 무대',{sea,el:zwStarEl(zwMain(Z,nx.p.k)[0])},[`그다음 <b>${nx.age[0]}~${nx.age[1]}세 무대</b>는 <b>${zwDecLv(nx)}</b>이다.`,...zwDecSay(Z,nx)]);
+    add('운의 길 · 좋은 때와 조심할 때',{sea,el:4,interact:'tap',hint:'아무 데나 눌러 봐라'},[`여든까지 무대 가운데 가장 좋은 건 <b>${best.age[0]}~${best.age[1]}세 ${best.p.name}</b> 무대다. ${best.age[1]<now?'이미 지나왔으니 그때 쌓은 걸 지키는 게 이제부터의 일이다.':'그 십 년엔 몸을 아끼지 말고 판을 벌여라.'}`,
+      `가장 숨이 찬 건 <b>${worst.age[0]}~${worst.age[1]}세 ${worst.p.name}</b> 무대다. ${worst.age[1]<now?'이미 지나온 고비다.':'그땐 넓히기보다 지키는 쪽을 고르거라.'}`]);
+    if(now>=1){const y0=new Date().getFullYear();const a=zwYear(S,y0),b=zwYear(S,y0+1);
+      add('운의 길 · 올해와 내년',{sea,el:4},[`해마다 바뀌는 운은 <b>유년(流年)</b>이라 한다. 그해 지지 칸이 그해의 무대가 되고, 그해 천간으로 또 네 별이 변한다.`,a.say+` 막힘 별이 든 방의 일은 서두르지 말거라.`,b.say])}}
+  // 14장 당부
+  {const g=ZW_GE[zwGe(Z)],F=zwFlaws(S)[0];
+   add('할애비의 당부',{sea,el:el0,house:true,fx},[g.adv,`그리고 니 명반의 가장 큰 숙제는 ${F.k}${P_(F.k,'이다','다')}. ${F.act[0]}`]);
+   add('할애비의 당부',{sea,el:el0,big:'紫',bigMode:'still',interact:'stamp',stamp:'終',hint:'도장 찍고 마무리하자'},['명반은 하늘이 그려 준 지도다. 별이 어디 있는지 안다고 길이 저절로 걸어지진 않지.',`오늘 들은 얘기 중에 마음에 걸리는 게 하나 있으면 그거 하나만 붙들고 가 보거라. ${who}, 할애비는 늘 니 편이니라.`])}
   return out}
-/* ── 사주 + 자미두수 나란히 ── */
-function bothCmp(S){const Z=zwOf(S),L=S.life||lifeCurve(S);S.life=L;const RK=rankOf(S,L),X=spouseOf(S);
+
+/* ── 사주 + 자미두수 함께 보기 ── */
+const DM_TAG=[['앞장','원칙','고집','추진'],['사교','감성','변화'],['앞장','말','사교','보살핌'],['감성','궁리','보살핌'],['안정','고집','보살핌'],['안정','보살핌','재물'],['추진','원칙','독립','고집'],['감성','원칙','궁리'],['변화','궁리','사교'],['감성','궁리','보살핌']];
+const GRP_TAG=['독립','말','재물','원칙','궁리'];
+function bothTags(S){const Z=zwOf(S);const tot=S.grpScore.reduce((a,b)=>a+b,0);const g=[0,1,2,3,4].sort((a,b)=>S.grpScore[b]-S.grpScore[a])[0];
+  const sj=[...new Set([...DM_TAG[S.dm],GRP_TAG[g]])];const zw=[...new Set(zwMain(Z,0).flatMap(n=>ZW_TX[n].tag))];
+  return {sj,zw,g,both:sj.filter(t=>zw.includes(t)),onlyS:sj.filter(t=>!zw.includes(t)),onlyZ:zw.filter(t=>!sj.includes(t))}}
+function bothCmp(S){const Z=zwOf(S),L=S.life||lifeCurve(S);S.life=L;const RK=rankOf(S,L),X=spouseOf(S),ZR=zwRankOf(S);
   const roleP={용신:90,희신:70,한신:50,구신:30,기신:15}[X.role];
   const zp=k=>qPct(ZWQ,zwScore(Z,Z.pal[k].b));
   const rows=[
     {k:'재물',saju:qPct(MOQ,L.money),sajuTx:`평생 벌 돈 약 ${fmtEok(L.money)}`,zw:zp(4),zwTx:`재백궁 ${zwPalLine(Z,4)}`},
-    {k:'일',saju:Math.max(1,qPct(SCQ,RK.sc)),sajuTx:`오를 자리 ${RK.P.name} 길, 평범하면 ${RK.P.ladder[RK.mid-1]}`,zw:zp(8),zwTx:`관록궁 ${zwPalLine(Z,8)}`},
-    {k:'배우자',saju:roleP,sajuTx:`배우자 별이 ${X.role}`,zw:zp(2),zwTx:`부처궁 ${zwPalLine(Z,2)}`}];
+    {k:'일',saju:Math.max(1,qPct(SCQ,RK.sc)),sajuTx:`${RK.P.name} 길, 평범하면 ${RK.Mv.ds}단 ${RK.P.ladder[RK.mid-1]}`,zw:ZR.pm,zwTx:`${ZR.P.name} 길, 평범하면 ${ZR.Mv.ds}단 ${ZR.P.ladder[ZR.mid-1]}`},
+    {k:'배우자',saju:roleP,sajuTx:`배우자 별이 ${X.role}`,zw:zp(2),zwTx:`부처궁 ${zwPalLine(Z,2)}`},
+    {k:'그릇',saju:Math.round(Math.min(99,Math.max(1,(S.ratio-.15)/.7*100))),sajuTx:`${S.strength}, 돕는 기운 ${Math.round(S.ratio*100)}%`,zw:zp(0),zwTx:`명궁 ${zwPalLine(Z,0)}`}];
   rows.forEach(r=>{r.v=r.saju>=60&&r.zw>=60?'둘 다 강하다':r.saju<=40&&r.zw<=40?'둘 다 약하다':Math.abs(r.saju-r.zw)>=35?'두 법이 엇갈린다':'둘 다 중간이다';r.agree=!/엇갈/.test(r.v)});
   const decs=zwDecades(Z).filter(d=>d.age[0]<=80);const zb=decs.slice().sort((a,b)=>b.score-a.score)[0];const sb=S.daeun[L.bestDai];
   const ov=Math.max(0,Math.min(zb.age[1],sb.age+9)-Math.max(zb.age[0],sb.age)+1);
-  return {rows,zb,sb,ov}}
-function bothPages(S,sea){const Z=zwOf(S),C=bothCmp(S);const out=[];const add=(chap,scene,paras,extra)=>out.push(Object.assign({chap,scene,paras},extra||{}));
-  const dm=S.dm,M=zwMain(Z,0);
-  add('사주와 자미두수',{sea,el:GAN_EL[dm],big:'合',bigMode:'stroke'},['이번엔 사주와 자미두수를 나란히 놓고 보자. 사주는 태어난 순간의 절기와 간지 여덟 글자로, 자미두수는 음력 날짜와 시로 별을 벌여 본다. 출발점이 다른 두 법이다.',
-    '그래서 둘이 같은 말을 하는 곳과 다른 말을 하는 곳을 그대로 보여 주마. 미리 말해 두자면, 두 법이 같은 결론을 낸다고 맞을 확률이 올라간다는 근거는 없다. 각 법 안에서 판단이 일관된지 보는 정도로 쓰거라.']);
-  add('사주와 자미두수 · 두 판',{sea,el:GAN_EL[dm]},['왼쪽이 사주 만세력, 아래가 자미두수 명반이다.'],{block:'chart'});
-  add('사주와 자미두수 · 두 판',{sea,el:4},['자미두수 명반이다.'],{block:'zwchart'});
-  add('사주와 자미두수 · 성격',{sea,el:GAN_EL[dm]},[`사주로 보면 니 본바탕은 <b>${GANK[dm]}${ELK[GAN_EL[dm]]}(${GAN[dm]})</b>이다. ${String(DM_STORY[dm][1]||'').split('. ').slice(0,2).join('. ')}`.trim(),
-    `자미두수로 보면 명궁에 <b>${zwJoin(M)}</b>${P_(zwK(M[M.length-1]),'이','가')} 있다. ${ZW_STAR[M[0]].core}`,
-    '성격은 두 법을 점수로 맞대기 어려워 나란히만 둔다. 둘 중 니가 더 맞다고 느끼는 쪽이 있으면 그쪽 설명에 무게를 두거라.']);
-  C.rows.forEach(r=>add('사주와 자미두수 · '+r.k,{sea,el:GAN_EL[dm]},[`${r.k}은 <b>${r.v}</b>.`,`사주: ${r.sajuTx}. 같은 셈법 기준 아래에서 ${r.saju}% 자리.`,`자미두수: ${r.zwTx}. 같은 셈법 기준 아래에서 ${r.zw}% 자리.`],{block:'cmp',cmp:r}));
-  add('사주와 자미두수 · 시기',{sea,el:GAN_EL[dm]},[`사주로 가장 좋은 십 년은 <b>${C.sb.age}~${C.sb.age+9}세 ${gjK(C.sb)} 대운</b>이다.`,`자미두수로 가장 좋은 십 년은 <b>${C.zb.age[0]}~${C.zb.age[1]}세 ${C.zb.p.name} 대한</b>이다.`,
-    C.ov>0?`두 법이 겹치는 해가 ${C.ov}년 있다. ${Math.max(C.zb.age[0],C.sb.age)}~${Math.min(C.zb.age[1],C.sb.age+9)}세가 두 법 모두 좋다고 가리키는 때다.`:'두 법이 가리키는 좋은 때가 겹치지 않는다. 어느 한쪽만 믿고 큰 결정을 걸지 말거라.']);
-  const ag=C.rows.filter(r=>r.agree).length;
-  add('사주와 자미두수 · 정리',{sea,el:GAN_EL[dm]},[`재물·일·배우자 세 가지 가운데 두 법이 같은 방향을 가리킨 건 ${ag}가지다.`,...C.rows.map(r=>`${r.k}: ${r.v} (사주 ${r.saju}% · 자미두수 ${r.zw}%)`),
-    `시기: ${C.ov>0?`${Math.max(C.zb.age[0],C.sb.age)}~${Math.min(C.zb.age[1],C.sb.age+9)}세에서 겹친다`:'겹치지 않는다'}.`],{block:'summary'});
+  return {rows,zb,sb,ov,RK,ZR}}
+function bothTimeline(S){const Z=zwOf(S),decs=zwDecades(Z);const out=[];for(let a=10;a<=80;a+=10){const m=a+5;
+  const sd=S.daeun.filter(d=>d.age<=m).slice(-1)[0];const zd=decs.find(d=>m>=d.age[0]&&m<=d.age[1]);if(!sd||!zd)continue;
+  const sl=luckFavor(S,sd.s,sd.b)[1],zl=zwDecLv(zd);out.push({a,sd,zd,sl,zl,same:sl===zl,opp:(sl==='좋음'&&zl==='조심')||(sl==='조심'&&zl==='좋음')})}return out}
+function bothPages(S,sea){const Z=zwOf(S),C=bothCmp(S);const out=[];const add=(chap,scene,paras,extra)=>out.push(Object.assign({chap,scene,paras:paras.filter(Boolean)},extra||{}));
+  const dm=S.dm,de=GAN_EL[dm],M=zwMain(Z,0),who=pname(S),fx=zwFx(sea),now=ageNow(S);const R=k=>C.rows.find(r=>r.k===k);
+  const pct=p=>`백 명 가운데 ${p}명을 앞서는 자리`;
+  // 1장 들어가며
+  add('사주와 자미두수',{sea,el:de,house:true,fx,big:'合',bigMode:'stroke'},[`허허, ${who}. 이번엔 사주와 자미두수를 나란히 놓고 보자.`,
+    '사주는 태어난 순간의 절기와 간지 여덟 글자로 본다. 자미두수는 음력 날짜와 시로 하늘에 별을 벌여 본다. 같은 날 태어난 같은 사람을 두고 출발점이 다른 두 법이 각각 무슨 말을 하는지 듣는 거다.']);
+  add('사주와 자미두수',{sea,el:de},['미리 분명히 해 두마. 두 법이 같은 말을 한다고 맞을 확률이 올라간다는 근거는 없다. 둘 다 옛사람이 만든 틀이라, 같은 말을 하면 그 틀들이 같은 쪽을 가리킨다는 뜻일 뿐이다.',
+    '그래도 쓸모는 있다. 두 법이 같이 짚는 건 니가 한 번 더 귀담아들을 만하고, 엇갈리는 건 한쪽 말만 믿고 큰 결정을 걸면 안 된다는 신호로 쓰면 된다. 할애비는 둘 다 백 명 줄 세우기로 바꿔서 견줘 주마.']);
+  // 2장 두 판
+  add('두 판',{sea,el:de},['먼저 사주 만세력이다. 기둥 넷에 글자 여덟, 그중 일주 위 글자가 니 자신이다. 글자 색이 오행이다.',`니 일간은 <b>${GAN[dm]}(${GANK[dm]}${ELK[de]})</b>이다.`],{block:'chart'});
+  add('두 판',{sea,el:4},['다음은 자미두수 명반이다. 열두 칸이 인생의 열두 방이고, 굵은 한자가 그 방의 주인 별이다. 붉은 기운이 도는 칸이 나 자신(명궁)이다.',`니 명궁엔 <b>${zwJoin(M)}</b>${P_(zwK(M[M.length-1]),'이','가')} ${Z.pal[0].maj.length?'앉았다':'맞은편에서 빌려 왔다'}.`],{block:'zwchart'});
+  add('두 법이 보는 자리',{sea,el:de,interact:'tap',hint:'아무 데나 눌러 봐라'},['처음 보는 사람을 위해 두 법이 같은 걸 어디서 보는지 짝을 맞춰 주마.',
+    '나 자신은 사주에선 일간(일주 위 글자), 자미두수에선 명궁이다. 돈은 사주에선 재성, 자미두수에선 재백궁이다. 일과 벼슬은 사주에선 관성, 자미두수에선 관록궁이다.',
+    `배우자는 사주에선 ${S.inp.gender==='M'?'남자라 재성':'여자라 관성'}과 일지(배우자 자리), 자미두수에선 남녀 상관없이 부처궁이다. 부모와 문서는 사주에선 인성, 자미두수에선 부모궁이다. 형제와 동료는 사주에선 비겁, 자미두수에선 형제궁이다.`,
+    '십 년 운은 사주에선 대운, 자미두수에선 대한이고, 한 해 운은 사주에선 세운, 자미두수에선 유년이다.']);
+  // 3장 본바탕
+  {const T=bothTags(S);
+    add('본바탕 · 사주가 본 나',{sea,el:de,big:GAN[dm],bigMode:'stroke'},[String(DM_STORY[dm][0]),String(DM_STORY[dm][1]).split('. ').slice(0,2).join('. ').replace(/\.?$/,'.'),`여덟 글자 가운데 가장 힘이 센 무리는 <b>${GROUP[T.g]}</b>이고, 그릇의 모양(격국)은 <b>${S.gyeok}</b>이다.`]);
+    add('본바탕 · 자미두수가 본 나',{sea,el:zwStarEl(M[0]),big:M[0][0],bigMode:'outline'},[`자미두수로 보면 명궁의 ${zwJoin(M)}${P_(zwK(M[M.length-1]),'이','가')} 니 성격을 말한다.`,...M.slice(0,2).map(n=>`${zwSub(n,'은','는')} ${ZW_STAR[n].nick}이다. ${ZW_STAR[n].core}`),`판의 모양은 <b>${ZW_GE[zwGe(Z)].name}</b>이다.`]);
+    add('본바탕 · 겹치는 데',{sea,el:de,interact:'tap',hint:'아무 데나 눌러 봐라'},['두 법이 말한 성격을 낱말로 추려 견줘 보자.',`사주가 짚은 건 ${T.sj.map(t=>ZW_TAG_SAY[t]).join(', ')}이다.`,`자미두수가 짚은 건 ${T.zw.map(t=>ZW_TAG_SAY[t]).join(', ')}이다.`,
+      T.both.length?`둘이 같이 짚은 건 <b>${T.both.map(t=>ZW_TAG_SAY[t]).join(', ')}</b>이다. 이건 두 법 모두에서 나온 얘기니 한 번 더 새겨 두거라.`:'둘이 같이 짚은 낱말은 없다. 성격만큼은 두 법이 꽤 다른 그림을 그렸다.']);
+    add('본바탕 · 다른 데',{sea,el:de},[T.onlyS.length?`사주만 짚은 건 ${T.onlyS.map(t=>ZW_TAG_SAY[t]).join(', ')}이다.`:'',T.onlyZ.length?`자미두수만 짚은 건 ${T.onlyZ.map(t=>ZW_TAG_SAY[t]).join(', ')}이다.`:'',
+      '한쪽만 짚은 성격은 니가 직접 대 보거라. 니 생각에 더 맞는 쪽 설명에 무게를 두면 된다. 성격은 점수로 맞대기 어려워 할애비가 판정하지 않는다.'])}
+  // 4장 그릇
+  {const r=R('그릇');add('그릇 · 힘의 크기',{sea,el:de},['그릇, 곧 제 힘이 얼마나 센지를 견줘 보자.',`사주는 나를 돕는 기운의 비율로 본다. 니는 <b>${r.sajuTx}</b>, ${pct(r.saju)}다.`,`자미두수는 명궁 네 칸 묶음의 힘으로 본다. 니는 ${pct(r.zw)}다.`,`둘을 놓고 보면 <b>${r.v}</b>.`],{block:'cmp',cmp:r});
+   add('그릇 · 판의 모양',{sea,el:de},[`사주의 그릇 모양은 ${S.gyeok}, 자미두수의 판 모양은 ${ZW_GE[zwGe(Z)].name}이다.`,`${S.gyeok}${P_(S.gyeok,'은','는')} ${GYEOK[S.gyeok].env}에 놓이기 쉬운 그릇이고, ${ZW_GE[zwGe(Z)].name}${P_('판','은','는')} ${ZW_GE[zwGe(Z)].desc.split('. ').slice(-2).join('. ')}`,'두 틀은 나누는 기준이 달라 일대일로 맞대지 않는다. 둘 다 니가 어떤 판에서 힘을 쓰는지를 말하는 거니, 겹치는 그림을 찾아 읽거라.'])}
+  // 5장 오행
+  {const ye=S.yong.el,zel=[...new Set(M.map(zwStarEl))],jel={2:4,3:0,4:3,5:2,6:1}[Z.ju];
+    add('다섯 기운',{sea,el:ye,big:ELH[ye],bigMode:'stroke'},[`사주는 오행의 치우침을 보고 약이 되는 기운을 고른다. 니 용신, 곧 니 팔자가 가장 반기는 기운은 <b>${ELK[ye]}(${ELH[ye]})</b>이다.`,
+      `자미두수에도 오행이 있다. 명궁 별 ${M.map(n=>`${zwSub(n,'은','는')} ${ELK[zwStarEl(n)]}`).join(', ')} 기운이고, 판의 국은 ${Z.juName}, ${ELK[jel]} 기운이다.`,
+      zel.includes(ye)||jel===ye?`명궁 별${jel===ye&&!zel.includes(ye)?'은 아니지만 국':''}의 기운이 니 용신과 같은 ${ELK[ye]}이다. 자미두수가 그린 니 모습에 사주가 반기는 기운이 이미 들어 있다는 뜻으로 읽을 만하다.`:`명궁 별과 국의 기운 가운데 니 용신 ${ELK[ye]}${P_(ELK[ye],'은','는')} 없다. 타고난 모습과 필요한 기운이 다르니, ${ELK[ye]} 기운을 생활에서 일부러 채워 주는 게 좋다.`,
+      '다만 자미두수는 원래 오행으로 길흉을 따지는 법이 아니다. 이 대목은 두 법을 잇는 다리 정도로만 보거라.'])}
+  // 6장 흠
+  {const fs=flawsOf(S)[0],fz=zwFlaws(S)[0];const dom={0:'나 자신',1:'사람',2:'배우자',3:'자식',4:'돈',5:'몸',6:'바깥',7:'사람',8:'일',9:'집',10:'마음',11:'윗사람'};
+    add('흠 · 두 법이 본 약점',{sea,el:de,big:'病',bigMode:'stroke'},[`사주에서 가장 크게 걸리는 건 <b>${fs.k}(${fs.han})</b>${P_(fs.k,'이다','다')}. ${fs.def}.`,`자미두수에서 가장 크게 걸리는 건 <b>${fz.k}(${fz.han})</b>${P_(fz.k,'이다','다')}. ${fz.def}.`,
+      `사주의 흠은 삶에서 이렇게 나온다. ${fs.sym}`,`자미두수의 흠은 이렇게 나온다. ${fz.sym}`]);
+    add('흠 · 처방',{sea,el:de,interact:'stamp',stamp:'處方',hint:'도장을 찍어 봐라'},['두 법의 처방을 한데 모았다.',...fs.act.slice(0,2).map((a,i)=>`<b>${i+1}.</b> ${a}`),...fz.act.slice(0,2).map((a,i)=>`<b>${i+3}.</b> ${a}`),
+      `자미두수 쪽 흠은 ${dom[fz.pal]} 쪽 방에 걸려 있다. 사주 쪽 흠과 같은 일을 말하는지는 위 두 설명을 대 보면 보인다. 같은 일을 말하면 그쪽이 니 인생 숙제니라.`])}
+  // 6-1장 사람
+  {const gc=S.grpCount;const zb=k=>qPct(ZWQ,zwScore(Z,Z.pal[k].b));
+    add('사람 · 형제와 동료',{sea,el:grpEl(S,0)},['곁의 사람부터 보자. 형제와 동료, 같이 일하는 사람이다.',
+      `사주로는 나와 같은 기운인 비겁이 ${gc[0]}개다. `+(gc[0]===0?'곁에서 거드는 형제·동료 기운이 약해 혼자 서는 일이 많다.':gc[0]>=3?'같은 편이 많은 대신 몫을 나누고 다투는 일도 많다.':'곁에 기댈 사람이 적당히 있다.'),
+      `자미두수로는 형제궁에 ${zwPalLine(Z,1)}${jl(zwPalLine(Z,1),'이','가')} 있어 ${ZW_TX[zwMain(Z,1)[0]].ppl}이 곁에 있다. 형제궁의 힘은 ${pct(zb(1))}다.`,
+      `친구·부하·거래처를 보는 노복궁은 ${pct(zb(7))}다. ${zb(1)>=50&&zb(7)>=50?'곁의 사람 덕이 있는 명반이다.':zb(1)<34&&zb(7)<34?'곁의 사람에게 기대기보다 제 힘으로 서는 명반이다.':'곁의 사람 덕은 보통이다.'}`]);
+    add('사람 · 부모와 윗사람',{sea,el:grpEl(S,4)},[`사주로는 나를 낳고 돕는 인성이 ${gc[4]}개다. `+(gc[4]===0?'윗사람이 끌어 주기보다 제 손으로 길을 내는 팔자다.':gc[4]>=3?'윗사람과 문서 덕이 넉넉한데, 기대다 보면 제 발로 서는 게 늦어진다.':'윗사람과 공부 인연이 적당히 있다.'),
+      `자미두수로는 부모궁에 ${zwPalLine(Z,11)}${jl(zwPalLine(Z,11),'이','가')} 있다. 부모나 윗사람이 ${ZW_TX[zwMain(Z,11)[0]].ppl}이고, 부모궁의 힘은 ${pct(zb(11))}다.`,
+      Object.keys(Z.hua).some(n=>Z.hua[n]===3&&Z.pos[n]===Z.pal[11].b)?'부모궁에 막힘 별이 떨어졌으니 윗사람과의 일, 계약과 문서는 두 번 확인하거라.':'']);
+    const ym=[...S.ssY,...S.ssD].includes('역마살'),tm=Z.pal[6].min.includes('天馬')||Z.pal[0].min.includes('天馬');
+    add('사람 · 바깥과 이동',{sea,el:4},['밖으로 나도는 팔자인지도 견줘 보자.',`사주로는 역마살이 ${ym?'있다. 이동이 많거나 먼 곳과 닿는 일에서 힘이 붙는다':'없다. 한곳에 뿌리내리고 쌓는 쪽이 편하다'}.`,
+      `자미두수로는 움직임 별 천마가 ${Z.byB[Z.pos['天馬']].name}에 있고, 바깥을 보는 천이궁의 힘은 ${pct(zb(6))}다.`,
+      ym&&tm?'두 법이 다 바깥으로 도는 팔자라고 본다. 해외나 출장이 잦은 일이 맞는다.':!ym&&!tm?'두 법 모두 떠도는 팔자로 보진 않는다.':'한쪽만 이동을 짚었다. 이동은 기회가 될 때 잡되 일부러 찾아다닐 것까진 없다.']);
+    const sp=S.spec.flat(),gw=['천을귀인','태극귀인','문창귀인','학당귀인','관귀학관','천덕귀인','월덕귀인'].filter(n=>sp.includes(n));const kb=n=>Z.byB[Z.pos[n]].name;
+    add('사람 · 도와주는 손',{sea,el:de,interact:'tap',hint:'아무 데나 눌러 봐라'},['살면서 누가 손을 내미는지도 두 법이 따로 본다. 사주는 귀인(貴人)이라는 별로, 자미두수는 천괴·천월·좌보·우필 같은 돕는 별로 본다.',
+      gw.length?`사주엔 ${gw.join('·')}${jl(gw[gw.length-1],'이','가')} 있다. 막다른 데서 손을 내미는 사람이 있다는 뜻이다.`:'사주엔 이름난 귀인 별이 없다. 도움을 기다리기보다 제 손으로 길을 내는 팔자다.',
+      `자미두수에선 윗사람 귀인 천괴가 ${kb('天魁')}, 뜻밖의 귀인 천월이 ${kb('天鉞')}, 곁에서 돕는 좌보·우필이 ${kb('左輔')}${kb('左輔')===kb('右弼')?'':'·'+kb('右弼')}에 있다. 그 방의 일에서 도와주는 사람을 만난다는 뜻이니라.`]);
+    const hg=[...S.ssY,...S.ssD].includes('화개살');
+    add('사람 · 마음과 즐길거리',{sea,el:4},[`마음 씀씀이도 견줘 보자. 사주로는 ${hg?'화개살이 있어 혼자 깊이 파고드는 공부나 예술에 마음이 끌린다':'화개살이 없어 혼자 파고들기보다 사람 속에서 마음을 푼다'}.`,
+      `자미두수에선 마음을 보는 복덕궁에 ${zwPalLine(Z,10)}${jl(zwPalLine(Z,10),'이','가')} 있다. ${ZW_TX[zwMain(Z,10)[0]].mind} 복덕궁의 힘은 ${pct(zb(10))}다.`,
+      '마음이 편해야 돈도 일도 오래 간다. 니 마음이 어디서 쉬는지 알아 두거라.'])}
+  // 7장 재물
+  {const r=R('재물'),L=S.life;const ms=moneyStory(S,L);
+    add('재물',{sea,el:grpEl(S,2),fx:'coin',interact:'tap',hint:'눌러 봐라. 엽전이 떨어진다'},[`돈부터 보자. 두 법을 놓고 보면 <b>${r.v}</b>.`,`사주: 평생 버는 돈을 셈하면 약 ${fmtEok(L.money)}, ${pct(r.saju)}다.`,`자미두수: 재백궁 ${zwPalLine(Z,4)}, ${pct(r.zw)}다.`],{block:'cmp',cmp:r});
+    add('재물 · 버는 방식',{sea,el:grpEl(S,2)},[ms[1]||'',ms[2]||'',`자미두수로 보면 ${zwPalStarSay(Z,4)[0]}`,'두 설명을 겹쳐 읽으면 니가 돈을 버는 결이 보인다.']);
+    {const pb=Z.pal[4].b;const lu=zwDecades(Z).filter(d=>d.age[0]<=80&&Object.keys(d.hua).some(n=>d.hua[n]===0&&Z.pos[n]===pb));const sb=S.daeun[L.bestDai];
+     const ov=lu.filter(d=>sb&&Math.min(d.age[1],sb.age+9)>=Math.max(d.age[0],sb.age));
+     add('재물 · 돈 들어오는 때',{sea,el:grpEl(S,2)},[sb?`사주로 돈 냄새가 가장 짙은 때는 <b>${sb.age}~${sb.age+9}세 ${gjK(sb)} 대운</b>이다.`:'',lu.length?`자미두수로는 복 별이 재백궁에 드는 <b>${lu.map(d=>`${d.age[0]}~${d.age[1]}세`).join(', ')}</b> 무대다.`:'자미두수로는 복 별이 재백궁에 바로 드는 무대가 여든 전엔 없다.',
+       ov.length?`두 법이 같이 가리키는 때가 있다. ${ov.map(d=>`${Math.max(d.age[0],sb.age)}~${Math.min(d.age[1],sb.age+9)}세`).join(', ')}가 돈을 벌 만한 때다.`:'두 법이 가리키는 돈의 때가 겹치지 않는다. 한쪽만 믿고 크게 걸지 말거라.'])}}
+  // 8장 일
+  {const r=R('일');add('일',{sea,el:grpEl(S,3)},[`일과 자리를 보자. 두 법을 놓고 보면 <b>${r.v}</b>.`,`사주: ${r.sajuTx}, ${pct(r.saju)}다.`,`자미두수: ${r.zwTx}, ${pct(r.zw)}다.`],{block:'cmp',cmp:r});
+   const js=jobStory(S);add('일 · 맞는 일',{sea,el:grpEl(S,3)},[js[1]||'',`자미두수로 보면 ${zwPalStarSay(Z,8)[0]}`,C.RK.path===C.ZR.path?`두 법 모두 <b>${C.RK.P.lead}</b>에서 크는 쪽을 가리킨다.`:`사주는 ${C.RK.P.lead}, 자미두수는 ${C.ZR.P.lead} 쪽을 가리킨다. 두 길을 섞은 자리, 예컨대 조직 안의 전문직이나 전문성을 앞세운 사업을 찾으면 둘 다 살린다.`]);
+   add('일 · 사주의 사다리',{sea,el:grpEl(S,3)},[`사주로 본 사다리다. 평범하면 <b>${C.RK.Mv.ds}단</b>, 잘 풀리면 ${C.RK.Hv.ds}단, 안 풀리면 ${C.RK.Lv.ds}단이다.`],{block:'rank'});
+   add('일 · 자미두수의 사다리',{sea,el:4},[`자미두수로 본 사다리다. 평범하면 <b>${C.ZR.Mv.ds}단</b>, 잘 풀리면 ${C.ZR.Hv.ds}단, 안 풀리면 ${C.ZR.Lv.ds}단이다.`,Math.abs(C.RK.Mv.d-C.ZR.Mv.d)<1?'평범할 때 자리는 두 법이 거의 같은 높이를 가리킨다.':`평범할 때 자리가 두 법에서 ${Math.abs(C.RK.Mv.d-C.ZR.Mv.d).toFixed(1)}단 차이 난다. 그 사이 어딘가로 보면 된다.`],{block:'zwrank'})}
+  // 9장 배우자
+  {const r=R('배우자'),X=spouseOf(S),ZX=zwSpouse(S),nm=X.male?'아내':'남편';
+    add('인연',{sea,el:grpEl(S,X.male?2:3),fx:'petal'},[`배우자를 보자. 두 법을 놓고 보면 <b>${r.v}</b>.`,`사주: 배우자 별이 ${X.role}이라 ${pct(r.saju)}다.`,`자미두수: 부처궁 ${zwPalLine(Z,2)}, ${pct(r.zw)}다.`],{block:'cmp',cmp:r});
+    const sc=spouseCard(S);const zr=ZX.rows;
+    add('인연 · 두 법이 그린 배우자',{sea,el:grpEl(S,X.male?2:3),fx:'petal'},[`니 ${nm} 될 사람을 두 법으로 각각 그렸다. 사주는 배우자 별의 오행으로, 자미두수는 부처궁의 큰 별로 그린다.`,
+      `생김새: 사주는 ${sc[0][1]}, 자미두수는 ${zr[0][1]}이다.`,`나이: 사주는 ${sc[3][1]}, 자미두수는 ${zr[3][1]}${P_(zr[3][1],'이다','다')}. 둘 다 민간 통변이라 재미로 들어라.`],{block:'sp2'});
+    const y0=new Date().getFullYear();if(now>=15){const ys=[0,1,2].map(k=>({y:y0+k,a:loveYear(S,y0+k),b:zwLoveYear(S,y0+k)}));const top=ys.slice().sort((p,q)=>(q.a.star+q.b.star)-(p.a.star+p.b.star))[0];
+      add('인연 · 연애운',{sea,el:grpEl(S,X.male?2:3),fx:'petal',interact:'tap',hint:'아무 데나 눌러 봐라'},['해마다 연애 기운을 두 법으로 매겼다.',...ys.map(o=>`<b>${o.y}년</b> — 사주 ${'★'.repeat(o.a.star)}${'☆'.repeat(5-o.a.star)} · 자미두수 ${'★'.repeat(o.b.star)}${'☆'.repeat(5-o.b.star)}`),
+        top.a.star>=4&&top.b.star>=4?`<b>${top.y}년</b>은 두 법이 다 연애 기운이 세다고 본다.`:`두 법이 다 세다고 보는 해는 이 세 해엔 없다. 별이 더 많은 쪽 해에 눈을 두되 크게 기대진 말거라.`])}
+    add('인연 · 자식',{sea,el:grpEl(S,X.male?3:1)},[childStory(S)[1],`자미두수로는 ${zwPalStarSay(Z,3)[0]}`])}
+  // 10장 몸
+  {const hs=healthStory(S);add('몸',{sea,el:4},['몸은 두 법 다 옛 배속으로만 짚는다.',`사주로는 ${hs[1]}`,`자미두수로는 ${zwPalStarSay(Z,5)[0]}`,'두 법이 같은 데를 짚으면 그쪽을 먼저 챙기거라. 그래도 몸이 아프면 할애비 말 말고 병원부터 가거라.'])}
+  // 11장 시기
+  {const T=bothTimeline(S);const same=T.filter(t=>t.same).length,opp=T.filter(t=>t.opp).length;
+    add('시기 · 두 법의 십 년',{sea,el:de},['사주의 십 년 운은 대운, 자미두수의 십 년 운은 대한이다. 둘은 시작 나이도 다르고 셈법도 다르다. 그래서 열 살 단위로 잘라 그 나이에 걸친 운을 나란히 놓았다.',
+      `여든까지 ${T.length}칸 가운데 두 법이 같은 판정을 낸 게 ${same}칸, 정반대(좋음과 조심)로 갈린 게 ${opp}칸이다.`],{block:'tline'});
+    const seg=(a,b,lab)=>{const t=T.filter(x=>x.a>=a&&x.a<b);if(!t.length)return '';const g=t.filter(x=>x.sl==='좋음'&&x.zl==='좋음'),c=t.filter(x=>x.sl==='조심'&&x.zl==='조심');
+      return (`<b>${lab}</b> — `+(g.length?`${g.map(x=>`${x.a}대`).join('·')}는 두 법이 다 좋다고 본다. `:'')+(c.length?`${c.map(x=>`${x.a}대`).join('·')}는 두 법이 다 조심하라 한다. `:'')+(!g.length&&!c.length?'두 법이 같이 좋다거나 같이 나쁘다고 본 때는 없다.':'')).trim()};
+    add('시기 · 청년·중년·말년',{sea,el:de},[seg(10,40,'청년(10~30대)'),seg(40,60,'중년(40~50대)'),seg(60,90,'말년(60대 이후)'),'두 법이 같이 좋다는 때는 판을 벌일 만하고, 같이 조심하라는 때는 지키는 쪽을 고르면 된다.']);
+    const cs=S.daeun[curDaeIdx(S)],cz=zwDecades(Z).find(d=>now>=d.age[0]&&now<=d.age[1]);
+    if(cs&&cz)add('시기 · 지금',{sea,el:GAN_EL[cs.s]},[`지금 ${now}세다. 사주로는 <b>${cs.age}세 ${gjK(cs)} 대운</b>(${luckFavor(S,cs.s,cs.b)[1]}), 자미두수로는 <b>${cz.age[0]}~${cz.age[1]}세 ${cz.p.name} 무대</b>(${zwDecLv(cz)})를 지나고 있다.`,
+      luckFavor(S,cs.s,cs.b)[1]===zwDecLv(cz)?'두 법이 지금을 같은 말로 부른다.':'두 법이 지금을 다르게 본다. 좋다는 쪽 말을 믿고 무리하기보다 조심하라는 쪽 말을 한 번 더 듣거라.',`자미두수로 보면 ${zwDecSay(Z,cz)[0]}`]);
+    add('시기 · 가장 좋은 때',{sea,el:de,interact:'tap',hint:'아무 데나 눌러 봐라'},[`사주로 가장 좋은 십 년은 <b>${C.sb.age}~${C.sb.age+9}세 ${gjK(C.sb)} 대운</b>이다.`,`자미두수로 가장 좋은 십 년은 <b>${C.zb.age[0]}~${C.zb.age[1]}세 ${C.zb.p.name} 무대</b>다.`,
+      C.ov>0?`두 법이 겹치는 해가 ${C.ov}년 있다. <b>${Math.max(C.zb.age[0],C.sb.age)}~${Math.min(C.zb.age[1],C.sb.age+9)}세</b>가 두 법 모두 좋다고 가리키는 때다.`:'두 법이 가리키는 가장 좋은 때가 겹치지 않는다. 어느 한쪽만 믿고 큰 결정을 걸지 말거라.'])}
+  // 11-1장 십 년씩 짚어 보기
+  {const T=bothTimeline(S).filter(x=>x.a+9>=now&&x.a<=70).slice(0,5);T.forEach(x=>{const s=x.sd,a=tenGod(dm,s.s),b=tenGodB(dm,s.b);
+    add(`시기 · ${x.a}대`,{sea:SEASON_OF(s.b),el:GAN_EL[s.s],big:GAN[s.s]+JI[s.b],bigMode:'outline'},[`<b>${x.a}대</b>를 두 법으로 보자. 사주로는 ${s.age}세 ${gjK(s)} 대운(${x.sl}), 자미두수로는 ${x.zd.age[0]}~${x.zd.age[1]}세 ${x.zd.p.name} 무대(${x.zl})가 걸친다.`,
+      a===b?`사주로 보면 ${jo(a,'이','가')} 위아래로 겹쳐 들어오는 십 년이다. ${LUCK_TG[a].split('.')[0]}. 그 기운이 두 배로 실린다.`:`사주로 보면 ${jo(a,'과','와')} ${jo(b,'이','가')} 들어오는 십 년이다. ${LUCK_TG[a].split('.')[0]}. ${LUCK_TG[b].split('.')[0]}.`,`자미두수로 보면 ${zwDecSay(Z,x.zd)[1]}`,
+      x.same?`두 법이 이 십 년을 똑같이 '${x.sl}'으로 본다.`:x.opp?'두 법이 정반대로 본다. 이런 때는 큰 결정을 한 해씩 나눠서 하거라.':'두 법의 판정이 한 칸 차이다. 크게 엇갈리진 않는다.'])})}
+  // 12장 올해·내년
+  if(now>=1){const y0=new Date().getFullYear();const line=y=>{const i=mod(y-4,60),s=i%10,b=i%12;const f=luckFavor(S,s,b)[1];const z=zwYear(S,y);return {y,f,z,txt:`<b>${y}년 ${GANK[s]}${JIK[b]}년</b> — 사주 ${f}, 자미두수 ${z.lab}(${pct(z.pc)}).`}};const a=line(y0),b=line(y0+1);
+    [a,b].forEach((o,k)=>{const i=mod(o.y-4,60),s=i%10,bb=i%12,tg=tenGod(dm,s),tb=tenGodB(dm,bb);
+      add(k?'내년':'올해',{sea,el:GAN_EL[s]},[k?'':'이번엔 해마다의 운을 두 법으로 견줘 보자. 사주는 그해 간지가 용신을 돕는지로, 자미두수는 그해 무대와 그해 사화로 본다.',o.txt,
+        tg===tb?`사주로 보면 ${jo(tg,'이','가')} 겹쳐 들어오는 해다. ${LUCK_TG[tg].split('.')[0]}.`:`사주로 보면 ${jo(tg,'과','와')} ${jo(tb,'이','가')} 들어오는 해다. ${LUCK_TG[tg].split('.')[0]}.`,`자미두수로 보면 ${o.z.say.replace(/^<b>[^<]*<\/b>\([^)]*\) — /,'')}`,
+        o.f==='좋음'&&o.z.pc>=67?'두 법이 다 좋다고 본다. 미뤄 둔 일을 벌여 볼 만한 해다.':o.f==='조심'&&o.z.pc<34?'두 법이 다 조심하라 한다. 지키는 해로 삼거라.':'두 법이 같은 말을 하진 않는다. 조심하라는 쪽 말을 한 번 더 듣거라.'])})}
+  // 13장 정리
+  {const ag=C.rows.filter(r=>r.agree).length;
+    add('정리',{sea,el:de},[`그릇·재물·일·배우자 네 가지 가운데 두 법이 같은 쪽을 가리킨 건 <b>${ag}가지</b>다.`,...C.rows.map(r=>`${r.k}: ${r.v} (백 명 중 앞서는 수, 사주 ${r.saju} · 자미두수 ${r.zw})`),`좋은 때: ${C.ov>0?`${Math.max(C.zb.age[0],C.sb.age)}~${Math.min(C.zb.age[1],C.sb.age+9)}세에서 겹친다`:'겹치지 않는다'}.`]);
+    add('할애비의 당부',{sea,el:de,big:'合',bigMode:'still',interact:'stamp',stamp:'終',hint:'도장 찍고 마무리하자'},['두 법은 같은 사람을 다른 창으로 들여다본 거다. 한 창으로만 보면 보이는 게 반이고, 두 창이 다 같은 걸 보여 준다고 그게 정답이 되는 것도 아니다.',
+      `둘이 같이 짚은 것 하나만 골라 붙들고 가 보거라. ${who}, 할애비는 늘 니 편이니라.`]);
+    add('요약 · 저장',{sea,el:de,house:true},['여기까지가 사주와 자미두수를 함께 본 이야기다. 한 장으로 추려 놨다.'],{block:'summary'})}
   return out}
 
 function storyPages(S){
@@ -2527,11 +2945,15 @@ function renderBlock(kind,box){const d=document.createElement('div');d.className
   else if(kind==='zwchart')d.innerHTML=zwChartHTML(ST.S);
   else if(kind==='zwdec')d.innerHTML=zwDecHTML(ST.S);
   else if(kind==='cmp')d.innerHTML=cmpHTML(ST.pages[ST.i].cmp);
+  else if(kind==='zwrank')d.innerHTML=rankBlock(ST.S,zwRankOf(ST.S));
+  else if(kind==='zwspouse'){const X=zwSpouse(ST.S);d.innerHTML=`<div class="rk spc"><div class="rk-h">${X.nm} 될 사람 그림 · 자미두수</div>`+X.rows.map(([k,v],i)=>`<div class="r in" style="animation-delay:${(i*.09).toFixed(2)}s"><i>${esc(k)}</i><span class="n">${esc(v)}</span></div>`).join('')+'</div>'}
+  else if(kind==='sp2'){const a=spouseCard(ST.S),b=zwSpouse(ST.S).rows;d.innerHTML=`<div class="tl"><table><tr><th></th><th>사주</th><th>자미두수</th></tr>`+a.map((r,i)=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc((b[i]||['',''])[1])}</td></tr>`).join('')+'</table></div>'}
+  else if(kind==='tline'){const T=bothTimeline(ST.S);const c=v=>v==='좋음'?'g':v==='조심'?'b':'m';d.innerHTML=`<div class="tl"><table><tr><th>나이</th><th>사주 대운</th><th>자미 대한</th><th></th></tr>`+T.map(x=>`<tr${ageNow(ST.S)>=x.a&&ageNow(ST.S)<x.a+10?' class="now"':''}><td>${x.a}대</td><td>${gjK(x.sd)} <em class="${c(x.sl)}">${x.sl}</em></td><td>${esc(x.zd.p.name.replace('궁',''))} <em class="${c(x.zl)}">${x.zl}</em></td><td>${x.same?'같음':x.opp?'반대':''}</td></tr>`).join('')+'</table></div>'}
 
   else if(kind==='spouse'){const X=spouseOf(ST.S);d.innerHTML=`<div class="rk spc"><div class="rk-h">${X.male?'아내':'남편'} 될 사람 그림</div>`+spouseCard(ST.S).map(([k,v],i)=>`<div class="r in" style="animation-delay:${(i*.09).toFixed(2)}s"><i>${esc(k)}</i><span class="n">${esc(v)}</span></div>`).join('')+'</div>'}
   else if(kind==='summary'){d.innerHTML=cardHTML(summaryData(ST.S))+sumButtons(false);bindSum(d,false)}
   else if(kind==='ghsummary'){d.innerHTML=cardHTML(ghData(ST.S,ST.B))+sumButtons(true);bindSum(d,true)}}
-function rankBlock(S){const R=rankOf(S,S.life||lifeCurve(S)),P=R.P;let h=`<div class="rk"><div class="rk-h">${P.name}의 사다리</div>`;
+function rankBlock(S,R0){const R=R0||rankOf(S,S.life||lifeCurve(S)),P=R.P;let h=`<div class="rk"><div class="rk-h">${P.name}의 사다리</div>`;
   for(let k=8;k>=1;k--){const sb=v=>`<em>${v.ds}단</em>`;const tg=(k===R.hi&&R.Hv.n!==R.Mv.n?`<span class="tag hi">잘 풀리면 ${sb(R.Hv)}</span>`:'')+(k===R.mid?`<span class="tag mid">평범하게 ${sb(R.Mv)}</span>`:'')+(k===R.lo&&R.Lv.n!==R.Mv.n?`<span class="tag lo">안 풀리면 ${sb(R.Lv)}</span>`:'');
     const bars=[[R.Hv,'hi',R.Hv.n!==R.Mv.n],[R.Mv,'mid',true],[R.Lv,'lo',R.Lv.n!==R.Mv.n]].filter(([v,c,on])=>on&&v.t===k).map(([v,c])=>`<b class="bar ${c}" style="width:${Math.max(4,Math.round((v.d-v.t)*100))}%"></b>`).join('');
     h+=`<div class="r${k>=R.lo&&k<=R.hi?' in':''}${k===R.mid?' me':''}" style="animation-delay:${((k-1)*.07).toFixed(2)}s"><i>${k}</i><span class="n">${P.ladder[k-1]}<small>${P.old[k-1]}</small></span>${tg}${bars?`<span class="bars">${bars}</span>`:''}</div>`}
