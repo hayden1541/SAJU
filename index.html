@@ -842,6 +842,15 @@ function analyze(S){
   const role={};role[yEl]='용신';role[hEl]='희신';role[gEl]=role[gEl]||'기신';role[guEl]=role[guEl]||'구신';
   for(let e=0;e<5;e++)if(!role[e])role[e]='한신';
   S.yong={group:yg2,el:yEl,heeGroup:hg,heeEl:hEl,giEl:gEl,guEl,role};
+  // 종격(『적천수』 從象): 진종(眞從)만 본다. 약한 쪽은 천간에 돕는 글자도, 지장간 어디에도 뿌리도 없을 때, 강한 쪽은 관성이 지장간까지 전혀 없고 재성도 미미할 때
+  S.jong=null;{const gOf=s=>mod(GAN_EL[s]-dmEl,5);const helpStem=stemsOther.some(s=>[0,4].includes(gOf(s)));
+    const rootAny=P.filter(Boolean).some(p=>JJG[p.b].some(([s])=>[0,4].includes(gOf(s))));const tot=grp.reduce((a,b)=>a+b,0);
+    const gwanAny=stemsOther.some(s=>gOf(s)===3)||P.filter(Boolean).some(p=>JJG[p.b].some(([s])=>gOf(s)===3));
+    if(r<0.3&&!helpStem&&!rootAny){const g=[1,2,3].sort((a,b)=>grp[b]-grp[a])[0];S.jong={g,name:['','종아격','종재격','종살격'][g],han:['','從兒格','從財格','從殺格'][g],weak:true}}
+    else if(r>=0.7&&!gwanAny&&grp[2]/tot<0.08){const g=grp[0]>=grp[4]?0:4;S.jong={g,name:g===0?'종왕격':'종강격',han:g===0?'從旺格':'從強格',weak:false}}
+    if(S.jong){const g=S.jong.g,h=S.jong.weak?(g===1?2:g-1):(g===0?4:0);const yE=(dmEl+g)%5,hE=(dmEl+h)%5,gE=mod(yE-2,5),guE=mod(gE-1,5);
+      const rl={};rl[yE]='용신';rl[hE]='희신';rl[gE]=rl[gE]||'기신';rl[guE]=rl[guE]||'구신';for(let e=0;e<5;e++)if(!rl[e])rl[e]='한신';
+      S.yong={group:g,el:yE,heeGroup:h,heeEl:hE,giEl:gE,guEl:guE,role:rl,jong:true}}}
   S.johuEl=GAN_EL[S.johu[0]];
   S.extremeSeason=[5,6,7,11,0,1].includes(mb);
 }
@@ -1169,30 +1178,60 @@ function buildReading(S){
   H.push(sec('6. 할애비의 당부',t6));
   return H.join('');
 }
-function seongpae(S){const t=S.tgCount,o=[];const has=n=>t[n]>0;const st=n=>S.stemTGset.has(n);
+/* 성패(『자평진전』 論用神成敗救應): 받쳐 주는 것(成)과 깨는 것(敗)을 함께 보고, 깨는 것을 구하는 글자(救)가 있는지 본다 */
+function gyeokJudge(S){const t=S.tgCount,gc=S.grpCount,r=S.ratio;const has0=n=>t[n]>0,st=n=>S.stemTGset.has(n);const tot=S.grpScore.reduce((a,b)=>a+b,0),sh=g=>S.grpScore[g]/tot;
+  // 받쳐 주는 글자는 '힘이 있을 때'만 친다: 천간에 떴거나, 그 무리가 전체 기운의 18% 이상일 때
+  const gS=g=>TEN.slice(g*2,g*2+2).some(n=>st(n))||sh(g)>=.18;const has=n=>has0(n)&&(st(n)||sh(Math.floor(TEN.indexOf(n)/2))>=.18);
+  const jae=gS(2)&&gc[2]>0,gwan=gS(3)&&gc[3]>0,in_=gS(4)&&gc[4]>0,sik=gS(1)&&gc[1]>0;
+  if(S.jong)return {v:'종격',ok:[],bad:[],fix:[],lines:[`${S.gyeok}의 성패는 일간이 맞설 힘이 있을 때 따지는 거다. 니 사주는 일간이 판을 버티지 못하고 한쪽 기운을 따라가니 보통 성패 대신 종격으로 본다.`],say:`일반 성패를 따지지 않고 <b>${S.jong.name}(${S.jong.han})</b>으로 본다.`};
+  const ok=[],bad=[],fix=[];const B=(id,x)=>bad.push({id,x}),F=(id,x)=>fix.push({id,x});
+  const mClash=(S.brRel[2]||[]).some(x=>x[0].startsWith('충'));
   switch(S.gyeok){
-   case '정관격':if(st('상관')&&!has('정인')&&!has('편인'))o.push('그런데 상관이 정관을 치는데 인성이 막아 주지 않으니(상관견관) 윗사람과의 일에서 말조심이 첫째니라.');
-     else if(has('정재')||has('편재')||has('정인'))o.push('재성이나 인성이 정관을 받쳐 주니 격이 제대로 섰다(성격).');
-     if(has('편관'))o.push('편관이 섞여 있어 관살혼잡이니 하나를 골라 가야 한다.');break;
-   case '칠살격':if(has('식신'))o.push('식신이 칠살을 눌러 주니(식신제살) 거친 기운이 쓸모로 바뀐다. 성격이니라.');
-     else if(has('정인')||has('편인'))o.push('인성이 칠살을 받아 나를 살리니(살인상생) 압박이 오히려 사다리가 된다.');
-     else o.push('칠살을 다스릴 식신이나 인성이 약하니 무리한 싸움은 피하고 스승과 선배를 곁에 두거라.');
-     if((has('정재')||has('편재'))&&!has('식신')&&!has('정인')&&!has('편인'))o.push('재가 칠살을 키우니 돈 욕심이 화를 부를 수 있느니라.');break;
-   case '정인격':case '편인격':if(has('정관')||has('편관'))o.push('관살이 인수를 생해 주니(관인상생) 윗사람과 조직의 덕을 본다. 성격이니라.');
-     if((S.grpCount[2]>=2))o.push('재성이 인수를 치니(탐재괴인) 돈 욕심에 공부와 명예를 버리지 않도록 하거라.');
-     if(S.gyeok==='편인격'&&has('식신')&&!has('편재')&&!has('정재'))o.push('편인이 식신을 노리는데 재성이 말려 주지 않으니 직업을 자주 바꾸는 일을 조심하거라.');break;
-   case '식신격':if(has('편재')||has('정재'))o.push('식신이 재를 낳으니(식신생재) 부지런함이 곧 재산이 된다. 성격이니라.');
-     if(has('편인'))o.push(has('편재')?'편인이 있으나 재성이 막아 주니 큰 탈은 없다.':'편인이 식신을 빼앗으니(효신탈식) 하던 일을 갑자기 그만두는 버릇을 경계하거라.');break;
-   case '상관격':if(has('편재')||has('정재'))o.push('상관이 재를 낳으니(상관생재) 재주가 돈이 된다.');
-     if(has('정인')||has('편인'))o.push('인성이 상관을 다잡으니(상관패인) 날 선 재주가 품격을 얻는다.');
-     if(st('정관'))o.push('정관이 천간에 떠서 상관과 맞서니 직장과 윗사람 관계에서 부딪힘을 조심하거라.');break;
-   case '정재격':case '편재격':if(has('정관')||has('편관'))o.push('재가 관을 생하니(재왕생관) 돈이 명예로 이어진다. 성격이니라.');
-     if(has('식신')||has('상관'))o.push('식상이 재를 받쳐 주니 돈줄이 마르지 않는다.');
-     if(S.grpCount[0]>=3)o.push('비겁이 많아 재를 다투니(군겁쟁재) 돈을 나누는 일에서 탈이 나기 쉽다.');break;
-   default:if(has('정관')||has('편관'))o.push('관살이 있어 넘치는 힘을 묶어 주니 쓸모가 생긴다.');
-     else if(has('식신')||has('상관'))o.push('식상으로 힘을 흘려 쓰니 재주로 이름을 낸다.');
-     else o.push('넘치는 힘을 쓸 곳(관살·식상)이 마땅치 않으니 운에서 그 기운이 올 때를 잡거라.');}
-  return o}
+   case '정관격':
+     if(jae&&r>=.35)ok.push('재성이 정관을 낳아 주니(재생관) 벼슬에 밑천이 있다.');if(in_)ok.push('인성이 정관을 받쳐 지키니(관인상생) 자리가 오래 간다.');
+     if(st('상관')){B('sg','상관이 천간에 떠서 정관을 친다(상관견관). 『자평진전』이 정관격을 깨는 첫째 병으로 꼽는 것이다.');if(in_)F('sg','다행히 인성이 상관을 다잡아 준다(패인).')}
+     if(has('편관')){B('hj','편관이 섞여 있어 관살혼잡이다. 따를 기준이 둘이다.');if(has('식신'))F('hj','식신이 편관을 눌러 정관만 남긴다(거살유관).')}
+     if(r<.3)B('wk','일간이 너무 약해 벼슬을 감당하지 못한다. 관이 오히려 나를 누른다.');break;
+   case '정재격':case '편재격':
+     if(gwan&&r>=.38)ok.push('재성이 관성을 낳으니(재왕생관) 돈이 이름과 자리로 이어진다.');if(sik&&r>=.42)ok.push('식상이 재성을 낳고 몸도 버티니(식상생재) 돈줄이 마르지 않는다.');
+     if(gc[0]>=2&&(st('비견')||st('겁재'))){B('gj','비겁이 천간에 떠서 재를 나눠 가진다(군겁쟁재).');if(gwan)F('gj','관성이 비겁을 눌러 재를 지켜 준다.')}
+     if(st('편관')&&!has('식신')&&!in_){B('ts','재가 칠살을 키운다(재투칠살). 돈 욕심이 화를 부른다.')}
+     if(r<.3){B('jd','재가 너무 많고 몸이 약하다(재다신약).');if(st('비견')||st('겁재'))F('jd','천간의 비겁이 힘을 보태 재를 쥐게 한다.')}break;
+   case '정인격':case '편인격':
+     if(gwan)ok.push('관성이 인수를 낳으니(관인상생) 윗사람과 조직의 덕을 본다.');if(r>=.55&&sik)ok.push('넘치는 기운을 식상으로 흘려 쓰니 공부가 재주가 된다.');
+     if((st('정재')||st('편재'))&&gc[2]>=2&&r<.52){B('tj','재성이 천간에 떠서 인수를 친다(탐재괴인).');if(st('비견')||st('겁재'))F('tj','비겁이 재를 막아 인수를 지킨다.')}
+     if(r>=.65&&!sik&&!jae)B('ij','인수가 넘치는데 흘려 쓸 곳이 없다. 받기만 하고 움직이지 않는 그릇이 된다.');
+     if(S.gyeok==='편인격'&&has('식신')&&!jae)B('hs','편인이 식신을 빼앗는다(효신탈식).');break;
+   case '식신격':
+     if(jae)ok.push('식신이 재를 낳으니(식신생재) 부지런함이 재산이 된다.');if(has('편관'))ok.push('식신이 칠살을 눌러 주니(식신제살) 거친 기운이 쓸모로 바뀐다.');
+     if(has('편인')){B('hs','편인이 식신을 노린다(효신탈식).');if(jae)F('hs','재성이 편인을 눌러 식신을 지킨다.')}
+     if(r<.3)B('sl','몸이 너무 약한데 식신으로 기운이 새어 나간다.');break;
+   case '상관격':
+     if(jae)ok.push('상관이 재를 낳으니(상관생재) 재주가 돈이 된다.');if(in_&&r<.45)ok.push('인성이 상관을 다잡으니(상관패인) 날 선 재주가 품격을 얻는다.');
+     if(st('정관')){B('sg','정관이 천간에 떠서 상관과 맞선다(상관견관).');if(in_)F('sg','인성이 둘 사이를 갈라 상관을 다잡는다.')}
+     if(r<.3&&!in_)B('sl','몸이 약한데 재주로 기운이 너무 새어 나간다.');break;
+   case '칠살격':
+     if(has('식신'))ok.push('식신이 칠살을 눌러 주니(식신제살) 거친 기운이 쓸모로 바뀐다.');if(in_)ok.push('인성이 칠살을 받아 나를 살리니(살인상생) 압박이 사다리가 된다.');
+     if(!has('식신')&&!in_)B('nz','칠살을 다스릴 식신도, 받아 줄 인성도 없다. 칠살이 그대로 나를 친다.');
+     if(jae&&!has('식신')&&!in_)B('jz','재성까지 칠살을 키운다(재자약살).');
+     if(has('정관')){B('hj','정관이 섞여 관살혼잡이다.');if(has('식신'))F('hj','식신이 칠살을 묶어 하나만 남긴다.')}break;
+   default:
+     if(gwan&&(jae||in_))ok.push(`${S.gyeok==='양인격'?'양인':'녹겁'}이 관살을 쓰고, 그 관살을 ${jae?'재성':'인성'}이 받쳐 주니 넘치는 힘에 쓸모가 생긴다.`);
+     else if(sik&&jae)ok.push('식상이 재를 낳아 넘치는 힘을 돈으로 바꾼다.');
+     if(S.gyeok==='양인격'&&!gwan)B('yi','양인을 다잡을 관살이 없다. 칼을 쥐고 칼집이 없는 격이다.');
+     if(!gwan&&!jae&&!sik)B('ng','넘치는 힘을 쓸 곳(관살·재성·식상)이 원국에 없다.');
+     if(gc[0]>=3&&jae&&!gwan)B('gj','비겁이 많아 한 줌 재를 다툰다(군겁쟁재).')}
+  if(mClash)B('mc','월지(격의 뿌리)가 충을 맞았다. 『자평진전』은 월령이 충을 맞으면 격이 흔들린다고 했다.');
+  if(S.gstem!=null&&!S.tou){const gg=mod(GAN_EL[S.gstem]-GAN_EL[S.dm],5);if(sh(gg)<.2)B('wg','격을 이루는 글자가 천간에 드러나지 않고 힘도 약하다. 그릇의 테두리가 흐릿하다.')}
+  if(!S.jong&&(r<.28||r>=.72)&&!bad.some(b=>['wk','jd','sl'].includes(b.id)))B('bal',`일간 힘이 ${r<.28?'너무 약해':'너무 넘쳐'} 격을 제대로 부리기 어렵다.`);
+  const left=bad.filter(b=>!fix.some(f=>f.id===b.id));let v;
+  if(ok.length&&!bad.length)v='성격';else if(ok.length&&!left.length)v='성격';else if(ok.length)v='성중유패';
+  else if(bad.length&&!left.length)v='패중유성';else if(bad.length)v='파격';else v='평격';
+  const say={성격:'그릇이 제대로 섰다. <b>성격(成格)</b>이니라.',성중유패:'그릇은 섰는데 금이 간 데가 있다. <b>성중유패(成中有敗)</b>, 서긴 했으되 흠이 있는 격이다.',
+    패중유성:'금이 갔으나 메워 주는 글자가 있다. <b>패중유성(敗中有成)</b>, 깨졌다가 구해진 격이다.',파격:'받쳐 주는 글자는 없고 깨는 글자만 있다. <b>파격(破格)</b>이다. 그릇이 깨졌다는 게 인생이 깨졌다는 말은 아니다. 운에서 메워 주는 글자가 올 때 일어선다.',
+    평격:'받쳐 주는 글자도 깨는 글자도 뚜렷하지 않다. 성패가 운에 달린 <b>평범한 그릇</b>이다.'}[v];
+  return {v,ok,bad,fix,lines:[...ok,...bad.map(b=>b.x),...fix.map(f=>f.x)],say}}
+function seongpae(S){const J=gyeokJudge(S);S.spv=J.v;return [J.say.replace(/<[^>]+>/g,''),...J.lines]}
 function sec(t,b){return `<div class="sec"><h3>${t}</h3>${b}</div>`}
 function avatarSvg(gp){return gp?`<svg class="av" viewBox="0 0 64 64"><circle cx="32" cy="32" r="31" fill="#efe5d0"/><ellipse cx="32" cy="30" rx="15" ry="17" fill="#f3d2ae"/><path d="M17 26c0-11 7-16 15-16s15 5 15 16c-2-6-6-8-15-8s-13 2-15 8z" fill="#e9e4da"/><path d="M19 34c2 14 8 22 13 22s11-8 13-22c-3 5-7 6-13 6s-10-1-13-6z" fill="#fff" stroke="#ddd"/><path d="M24 29h6M34 29h6" stroke="#5b4a3a" stroke-width="2" stroke-linecap="round"/><path d="M26 40c3 2 9 2 12 0" stroke="#bbb" stroke-width="2" fill="none"/><rect x="22" y="26" width="9" height="6" rx="2" fill="none" stroke="#7a6a5a" stroke-width="1.2"/><rect x="33" y="26" width="9" height="6" rx="2" fill="none" stroke="#7a6a5a" stroke-width="1.2"/></svg>`:''}
 
@@ -1316,7 +1355,9 @@ function curDaeIdx(S){const a=ageNow(S);let r=-1;S.daeun.forEach((x,i)=>{if(a>=x
 
 /* ── 가장 큰 흠 (『명리정종』 병약론 + 『자평진전』 성패) ── */
 function tgPos(S,names){const L=['시','일','월','년'],o=[];S.P.forEach((p,i)=>{if(!p)return;if(i!==1&&names.includes(tenGod(S.dm,p.s)))o.push(L[i]+'간');if(names.includes(tenGodB(S.dm,p.b)))o.push(L[i]+'지')});return o}
-function flawsOf(S){const t=S.tgCount,gc=S.grpCount,r=S.ratio,has=n=>t[n]>0,st=n=>S.stemTGset.has(n),tot=S.grpScore.reduce((a,b)=>a+b,0),sh=g=>S.grpScore[g]/tot;
+function flawsOf(S){const F=flawsOf0(S);if(!S.jong)return F;const J=S.jong;const drop=/재다신약|살중신경|식상과다|인성과다|비겁과다|기신/;const out=F.filter(f=>!drop.test(f.k));
+  out.unshift({k:'종격의 역운',han:'逆運',sev:9,def:`니 사주는 ${J.name}이라 센 기운을 따라가야 산다. 그런데 그 흐름을 거스르는 기운(${ELK[S.yong.giEl]}·${ELK[S.yong.guEl]})이 운에서 오면 판 전체가 흔들린다`,at:`용신이 ${ELK[S.yong.el]}이고 거스르는 기운이 ${ELK[S.yong.giEl]}이다`,sym:'잘 나가다가 거스르는 운이 오는 십 년에 크게 꺾이는 일이 생기기 쉽다. 보통 사주보다 운의 오르내림이 크다.',act:['거스르는 기운이 오는 대운엔 판을 넓히지 말고 지키거라.','따르는 기운이 센 분야, 센 사람 곁에서 일하거라. 혼자 버티는 길은 이 사주에 안 맞는다.','종격은 학파마다 판정이 갈리니, 중요한 결정은 일반격으로 본 풀이도 한 번 견줘 보거라.'],medEl:S.yong.el,medTx:`따르는 기운인 ${ELK[S.yong.el]}(${ELH[S.yong.el]})${jl(ELK[S.yong.el],'이','가')} 들어오는 운이다`});return out}
+function flawsOf0(S){const t=S.tgCount,gc=S.grpCount,r=S.ratio,has=n=>t[n]>0,st=n=>S.stemTGset.has(n),tot=S.grpScore.reduce((a,b)=>a+b,0),sh=g=>S.grpScore[g]/tot;
   const male=S.inp.gender==='M',F=[];const pos=n=>{const p=tgPos(S,n);return p.length?p.join('·'):''};
   if(st('상관')&&has('정관')&&!gc[4])F.push({k:'상관견관',han:'傷官見官',sev:9+(st('정관')?1:0),
     def:'재주와 입바른 말(상관)이 질서와 윗사람(정관)을 정면으로 치는 구조다. 『자평진전』이 정관격을 깨는 첫째 병으로 꼽는다',
@@ -2045,8 +2086,12 @@ function storyPages(S){
     `니 월지 ${JI[S.M.b]}${S.gstem!==null?` 속에서 <b>${GAN[S.gstem]}</b>${S.tou?P_(GAN[S.gstem],'이','가')+' 천간으로 떠올랐으니':P_(GAN[S.gstem],'을','를')+' 본기로 삼으니'}`:P_(JI[S.M.b],'은','는')+' 일간의 록·양인 자리라'}, 니 그릇은 <b>${S.gyeok}</b>${P_(S.gyeok,'이다','다')}.`],{grid:{hl:[[1,2]]}});
   add('그릇의 모양 · 격국',{sea,el:JI_EL[S.M.b]},
    [`${S.gyeok}${P_(S.gyeok,'으로','로')} 난 사람은 <b>${G.env}</b>에 놓이기 쉽다. 그 안에서 ${G.how}.`,G.note]);
-  if(sp.length)add('그릇의 모양 · 격국',{sea,el:JI_EL[S.M.b],interact:'stamp',stamp:sp.join('').includes('성격')?'成格':'用心',hint:'도장을 눌러 봐라'},
-   ['그릇이 제대로 섰는지(성격), 금이 갔는지(파격)도 따져 봐야지.',...sp]);
+  {const J=gyeokJudge(S);add('그릇의 모양 · 격국',{sea,el:JI_EL[S.M.b],interact:'stamp',stamp:{성격:'成格',성중유패:'有病',패중유성:'救應',파격:'破格',평격:'平格',종격:'從格'}[J.v],hint:'도장을 눌러 봐라'},
+   ['그릇이 제대로 섰는지(성격), 금이 갔는지(파격)도 따져 봐야지. 『자평진전』은 받쳐 주는 글자와 깨는 글자를 같이 보고, 깨는 글자를 막아 주는 글자가 있는지까지 본다. 성격은 생각보다 드물다. 열에 서넛이다.',...J.lines.slice(0,4),J.say])}
+  if(S.jong){const J=S.jong;add('그릇의 모양 · 종격',{sea,el:(GAN_EL[dm]+J.g)%5,big:J.han.slice(0,2),bigMode:'stroke'},
+   [`그런데 니 사주는 보통 그릇이 아니다. <b>${J.name}(${J.han})</b>이다. 『적천수』는 한쪽 기운이 판을 다 쥐어 일간이 맞서지 못할 때 그 기운을 따라간다고 해서 이걸 종(從)이라 했다.`,
+    J.weak?`니 일간은 천간에 돕는 글자도, 땅속 어디에도 뿌리도 없다. 그래서 버티기보다 가장 센 ${GROUP[J.g]}${P_(GROUP[J.g],'을','를')} 따라가는 게 니 길이니라. 용신도 보통 사주와 거꾸로 ${GROUP[J.g]} 쪽에 둔다.`:`니 일간은 기운이 넘치는데 다잡을 관성이 땅속까지 하나도 없다. 그래서 덜어 내기보다 그 기세를 그대로 타는 게 니 길이니라. 용신도 ${GROUP[J.g]} 쪽에 둔다.`,
+    '다만 종격은 학파마다 보는 눈이 갈린다. 아주 엄격하게만 인정하는 쪽도 있고 아예 일반격으로 풀어야 한다는 쪽도 있다. 할애비는 뿌리가 한 점도 없을 때만 종격으로 봤다. 같은 셈법으로 무작위 2만 명을 돌리면 천 명에 서너 명꼴이다.'])}
   // ── 7장 힘의 크기
   const dk=deukCheck(S);const pct=Math.round(S.ratio*100);
   add('힘의 크기 · 신강신약',{sea,el:de},
@@ -2054,13 +2099,13 @@ function storyPages(S){
     `세 가지를 본다. 태어난 달이 나를 돕나(득령), 깔고 앉은 자리가 나를 돕나(득지), 주변 글자가 내 편이 많나(득세).`]);
   add('힘의 크기 · 신강신약',{sea,el:de,interact:'tap',hint:'아무 데나 눌러 봐라'},
    [`니 건 득령 ${dk.ryeong?'○':'✕'}, 득지 ${dk.ji?'○':'✕'}, 득세 ${dk.se?'○':'✕'}로 나왔다. 나를 돕는 기운이 전체의 ${pct}%이니 <b>${S.strength}</b>${P_(S.strength,'으로','로')} 본다.`,
-    S.strength.includes('약')?'신약은 제 힘보다 주변 기운이 크다는 뜻이다. 혼자 결정하고 혼자 책임지는 구조에선 성과가 떨어지고, 같이 하는 사람과 배움(비겁·인성)이 받쳐 줄 때 성과가 난다.':S.strength.includes('강')?'신강하다는 건 제 힘이 넘친다는 말이다. 넘치는 힘은 쓸 곳을 찾아 줘야 한다. 일거리든 사람이든 책임이든, 힘을 쏟을 데가 없으면 고집으로 새느니라.':'중화는 어느 쪽으로도 크게 기울지 않았다는 말이다. 무던하고 탈이 적은데, 대신 철(계절)의 기운을 맞추는 게 먼저니라.']);
+    S.jong?(S.jong.weak?'보통이면 신약이라 도와야 하지만, 니 사주는 뿌리가 한 점도 없어 버티는 대신 센 기운을 따라가는 종격이다. 아래 용신도 그 셈법으로 잡았다.':'보통이면 신강이라 덜어 내야 하지만, 니 사주는 다잡을 관성이 아예 없어 기세를 그대로 타는 종격이다. 아래 용신도 그 셈법으로 잡았다.'):S.strength.includes('약')?'신약은 제 힘보다 주변 기운이 크다는 뜻이다. 혼자 결정하고 혼자 책임지는 구조에선 성과가 떨어지고, 같이 하는 사람과 배움(비겁·인성)이 받쳐 줄 때 성과가 난다.':S.strength.includes('강')?'신강하다는 건 제 힘이 넘친다는 말이다. 넘치는 힘은 쓸 곳을 찾아 줘야 한다. 일거리든 사람이든 책임이든, 힘을 쏟을 데가 없으면 고집으로 새느니라.':'중화는 어느 쪽으로도 크게 기울지 않았다는 말이다. 무던하고 탈이 적은데, 대신 철(계절)의 기운을 맞추는 게 먼저니라.']);
   // ── 8장 병과 약
   const bad=[0,1,2,3,4].filter(e=>S.yong.role[e]==='기신'||S.yong.role[e]==='구신').sort((a,b)=>ep[b]-ep[a])[0];
   const disease=ep[ord[0]]>=30?ord[0]:bad;
   add('병과 약 · 용신',{sea,el:disease,interact:'tap',hint:'아무 데나 눌러 봐라'},
    ['『명리정종』을 쓴 장남(張楠)은 「有病方為貴，無傷不是奇」라 했다. 병이 있어야 귀하고, 상한 데가 없으면 기이할 것도 없다는 말이니라.',
-    `니 팔자의 병은 <b>${ELK[disease]}(${ELH[disease]})</b>이다. ${ep[disease]>=30?`이 기운이 ${ep[disease]}%로 지나치게 세서 판을 기울게 하거든.`:`이 기운이 일간을 거슬러 힘을 빼거든.`}`]);
+    S.jong?`보통 사주라면 가장 센 ${ELK[S.yong.el]}(${ELH[S.yong.el]}) 기운이 병이 되지만, 니 사주는 종격이라 그 센 기운을 따라가야 한다. 니 팔자의 병은 오히려 그 흐름을 거스르는 <b>${ELK[S.yong.giEl]}(${ELH[S.yong.giEl]})</b>이다.`:`니 팔자의 병은 <b>${ELK[disease]}(${ELH[disease]})</b>이다. ${ep[disease]>=30?`이 기운이 ${ep[disease]}%로 지나치게 세서 판을 기울게 하거든.`:`이 기운이 일간을 거슬러 힘을 빼거든.`}`]);
   add('병과 약 · 용신',{sea,el:S.yong.el,big:ELH[S.yong.el],bigMode:'stroke'},
    [`그 병을 다스리는 약, 니 사주가 가장 반기는 기운이 <b>용신 ${ELK[S.yong.el]}(${ELH[S.yong.el]})</b>${jo(ELK[S.yong.el],'이다','다').slice(ELK[S.yong.el].length)}. 곁에서 거드는 희신은 ${ELK[S.yong.heeEl]}(${ELH[S.yong.heeEl]})${jo(ELK[S.yong.heeEl],'이고','고').slice(ELK[S.yong.heeEl].length)}.`,
     `반대로 꺼리는 기운은 ${ELK[S.yong.giEl]}(${ELH[S.yong.giEl]})${jo(ELK[S.yong.giEl],'이다','다').slice(ELK[S.yong.giEl].length)}. 운에서 이게 세게 오면 몸을 낮추거라.`]);
@@ -2489,7 +2534,7 @@ function drawGlance(S){const dk=deukCheck(S);const pct=Math.round(S.ratio*100);
   const sp=seongpae(S);
   let h=`<h2><span class="dot"></span>한눈에 보기</h2>`;
   h+=`<div class="glk">물상(物象) — 사주를 그림으로 보면</div><div class="msang">${mulsang(S)}</div>`;
-  h+=`<div class="glk">격국 — 『자평진전』</div><div style="font-size:15px"><b style="font-size:18px">${S.gyeok}</b> · 월지 ${JI[S.M.b]}${S.gstem!==null?`에서 ${GAN[S.gstem]}(${tenGod(S.dm,S.gstem)}) ${S.tou?'투출':'본기'}`:' (록·양인)'}<br><span class="legend">${sp[0]||''}</span></div>`;
+  h+=`<div class="glk">격국 — 『자평진전』</div><div style="font-size:15px"><b style="font-size:18px">${S.gyeok}</b> · 월지 ${JI[S.M.b]}${S.gstem!==null?`에서 ${GAN[S.gstem]}(${tenGod(S.dm,S.gstem)}) ${S.tou?'투출':'본기'}`:' (록·양인)'}${S.jong?` → <b>${S.jong.name}</b>`:''}<br><span class="legend">${sp[0]||''}</span></div>`;
   h+=`<div class="glk">신강·신약 — 『적천수』 득령·득지·득세</div><div class="gauge"><i style="left:${pos}%"></i><b style="left:${pos}%">${S.strength} ${pct}%</b></div><div class="gscale"><span>극신약</span><span>신약</span><span>중화</span><span>신강</span><span>극신강</span></div>`;
   h+=`<div class="checks"><span class="ck ${dk.ryeong?'on':''}">득령 ${dk.ryeong?'○':'✕'}</span><span class="ck ${dk.ji?'on':''}">득지 ${dk.ji?'○':'✕'}</span><span class="ck ${dk.se?'on':''}">득세 ${dk.se?'○':'✕'}</span></div>`;
   h+=`<div class="glk">어떤 기운이 센가 (지장간까지 무게를 쳐서)</div>`;
@@ -3017,7 +3062,7 @@ function summaryData0(S){const L=S.life||lifeCurve(S);S.life=L;const tot=S.elSco
   const ci=curDaeIdx(S),cd=ci>=0?S.daeun[ci]:null,bd=S.daeun[L.bestDai],hd=S.daeun[L.hardDai];const st=x=>stripB(String(x)).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
   const rows=[['타고난 날',`(양력) ${S.solar.y}.${S.solar.m}.${S.solar.d} ${S.known?pad(S.solar.h)+':'+pad(S.solar.mi):'시간 모름'}${S.lunar?` · (음력) ${S.lunar.y}.${S.lunar.m}.${S.lunar.d}${S.lunar.leap?' 윤달':''}`:''}`],
     ['사주팔자',[3,2,1,0].map(i=>S.P[i]?gjH(S.P[i]):'??').join(' ')+`  (${[3,2,1,0].map(i=>S.P[i]?gjK(S.P[i]):'모름').join(' ')})`],
-    ['일간',`${GAN[S.dm]}${GANK[S.dm]}${ELK[GAN_EL[S.dm]]} · ${MS_DAY[S.dm]}`],['격국',S.gyeok],['강약',`${S.strength} (${Math.round(S.ratio*100)}%)`],
+    ['일간',`${GAN[S.dm]}${GANK[S.dm]}${ELK[GAN_EL[S.dm]]} · ${MS_DAY[S.dm]}`],['격국',S.gyeok+(S.jong?` → ${S.jong.name}`:'')+(S.spv||(seongpae(S),S.spv)?` · ${S.spv}`:'')],['강약',`${S.strength} (${Math.round(S.ratio*100)}%)`],
     ['용신',`${ELK[S.yong.el]}(${ELH[S.yong.el]}) · 희신 ${ELK[S.yong.heeEl]} · 기신 ${ELK[S.yong.giEl]}`],['조후',S.johu.map(s=>GAN[s]).join('·')],
     ['오행',S.elCount.map((v,i)=>`${ELH[i]}${v}`).join(' ')+` · 가장 센 기운 ${ELK[ord[0]]} ${Math.round(S.elScore[ord[0]]/tot*100)}%`],
     ['지금 대운',cd?`${cd.age}세 ${gjK(cd)} (${luckFavor(S,cd.s,cd.b)[1]})`:'-'],['좋은 때',bd?`${bd.age}세 ${gjK(bd)} 대운`:'-'],['조심할 때',hd?`${hd.age}세 ${gjK(hd)} 대운`:'-'],
