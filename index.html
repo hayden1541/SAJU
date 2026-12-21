@@ -193,7 +193,7 @@ footer b{color:var(--ink)}
 .st-scene canvas.bg.show{opacity:1}
 .st-scene canvas.bg.kb{animation:kb 16s ease-out forwards}
 @keyframes kb{from{transform:scale(1.0)}to{transform:scale(1.07)}}
-#stCover{transition:opacity .4s}
+#stCover{transition:opacity .45s}
 .st-fade{position:absolute;left:0;right:0;bottom:0;height:34%;background:linear-gradient(rgba(20,16,14,0),#14100e);pointer-events:none}
 .st-hint{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);font-size:12px;padding:4px 12px;border-radius:999px;background:rgba(20,16,14,.6);color:#e9dcc0;border:1px solid rgba(255,255,255,.18);opacity:0;transition:opacity .4s;pointer-events:none;white-space:nowrap}
 .st-hint.on{opacity:1;animation:bob 1.6s infinite}
@@ -2812,12 +2812,12 @@ function roundRect(ctx,x,y,w,h,r){ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);c
 function startFx(){if(!ST.raf)ST.raf=requestAnimationFrame(fxLoop)}
 
 /* 덮개(문지르기) */
-function setupCover(on){const cv=stEl('stCover');const ctx=fitCanvas(cv);ST.brushOn=on;cv.style.display=on?'block':'none';if(!on)return;
+function setupCover(on){const cv=stEl('stCover');ST.brushOn=on;cv.style.display=on?'block':'none';if(!on)return;cv.style.opacity='1';ST.brushN=0;const ctx=fitCanvas(cv,2);cv._w=cv.clientWidth;if(cv.width<8){requestAnimationFrame(()=>{if(ST.brushOn)setupCover(true)});return}
   const W=cv.width,H=cv.height;const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#e8e2d4');g.addColorStop(1,'#cfc6b4');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
   for(let k=0;k<26;k++){ctx.fillStyle=`rgba(255,255,255,${.15+Math.random()*.2})`;ctx.beginPath();ctx.ellipse(Math.random()*W,Math.random()*H,W*.3,H*.05,0,0,7);ctx.fill()}
   ctx.globalCompositeOperation='destination-out';}
-function brushAt(e){if(!ST.brushOn)return;const cv=stEl('stCover');const r=cv.getBoundingClientRect();const x=(e.clientX-r.left)/r.width*cv.width,y=(e.clientY-r.top)/r.height*cv.height;
-  const ctx=cv.getContext('2d');const R=cv.width*.09;const g=ctx.createRadialGradient(x,y,0,x,y,R);g.addColorStop(0,'rgba(0,0,0,1)');g.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,R,0,7);ctx.fill()}
+function brushAt(e){if(!ST.brushOn)return;const cv=stEl('stCover');if(cv.width<8||Math.abs((cv._w||0)-cv.clientWidth)>2)setupCover(true);const r=cv.getBoundingClientRect();const x=(e.clientX-r.left)/r.width*cv.width,y=(e.clientY-r.top)/r.height*cv.height;
+  const ctx=cv.getContext('2d');const R=cv.width*.09;const g=ctx.createRadialGradient(x,y,0,x,y,R);g.addColorStop(0,'rgba(0,0,0,1)');g.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,R,0,7);ctx.fill();if(++ST.brushN>=30){cv.style.opacity='0';setTimeout(()=>{if(cv.style.opacity==='0'){ST.brushOn=false;cv.style.display='none'}},450)}}
 
 /* 큰 글자 */
 function setBig(page){const svg=stEl('stBig');const sc=page.scene||{};if(!sc.big){svg.innerHTML='';return}
