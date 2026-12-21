@@ -225,6 +225,11 @@ footer b{color:var(--ink)}
 .rk .r small{font-size:11px;color:#6a5e50}
 .rk .r.in{background:rgba(201,160,80,.07);color:#dccfb4}
 .rk .r.me{background:rgba(201,160,80,.18);color:#fff3da}
+.rk .r{position:relative}
+.rk .bars{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;gap:1px}
+.rk .bar{display:block;height:3px;border-radius:0 2px 2px 0;transform-origin:left;animation:barIn .8s .5s ease both}
+.rk .bar.hi{background:#3f8a63}.rk .bar.mid{background:#c9a050}.rk .bar.lo{background:#a8433a}
+@keyframes barIn{from{transform:scaleX(0)}to{transform:none}}
 .rk .tag em{font-style:normal;opacity:.8;font-size:10.5px}
 .rk .tag{font-size:11px;padding:2px 8px;border-radius:999px;white-space:nowrap;margin-left:2px}
 .rk .tag.hi{background:#2f6b4c;color:#fff}.rk .tag.mid{background:#c9a050;color:#1c1613;font-weight:700}.rk .tag.lo{background:#7e2d25;color:#fff}
@@ -2223,7 +2228,8 @@ function renderBlock(kind,box){const d=document.createElement('div');d.className
   else if(kind==='ghsummary'){d.innerHTML=cardHTML(ghData(ST.S,ST.B))+sumButtons(true);bindSum(d,true)}}
 function rankBlock(S){const R=rankOf(S,S.life||lifeCurve(S)),P=R.P;let h=`<div class="rk"><div class="rk-h">${P.name}의 사다리</div>`;
   for(let k=8;k>=1;k--){const sb=v=>`<em>${v.ds}단</em>`;const tg=(k===R.hi&&R.Hv.n!==R.Mv.n?`<span class="tag hi">잘 풀리면 ${sb(R.Hv)}</span>`:'')+(k===R.mid?`<span class="tag mid">평범하게 ${sb(R.Mv)}</span>`:'')+(k===R.lo&&R.Lv.n!==R.Mv.n?`<span class="tag lo">안 풀리면 ${sb(R.Lv)}</span>`:'');
-    h+=`<div class="r${k>=R.lo&&k<=R.hi?' in':''}${k===R.mid?' me':''}" style="animation-delay:${((k-1)*.07).toFixed(2)}s"><i>${k}</i><span class="n">${P.ladder[k-1]}<small>${P.old[k-1]}</small></span>${tg}</div>`}
+    const bars=[[R.Hv,'hi',R.Hv.n!==R.Mv.n],[R.Mv,'mid',true],[R.Lv,'lo',R.Lv.n!==R.Mv.n]].filter(([v,c,on])=>on&&v.t===k).map(([v,c])=>`<b class="bar ${c}" style="width:${Math.max(4,Math.round((v.d-v.t)*100))}%"></b>`).join('');
+    h+=`<div class="r${k>=R.lo&&k<=R.hi?' in':''}${k===R.mid?' me':''}" style="animation-delay:${((k-1)*.07).toFixed(2)}s"><i>${k}</i><span class="n">${P.ladder[k-1]}<small>${P.old[k-1]}</small></span>${tg}${bars?`<span class="bars">${bars}</span>`:''}</div>`}
   return h+'</div>'}
 function chartBlock(S){const P=S.P;const c=[];const lb=x=>c.push(`<div class="lb">${x}</div>`);const each=f=>P.forEach((p,i)=>c.push(f(p,i)));
   lb('');['시주','일주','월주','년주'].forEach((x,i)=>c.push(`<div class="hd${i===1?' me':''}">${x}</div>`));
