@@ -511,8 +511,14 @@ function specials(dm,mb,pillars){ // pillars: array {s,b} or null, index 0시 1�
     if([0,7].includes(p.s)||[3,6,8].includes(p.b))add(i,'현침살');});
   return out}
 
-function compute(inp){
+function compute(inp0){
+  const inp={...inp0};inp.name=String(inp.name||'').replace(/[<>&"'`\\]/g,'').replace(/\s+/g,' ').trim().slice(0,20);
+  inp.gender=inp.gender==='F'?'F':'M';inp.cal=inp.cal==='lunar'?'lunar':'solar';inp.ja=inp.ja==='tong'?'tong':'yaja';
+  const cv=parseFloat(inp.corr);inp.corr=inp.corr==='std'?'std':(isFinite(cv)&&cv>=110&&cv<=145?String(cv):'127.5');
+  inp.unk=!!inp.unk&&inp.unk!=='0';inp.leap=!!inp.leap&&inp.leap!=='0';
+  if(inp.h!==''&&inp.h!=null)inp.h=Math.floor(+inp.h);if(inp.mi!==''&&inp.mi!=null)inp.mi=Math.floor(+inp.mi);
   let y=+inp.y,m=+inp.m,d=+inp.d;let lunar=null;
+  if(![y,m,d].every(Number.isInteger))throw new Error('생년월일은 숫자로 적어 주세요.');
   if(!(y>=1901&&y<=2099))throw new Error('1901년부터 2099년까지만 계산할 수 있어요.');
   if(inp.cal==='lunar'){
     if(y>2049)throw new Error('음력은 2049년까지만 지원해요.');
@@ -549,7 +555,9 @@ function compute(inp){
   // 월령(사령)
   const daysIn=(tmin-JQ[k])/1440;let acc=0,saryeong=JJG[mb][JJG[mb].length-1][0];
   for(const [s,dd] of JJG[mb]){acc+=dd;if(daysIn<acc){saryeong=s;break}}
-  const S={inp,known,tmin,solar:{y,m,d,h,mi},lunar,P,dm,Y,M,D,H,sajuYear,fwd,dsu,daeun,saryeong,
+  let jqAmbig=null;if(!known){const d0=(Date.UTC(y,m-1,d,0,0)-(std+krDst(y,m,d,0,0))*6e4-EPOCH_MS)/6e4;
+    for(let q=Math.max(0,k-1);q<=Math.min(JQ.length-1,k+1);q++){if(JQ[q]>=d0&&JQ[q]<d0+1440){const lt=new Date(EPOCH_MS+JQ[q]*6e4+std*6e4);jqAmbig={name:JQ_NAME[q%12],h:lt.getUTCHours(),mi:lt.getUTCMinutes()}}}}
+  const S={inp,known,tmin,jqAmbig,solar:{y,m,d,h,mi},lunar,P,dm,Y,M,D,H,sajuYear,fwd,dsu,daeun,saryeong,
     localTime:{h:LH,m:LM},jqPrev:{name:JQ_NAME[ji],t:JQ[k]},jqNext:{name:JQ_NAME[(ji+1)%12],t:JQ[k+1]},diffDays:diff/1440};
   analyze(S);return S;
 }
@@ -703,15 +711,15 @@ function lifeCurve(S){
   const Dv=out.filter(o=>o.age>=15&&o.age<=75);const DA=Dv.reduce((x,o)=>x+o.diff,0)/Dv.length;
   let mult=Math.pow(W/48,2.2)*(1+0.1*Math.min(3,S.grpCount[2])+(S.grpCount[1]&&S.grpCount[2]?0.12:0)+(S.ratio>=0.42?0.1:0)-(S.ratio<0.42&&S.grpCount[2]>=3?0.15:0));
   mult=Math.max(0.35,Math.min(3.8,mult));
-  const money=Math.round(10*mult*10)/10; // 억 단위
+  const money=Math.round(10*mult/1.64*10)/10; // 억 단위 (중앙값이 10억 안팎이 되게 보정)
   const peak=[...work].sort((a,b)=>b.wealth-a.wealth).slice(0,12);
   const peakD={};peak.forEach(o=>{peakD[o.dai]=(peakD[o.dai]||0)+1});
   const bestDai=+Object.entries(peakD).sort((a,b)=>b[1]-a[1])[0][0];
   const hardest=[...Dv].sort((a,b)=>b.diff-a.diff).slice(0,12);const hD={};hardest.forEach(o=>{hD[o.dai]=(hD[o.dai]||0)+1});
   const hardDai=+Object.entries(hD).sort((a,b)=>b[1]-a[1])[0][0];
   const topYears=[...work].sort((a,b)=>b.wealth-a.wealth).slice(0,3).map(o=>o.year).sort();
-  const level=DA<40?['이지',1]:DA<46?['노멀',2]:DA<52?['하드',3]:DA<58?['베리 하드',4]:['헬',5];
-  const bowl=mult<0.7?'종지':mult<1?'사발':mult<1.5?'항아리':mult<2.2?'곳간':'큰 창고';
+  const level=DA<32.4?['이지',1]:DA<39.7?['노멀',2]:DA<47?['하드',3]:DA<54.3?['베리 하드',4]:['헬',5];
+  const bowl=mult<1.11?'종지':mult<1.5?'사발':mult<2.08?'항아리':mult<2.8?'곳간':'큰 창고';
   return {pts:out,W,DA,mult,money,bestDai,hardDai,topYears,level,bowl};
 }
 function fmtEok(x){const e=Math.floor(x),c=Math.round((x-e)*10);return (e?e+'억':'')+(c?' '+c+'천만':'')+' 원'}
@@ -799,7 +807,7 @@ const YONG_ADVICE=[
  '규칙과 책임이 있는 자리에서 다져져라. 스스로 정한 약속을 지키는 게 곧 이름이 되느니라.',
  '배움을 놓지 마라. 스승과 윗사람을 곁에 두고, 서두르지 말고 문서와 자격으로 터를 다지거라.'];
 
-function pname(S){const n=(S.inp.name||'').trim();if(!n)return '자네';const g=n.length>=3?n.slice(-2):n;const c=g.charCodeAt(g.length-1);
+function pname(S){const n=(S.inp.name||'').replace(/\s+/g,'');if(!n)return '자네';if(!/[가-힣]$/.test(n))return n;const g=n.length>=3?n.slice(-2):n;const c=g.charCodeAt(g.length-1);
   const has=c>=0xAC00&&c<=0xD7A3&&((c-0xAC00)%28)!==0;return g+(has?'아':'야')}
 const HJ_READ={};
 function P_(w,a,b){if(!HJ_READ['甲']){[...GAN].forEach((c,i)=>HJ_READ[c]=GANK[i]);[...JI].forEach((c,i)=>HJ_READ[c]=JIK[i]);Object.assign(HJ_READ,{'木':'목','火':'화','土':'토','金':'금','水':'수','成':'성','格':'격'})}
@@ -975,7 +983,7 @@ function buildPrompt(S){
   '5. 재물운, 연애·결혼운, 직업 적성, 건강운 등 주요 영역을 주어진 데이터를 근거로 종합 해석해 주십시오.',
   '6. 전체적인 사주 구성의 균형을 맞추기 위해 이 사주가 지향해야 할 삶의 태도와 핵심적인 조언을 들려주십시오.','');
   o.push(`-성별 : ${S.inp.gender==='M'?'남성':'여성'}`);
-  o.push(`-성함 : ${S.inp.name||'(미입력)'} (${age}세)`);
+  o.push(`-성함 : ${S.inp.name||'(미입력)'} (${age>=1?age+'세':'출생 전'})`);
   o.push(`-생년월일시 : (양력)${sol.y}년${pad(sol.m)}월${pad(sol.d)}일 ${S.known?pad(sol.h)+':'+pad(sol.mi):'시간 모름'}`);
   o.push(`-사주팔자 : ${ord.map(i=>P[i]?`${pos[3-i]}주(${gjK(P[i])})`:`${pos[3-i]}주(모름)`).join(', ')}`);
   o.push('- 지장간 :');ord.forEach(i=>{if(P[i])o.push(`${pos[3-i]}주(${S.jjg[i]})`)});
@@ -1091,11 +1099,13 @@ function storyPages(S){
   add('니가 태어난 날',{sea,el:de,night:hourNight,house:true,fx:['petal','ember','leaf','snow'][sea],interact:'brush',hint:'손가락으로 쓸어 봐라. 안개가 걷힌다'},
    [`허허, ${who}. 왔구나. 할애비가 니 사주를 펼쳐 놓고 이야기 하나 해 주마.`,
     `${S.solar.y}년 ${S.solar.m}월 ${S.solar.d}일, 니가 태어난 날은 <b>${SD[0]}</b>이었다. ${SD[1]}`,
-    S.known?`그것도 <b>${HOUR_DESC[S.H.b]}</b>에 났지.`:'몇 시에 났는지는 모른다 하니, 시주는 비워 두고 보자.']);
+    S.known?`그것도 <b>${HOUR_DESC[S.H.b]}</b>에 났지.`:'몇 시에 났는지는 모른다 하니, 시주는 비워 두고 보자.',
+    ageNow(S)<1?'아직 오지 않은 날이구나. 지금 나이로 짚는 얘기는 빼고 타고난 것만 보마.':''].filter(Boolean));
   const dIn=Math.round((S.tmin-S.jqPrev.t)/1440*10)/10;
   add('니가 태어난 날',{sea,el:de,night:hourNight,fx:['petal','ember','leaf','snow'][sea]},
    [`달력으론 ${S.solar.m}월이지만, 사주는 달을 절기로 나눈다. 니가 나기 <b>${dIn}일</b> 전에 ${S.jqPrev.name}${P_(S.jqPrev.name,'이','가')} 들었으니, 니 달은 <b>${JI[S.M.b]}월(${JIK[S.M.b]}월)</b>이니라.`,
-    `해도 마찬가지다. 사주의 한 해는 설날이 아니라 입춘에서 시작하거든. 그래서 니 해는 <b>${gjH(S.Y)}년(${gjK(S.Y)}년)</b>이 된다.`]);
+    `해도 마찬가지다. 사주의 한 해는 설날이 아니라 입춘에서 시작하거든. 그래서 니 해는 <b>${gjH(S.Y)}년(${gjK(S.Y)}년)</b>이 된다.`,
+    S.jqAmbig?`그런데 니가 난 날이 바로 <b>${S.jqAmbig.name}</b>이 드는 날이다. 그날 ${S.jqAmbig.h}시 ${S.jqAmbig.mi}분 전에 났으면 ${S.jqAmbig.name==='입춘'?'해 기둥과 달 기둥이':'달 기둥이'} 한 칸 앞이 된다. 시를 모르니 할애비는 낮 열두 시로 놓고 봤다. 시를 알게 되면 꼭 다시 넣어 보거라.`:''].filter(Boolean));
   add('니가 태어난 날',{sea,el:de},
    [`그날 그 시각을 하늘 글자 넷, 땅 글자 넷으로 옮겨 적은 게 니 <b>사주팔자</b>다. 기둥 넷에 글자 여덟이라 그렇게 부르지.`,
     `오른쪽부터 년주, 월주, 일주, 시주. 『연해자평』 이래로 사주는 일간, 그러니까 일주의 위 글자를 '나'로 삼아 나머지 일곱 글자를 읽는다.`,
@@ -1192,7 +1202,7 @@ function storyPages(S){
   add('재물',{sea,el:grpEl(S,2),fx:'coin',interact:'tap',hint:'눌러 봐라. 엽전이 떨어진다'},moneyStory(S,life));
   // ── 11장 인연
   add('인연',{sea,el:grpEl(S,male?2:3),fx:'petal'},loveStory(S));
-  {const y0=new Date().getFullYear();add('인연 · 연애운',{sea,el:grpEl(S,male?2:3),fx:'petal',interact:'tap',hint:'아무 데나 눌러 봐라'},['그럼 해마다 연애 기운이 어떻게 드나 보자. 배우자 별이 들어오는지, 도화가 피는지, 배우자 자리가 합을 하는지를 본다.',...[0,1,2].map(k=>loveYearText(S,loveYear(S,y0+k)))]);}
+  if(ageNow(S)>=15){const y0=new Date().getFullYear();add('인연 · 연애운',{sea,el:grpEl(S,male?2:3),fx:'petal',interact:'tap',hint:'아무 데나 눌러 봐라'},['그럼 해마다 연애 기운이 어떻게 드나 보자. 배우자 별이 들어오는지, 도화가 피는지, 배우자 자리가 합을 하는지를 본다.',...[0,1,2].map(k=>loveYearText(S,loveYear(S,y0+k)))]);}
   add('인연',{sea,el:grpEl(S,1)},childStory(S));
   // ── 12장 일과 몸
   add('일',{sea,el:S.yong.el},jobStory(S));
@@ -1204,16 +1214,17 @@ function storyPages(S){
      [`사주가 타고난 지도라면, 대운은 그 지도 위로 십 년마다 바뀌는 날씨다. 니 대운은 ${S.dsu}세에 시작해 ${S.fwd?'순행':'역행'}한다.`,
       `지금 ${ageNow(S)}세인 너는 <b>${x.age}세 ${gjH(x)}(${gjK(x)}) 대운</b>을 지나고 있다. 할애비 눈엔 <b>${{좋음:'바람이 등을 밀어 주는',보통:'무난한',조심:'조심해서 건너야 할'}[f[1]]}</b> 십 년이니라.`,
       `천간 ${tenGod(dm,x.s)}: ${LUCK_TG[tenGod(dm,x.s)]}`,`지지 ${tenGodB(dm,x.b)}: ${LUCK_TG[tenGodB(dm,x.b)]}`]);}
-  if(S.daeun[ci+1]){const x=S.daeun[ci+1];const f=luckFavor(S,x.s,x.b);
+  if(ci>=0&&S.daeun[ci+1]){const x=S.daeun[ci+1];const f=luckFavor(S,x.s,x.b);
     add('운의 길 · 대운',{sea:SEASON_OF(x.b),el:GAN_EL[x.s]},
      [`그다음 <b>${x.age}세 ${gjK(x)} 대운</b>은 <b>${{좋음:'바람이 등을 밀어 주는',보통:'무난한',조심:'조심해서 건너야 할'}[f[1]]}</b> 십 년이다.`,`천간 ${tenGod(dm,x.s)}: ${LUCK_TG[tenGod(dm,x.s)]}`,`지지 ${tenGodB(dm,x.b)}: ${LUCK_TG[tenGodB(dm,x.b)]}`]);}
   const bd=S.daeun[life.bestDai],hd=S.daeun[life.hardDai];
-  add('운의 길 · 대운',{sea,el:S.yong.el,interact:'tap',hint:'아무 데나 눌러 봐라'},
+  if(bd&&hd&&bd===hd)add('운의 길 · 대운',{sea,el:S.yong.el,interact:'tap',hint:'아무 데나 눌러 봐라'},[`돈이 가장 크게 오가는 때와 숨이 가장 찬 때가 같은 <b>${bd.age}세 ${gjK(bd)} 대운</b>이다. 크게 벌 수 있는 만큼 크게 흔들리는 십 년이니, 벌 때 반은 따로 묶어 두고 몸을 먼저 챙기거라.`]);
+  else add('운의 길 · 대운',{sea,el:S.yong.el,interact:'tap',hint:'아무 데나 눌러 봐라'},
    [bd?`재물로만 보면 돈 냄새가 가장 짙은 때는 <b>${bd.age}세 ${gjK(bd)} 대운</b>이다. ${luckFavor(S,bd.s,bd.b)[1]==='조심'?'다만 운 전체로는 고된 시기라, 벌되 몸과 사람을 다치지 않게 하거라.':'그 십 년엔 몸을 아끼지 말고 판을 벌여라.'}`:'',
     hd?`가장 숨이 찬 때는 <b>${hd.age}세 ${gjK(hd)} 대운</b> 무렵이다. 그땐 넓히기보다 지키는 쪽을 고르거라.`:''].filter(Boolean));
-  const y0=new Date().getFullYear();const ys=[y0,y0+1].map(y=>{const i=mod(y-4,60);return {y,s:i%10,b:i%12}});
+  if(ageNow(S)>=1){const y0=new Date().getFullYear();const ys=[y0,y0+1].map(y=>{const i=mod(y-4,60);return {y,s:i%10,b:i%12}});
   add('운의 길 · 세운',{sea,el:GAN_EL[ys[0].s]},ys.map(o=>{const f=luckFavor(S,o.s,o.b);const a=tenGod(dm,o.s),b=tenGodB(dm,o.b);
-    return `<b>${o.y}년 ${gjK(o)}년</b>(${f[1]}) — ${jo(a,'과','와')} ${jo(b,'이','가')} 들어오는 해다. ${LUCK_TG[a].split('.')[0]}.`}));
+    return `<b>${o.y}년 ${gjK(o)}년</b>(${f[1]}) — ${jo(a,'과','와')} ${jo(b,'이','가')} 들어오는 해다. ${LUCK_TG[a].split('.')[0]}.`}));}
   // ── 14장 인생 그래프
   add('인생 그래프',{graph:'diff'},
    [`이제 재미 삼아 니 인생을 판 하나로 그려 보자. 위 그림은 해마다의 난이도다. 높을수록 빡센 해니라.`,
@@ -1400,7 +1411,7 @@ function gunghapPages(A,B){
    [G.total>=76?'좋은 궁합일수록 방심하기 쉽다. 잘 맞는다고 말 안 해도 알겠지 하지 말고, 고맙다는 말을 아끼지 마라.':G.total>=60?'맞춰 가면 좋은 궁합이다. 다른 점을 틀린 점으로 보지만 않으면 된다.':'쉬운 궁합은 아니다. 그래도 궁합보다 무서운 게 서로를 대하는 태도니라. 하나씩 맞춰 가거라.',
     `${pname(A)}, ${pname(B)}, 할애비는 둘 다 응원하마.`]);
   pages.forEach((p,i)=>p.n=i);return pages}
-function nm2(S){const n=(S.inp.name||'').trim();if(!n)return S.inp.gender==='M'?'총각':'아가씨';const g=n.length>=3?n.slice(-2):n;const c=g.charCodeAt(g.length-1);return g+((c>=0xAC00&&c<=0xD7A3&&(c-0xAC00)%28)?'이':'')}
+function nm2(S){const n=(S.inp.name||'').replace(/\s+/g,'');if(!n)return S.inp.gender==='M'?'총각':'아가씨';if(!/[가-힣]$/.test(n))return n;const g=n.length>=3?n.slice(-2):n;const c=g.charCodeAt(g.length-1);return g+((c>=0xAC00&&c<=0xD7A3&&(c-0xAC00)%28)?'이':'')}
 function mateNote(A,B,G){const m=A.inp.gender==='M'?A:B,f=m===A?B:A;const tm=tenGod(m.dm,f.dm),tf=tenGod(f.dm,m.dm);
   const good=['정재','편재'].includes(tm)&&['정관','편관'].includes(tf);
   return good?'『연해자평』의 육친법으로 보면 남자에게 여자가 재성, 여자에게 남자가 관성으로 서로의 배우자 별 자리에 딱 맞게 앉았다. 옛 책이 말하는 정배(正配)니라.':
@@ -1432,9 +1443,9 @@ function render(S){
   $('result').classList.remove('hidden');
   const sol=S.solar,age=new Date().getFullYear()-sol.y+1;
   const lun=S.lunar?`(음력)${S.lunar.y}.${S.lunar.m}.${S.lunar.d}${S.lunar.leap?' 윤달':''}`:'';
-  $('profile').innerHTML=`<div class="av">${S.inp.gender==='F'?womanSvg():manSvg()}</div><div><div class="nm">${esc(S.inp.name||'이름 없음')} <span style="font-size:15px;opacity:.8">(${age}세 · ${S.inp.gender==='M'?'남':'여'})</span></div>
+  $('profile').innerHTML=`<div class="av">${S.inp.gender==='F'?womanSvg():manSvg()}</div><div><div class="nm">${esc(S.inp.name||'이름 없음')} <span style="font-size:15px;opacity:.8">(${age>=1?age+'세':'태어나기 전'} · ${S.inp.gender==='M'?'남':'여'})</span></div>
    <div class="dt">(양력)${sol.y}년 ${sol.m}월 ${sol.d}일 ${S.known?pad(sol.h)+':'+pad(sol.mi):'시간 모름'}</div><div class="dt">${lun}${S.known?` · 보정시각 ${pad(S.localTime.h)}:${pad(S.localTime.m)}`:''}</div>
-   <div class="tags"><span class="tag">${S.gyeok}</span><span class="tag">${S.strength}</span><span class="tag">용신 ${ELK[S.yong.el]}</span><span class="tag">조후 ${GAN[S.johu[0]]}</span></div></div>`;
+   <div class="tags"><span class="tag">${S.gyeok}</span><span class="tag">${S.strength}</span><span class="tag">용신 ${ELK[S.yong.el]}</span><span class="tag">조후 ${GAN[S.johu[0]]}</span>${S.jqAmbig?`<span class="tag" style="border-color:#e0a060;color:#ffd7a8">${S.jqAmbig.name}일생 · 시를 알면 다시 확인</span>`:''}</div></div>`;
   const P=S.P,c=[];const lb=t=>c.push(`<div class="lb">${t}</div>`);
   const each=f=>P.forEach((p,i)=>c.push(f(p,i)));
   lb('');['시주','일주','월주','년주'].forEach((t,i)=>c.push(`<div class="hd${i===1?' me':''}">${t}</div>`));
