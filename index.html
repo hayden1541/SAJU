@@ -1545,8 +1545,9 @@ function rankOf(S,life){const L=life||S.life||lifeCurve(S);const gc=S.grpCount,t
   // 단계(1~8): 분포 보정값
   const base=sc<8.2?1:sc<16.5?2:sc<24.6?3:sc<32.1?4:sc<38.6?5:sc<44.6?6:7;
   const mid_=Math.max(1,Math.min(7,base));
-  const upN=spread>=4.4?3:spread>=2.4?2:1,dnN=spread>=4.4||down.length>=2?2:1;
-  const hi=Math.min(8,mid_+upN),lo=Math.max(1,mid_-dnN);
+  const upN=spread>=4.4?2:1,dnN=spread>=4.4||down.length>=2?2:1;
+  // 맨 위 두 칸은 점수 상위 5%(7단)·1%(8단)만 '잘 풀리면'으로 닿는다
+  const cap=sc>=48.8?8:sc>=42.7?7:6;const hi=Math.max(mid_,Math.min(cap,mid_+upN)),lo=Math.max(1,mid_-dnN);
   return {_spread:spread,path,P:RANK_PATH[path],alt:Object.keys(w).sort((a,b)=>w[b]-w[a])[1],sc,why,down,best:best&&best.v>0.4?best.d:null,worst:worst&&worst.v<-0.4?worst.d:null,past,cur,mid:mid_,hi,lo}}
 function rankStory(S,life){const R=rankOf(S,life),P=R.P,lad=P.ladder,old=P.old;const nm=k=>`<b>${lad[k-1]}</b>(옛날로 치면 ${old[k-1]})`;
   const o=[`니가 어디까지 올라갈 수 있나 보자. 『자평진전』은 관성을 벼슬로, 재성을 녹으로, 인성을 도장과 문서로 봤다. 할애비는 거기에 그릇(신강약)과 서른에서 쉰아홉까지의 대운을 얹어 본다.`,
