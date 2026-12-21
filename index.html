@@ -410,6 +410,7 @@ html,body{background:#121110}
 .story .zm{display:flex;flex-direction:column;font-family:'Noto Serif KR',serif;font-size:13.5px;color:var(--tx);line-height:1.25}.story .zm .em{color:var(--t3)}
 .story .zs{display:flex;flex-wrap:wrap;gap:0 4px;font-size:9.5px;line-height:1.35;color:var(--t3)}.story .zs .g{color:#8fc0a2}.story .zs .b{color:#e2907a}
 .story .zf{margin-top:auto;display:flex;justify-content:space-between;font-size:9px;color:var(--t3)}
+.story .zm sub.br{font-size:8.5px;vertical-align:baseline;margin-left:1px;font-family:var(--sans)}.story .zm sub.l0,.story .zm sub.l1{color:#8fc0a2}.story .zm sub.l2,.story .zm sub.l3{color:var(--t2)}.story .zm sub.l4{color:var(--t3)}.story .zm sub.l5,.story .zm sub.l6{color:#e2907a}
 .story .hz{font-style:normal;font-size:9px;margin-left:2px;padding:0 2px;border-radius:2px;color:#121110;font-family:'Noto Serif KR',serif}
 .story .hz.h0{background:#8fc0a2}.story .hz.h1{background:#d9b77a}.story .hz.h2{background:#9fb4cf}.story .hz.h3{background:#e2907a}
 .story .zc-mid .lg{display:flex;gap:4px}
@@ -1404,6 +1405,10 @@ const ZW_MAJ=['紫微','天機','太陽','武曲','天同','廉貞','天府','�
 const ZW_MAJ_K=['자미','천기','태양','무곡','천동','염정','천부','태음','탐랑','거문','천상','천량','칠살','파군'];
 const ZW_MIN=['左輔','右弼','文昌','文曲','天魁','天鉞','祿存','擎羊','陀羅','火星','鈴星','地空','地劫','天馬'];
 const ZW_MIN_K=['좌보','우필','문창','문곡','천괴','천월','녹존','경양','타라','화성','영성','지공','지겁','천마'];
+/* 별 밝기: 『자미두수전서』 계열 7단계 표(묘廟·왕旺·득得·리利·평平·불不·함陷). 현대 프로그램이 흔히 기본으로 쓰는 표로, 공개 라이브러리 iztro(MIT) 기본값과 같다. 칸 순서는 寅부터. */
+const ZW_BR={"紫微":"112100112140","天機":"213406213406","太陽":"101112245665","武曲":"230410230410","天同":"344065144015","廉貞":"043643043643","天府":"020210210200","太陰":"166655311000","貪狼":"430610430610","巨門":"006115006115","天相":"062202062200","天梁":"000601620601","七殺":"010410010410","破軍":"261401261401"};
+const ZW_BRN=['묘','왕','득','리','평','불','함'],ZW_BRH='廟旺得利平不陷',ZW_BRV=[2,1.5,1,.5,0,-.5,-1.5];
+function zwBr(n,b){const r=ZW_BR[n];return r?+r[((b-2)%12+12)%12]:null}
 const ZW_GOOD=['左輔','右弼','文昌','文曲','天魁','天鉞','祿存'],ZW_BAD=['擎羊','陀羅','火星','鈴星','地空','地劫'];
 const ZW_HUA=['祿','權','科','忌'],ZW_HUA_K=['화록','화권','화과','화기'];
 // 생년사화(甲~癸): [록,권,과,기]
@@ -1466,26 +1471,28 @@ function zwOf(S){if(S._zw!==undefined)return S._zw;if(!S.known||S.dn==null){S._z
   const Z=zwChart({ly:L.y,lm:L.m,ld:L.d,leap:L.leap,hb:S.H.b,male:S.inp.gender==='M'});Z.lunar=L;S._zw=Z;return Z}
 /* 삼방사정 점수: 본궁 1, 대궁 .7, 삼합 .5씩 */
 function zwScore(Z,b,extraHua){const W=[[0,1],[6,.7],[4,.5],[8,.5]];let s=0;for(const [o,w] of W){const p=Z.byB[zm(b+o)];let v=0;
-    p.min.forEach(n=>{if(ZW_GOOD.includes(n))v+=1;if(ZW_BAD.includes(n))v-=1});
+    p.min.forEach(n=>{if(ZW_GOOD.includes(n))v+=1;if(ZW_BAD.includes(n))v-=1});p.maj.forEach(n=>{const l=zwBr(n,p.b);if(l!=null)v+=ZW_BRV[l]*.5});
     [...p.maj,...p.min].forEach(n=>{const h=Z.hua[n];if(h!=null)v+=[1.5,1,.8,-1.5][h];if(extraHua&&extraHua[n]!=null)v+=[1.5,1,.8,-1.5][extraHua[n]]});
     if(o===0&&!p.maj.length)v-=.5;s+=v*w}return s}
-const ZWQ=[-5.1,-2.25,-1.7,-1.3,-1,-0.7,-0.45,-0.2,0.05,0.3,0.5,0.75,1,1.2,1.5,1.75,2.05,2.4,2.81,3.5,8];
-const ZWDQ=[-5.7,-2.2,-1.5,-1.05,-0.7,-0.4,-0.1,0.15,0.41,0.7,0.91,1.2,1.45,1.7,1.96,2.25,2.6,3,3.5,4.25,8.81];
+const ZWQ=[-4.85,-1.5,-0.75,-0.25,0.15,0.52,0.83,1.15,1.42,1.68,1.95,2.23,2.5,2.77,3.06,3.4,3.75,4.17,4.65,5.4,9.35];
+const ZWDQ=[-5.53,-1.35,-0.55,0,0.45,0.82,1.16,1.48,1.78,2.07,2.35,2.63,2.95,3.23,3.55,3.9,4.28,4.72,5.28,6.07,10.9];
 function zwLabel(p){return p>=67?'강한 편':p>=34?'보통':'약한 편'}
 function zwDecades(Z){return Z.pal.map(p=>{const hua={};ZW_SIHUA[p.s].forEach((n,i)=>hua[n]=i);return {p,age:p.dec,hua,score:zwScore(Z,p.b,hua)}}).sort((a,b)=>a.age[0]-b.age[0])}
 function zwStars(p){return p.maj.length?p.maj:null}
 function zwPalLine(Z,k){const p=Z.pal[k];const st=zwStars(p);const opp=Z.byB[zm(p.b+6)];
   return st?st.map(n=>zwKH(n)+(Z.hua[n]!=null?` ${ZW_HUA_K[Z.hua[n]]}`:'')).join(', '):`주성 없음(맞은편 ${opp.name}의 ${opp.maj.length?opp.maj.map(zwK).join('·'):'별'}을 빌려 본다)`}
 function zwMain(Z,k){const p=Z.pal[k];return p.maj.length?p.maj:Z.byB[zm(p.b+6)].maj}
+function zwBrSay(n,b){const l=zwBr(n,b);if(l==null)return '';return `이 별은 ${JI[b]}궁에서 <b>${ZW_BRN[l]}(${ZW_BRH[l]})</b> 자리다. `+(l<=1?'밝은 자리라 좋은 성질이 제대로 드러난다.':l<=3?'제법 밝아 좋은 성질이 대체로 산다.':l===4?'밝지도 어둡지도 않아 주변 별에 따라 달라진다.':'어두운 자리라 좋은 성질이 덜 드러나고 단점이 먼저 나오기 쉽다.')}
 function zwPages(S,sea){const Z=zwOf(S);const out=[];const add=(chap,scene,paras,extra)=>out.push(Object.assign({chap,scene,paras},extra||{}));const nm=nm2(S);
   const M=zwMain(Z,0),mp=Z.pal[0],L=Z.lunar,HB=JI[S.H.b];
   add('자미두수 · 들어가며',{sea,el:4,big:'紫',bigMode:'stroke'},[`이번엔 자미두수(紫微斗數)로 보자. 송나라 진희이(陳希夷)가 전했다는 법으로, 『자미두수전서(紫微斗數全書)』에 정리돼 있다. 사주가 여덟 글자로 보는 법이라면, 자미두수는 하늘의 별 백여 개를 열두 궁에 벌여 놓고 본다.`,
-    `기준은 음력 날짜와 태어난 시다. 니는 음력 ${L.y}년 ${L.leap?'윤':''}${L.m}월 ${L.d}일 ${HB}시(${JIK[S.H.b]}시)에 났다.`+(Z.leapAdj?' 윤달 보름 뒤에 나서 다음 달로 쳐서 판을 세웠다.':'')]);
+    `기준은 음력 날짜와 태어난 시다. 니는 음력 ${L.y}년 ${L.leap?'윤':''}${L.m}월 ${L.d}일 ${HB}시(${JIK[S.H.b]}시)에 났다.`+(Z.leapAdj?' 윤달 보름 뒤에 나서 다음 달로 쳐서 판을 세웠다.':''),
+    '별의 밝기(묘·왕·득·리·평·불·함)는 현대 자미두수 프로그램이 흔히 기본으로 쓰는 『자미두수전서』 계열 7단계 표를 따랐다. 중주파 같은 다른 학파는 몇몇 자리를 다르게 보니, 밝기 판정은 학파에 따라 달라질 수 있다.']);
   add('자미두수 · 명반',{sea,el:4},[`이게 니 명반(命盤)이다. 열두 칸마다 맡은 일이 있다. <b>명궁</b>이 니 자신이고, 시계 반대로 형제·부처·자녀·재백·질액·천이·노복·관록·전택·복덕·부모궁이 이어진다.`],{block:'zwchart'});
   const mk=mp.maj.length?mp.maj:null;
   add('자미두수 · 명궁',{sea,el:ZW_STAR[M[0]]?ZW_STAR[M[0]].el:4,big:M[0]?M[0][0]:'命',bigMode:'outline'},
     [mk?`니 명궁은 ${JI[mp.b]}궁이고 <b>${zwJoin(mk)}</b>${P_(zwK(mk[mk.length-1]),'이','가')} 앉았다.`:`니 명궁은 ${JI[mp.b]}궁인데 큰 별이 없는 빈 궁이다. 이럴 땐 맞은편 천이궁의 <b>${zwJoin(M)}</b>${P_(zwK(M[M.length-1]),'을','를')} 빌려 본다. 빈 궁은 주변 영향을 많이 받는다는 뜻이니라.`,
-     ...M.slice(0,2).map(n=>`${zwK(n)}은 ${ZW_STAR[n].nick}이다. ${ZW_STAR[n].core}`)]);
+     ...M.slice(0,2).map(n=>`${zwK(n)}${P_(zwK(n),'은','는')} ${ZW_STAR[n].nick}이다. ${ZW_STAR[n].core} ${zwBrSay(n,mk?mp.b:zm(mp.b+6))}`)]);
   const g=mp.min.filter(n=>ZW_GOOD.includes(n)||n==='天馬'),bd=mp.min.filter(n=>ZW_BAD.includes(n));
   const hm=[...mp.maj,...mp.min].filter(n=>Z.hua[n]!=null);
   add('자미두수 · 명궁',{sea,el:4},[
@@ -1501,7 +1508,7 @@ function zwPages(S,sea){const Z=zwOf(S);const out=[];const add=(chap,scene,paras
   dom.forEach(([k,title])=>{const p=Z.pal[k];const st=zwMain(Z,k);const sc=zwScore(Z,p.b),pc=qPct(ZWQ,sc);const fld=k===4?'money':k===8?'job':'love';
     const bad=[...p.min].filter(n=>ZW_BAD.includes(n)),good=p.min.filter(n=>ZW_GOOD.includes(n));
     add('자미두수 · '+title,{sea,el:ZW_STAR[st[0]]?ZW_STAR[st[0]].el:4},[`${p.name}(${JI[p.b]}궁)에 앉은 별: ${zwPalLine(Z,k)}.`,
-      st.length?`${zwK(st[0])}${P_(zwK(st[0]),'이','가')} 보는 ${ZW_THEME[k]}${P_(ZW_THEME[k],'은','는')} <b>${ZW_STAR[st[0]][fld]}</b>이다.`:'',
+      st.length?`${zwK(st[0])}${P_(zwK(st[0]),'이','가')} 보는 ${ZW_THEME[k]}${P_(ZW_THEME[k],'은','는')} <b>${ZW_STAR[st[0]][fld]}</b>이다. ${zwBrSay(st[0],p.maj.length?p.b:zm(p.b+6))}`:'',
       (good.length?`돕는 별 ${good.map(zwK).join('·')}, `:'')+(bad.length?`살성 ${bad.map(zwK).join('·')}${P_(zwK(bad[bad.length-1]),'이','가')} 있다. `:'')+`삼방사정(본궁·맞은편·삼합)의 길성·살성·사화를 셈하면 <b>${zwLabel(pc)}</b>이다. 같은 셈법으로 무작위 6천 명을 매기면 아래에서 ${pc}% 자리다.`])});
   const decs=zwDecades(Z);const now=ageNow(S);const lv=d=>{const pc=qPct(ZWDQ,d.score);return pc>=67?'좋음':pc>=34?'보통':'조심'};
   const cur=decs.find(d=>now>=d.age[0]&&now<=d.age[1]);const best=decs.filter(d=>d.age[0]<=80).sort((a,b)=>b.score-a.score)[0];
@@ -2536,10 +2543,10 @@ function zwChartHTML(S){const Z=zwOf(S);if(!Z)return '';const now=ageNow(S);cons
   ZW_LAYOUT.forEach((b,ix)=>{if(b==null){if(ix===5){const L=Z.lunar;h+=`<div class="zc-mid"><b>${esc(nm2(S))}</b><span>음력 ${L.y}.${L.leap?'윤':''}${L.m}.${L.d} ${JI[S.H.b]}시</span><span>${Z.juName} · ${S.inp.gender==='M'?'남':'여'}</span><span>명주 ${zwK(Z.mingZhu)} · 신주 ${zwK(Z.shenZhu)}</span><span class="lg"><i class="hz h0">祿</i><i class="hz h1">權</i><i class="hz h2">科</i><i class="hz h3">忌</i></span></div>`}return}
     const p=Z.byB[b];const cur=now>=p.dec[0]&&now<=p.dec[1];
     h+=`<div class="zc${p.k===0?' ming':''}${cur?' cur':''}"><div class="zt"><span class="zn">${p.name.replace('궁','')}</span>${p.body?'<span class="zb">身</span>':''}${b===yb?'<span class="zy">올해</span>':''}</div>`+
-      `<div class="zm">${p.maj.map(n=>`<span>${n}${hk(n)}</span>`).join('')||'<span class="em">·</span>'}</div>`+
+      `<div class="zm">${p.maj.map(n=>`<span>${n}<sub class="br l${zwBr(n,p.b)}">${ZW_BRH[zwBr(n,p.b)]}</sub>${hk(n)}</span>`).join('')||'<span class="em">·</span>'}</div>`+
       `<div class="zs">${p.min.map(n=>`<span class="${ZW_GOOD.includes(n)?'g':ZW_BAD.includes(n)?'b':''}">${n.slice(0,2)}${hk(n)}</span>`).join('')}</div>`+
       `<div class="zf"><span>${GAN[p.s]}${JI[p.b]}</span><span>${p.dec[0]}-${p.dec[1]}</span></div></div>`});
-  return h+'</div><div class="zwnote">굵은 한자가 14주성, 작은 글씨가 보좌·살성(초록 길성, 붉은 살성). 祿權科忌는 생년사화, 身은 신궁, 테두리 칸이 지금 대한이다.</div>'}
+  return h+'</div><div class="zwnote">굵은 한자가 14주성이고 옆 작은 글자가 별 밝기(廟旺得利平不陷, 왼쪽일수록 밝다), 작은 글씨가 보좌·살성(초록 길성, 붉은 살성). 祿權科忌는 생년사화, 身은 신궁, 테두리 칸이 지금 대한이다. 밝기 표는 현대 프로그램이 흔히 쓰는 『자미두수전서』 계열 7단계 표를 따랐고, 중주파 같은 다른 학파는 일부 자리를 다르게 본다.</div>'}
 function zwDecHTML(S){const Z=zwOf(S);const now=ageNow(S);const ds=zwDecades(Z).filter(d=>d.age[0]<=94);
   return '<div class="zwd">'+ds.map(d=>{const pc=qPct(ZWDQ,d.score);const lb=pc>=67?'좋음':pc>=34?'보통':'조심';const cur=now>=d.age[0]&&now<=d.age[1];
     return `<div class="zr${cur?' cur':''}"><span class="za">${d.age[0]}~${d.age[1]}</span><span class="zp">${d.p.name}<small>${d.p.maj.map(zwK).join('·')||'빈 궁'}</small></span><span class="badge ${lb==='좋음'?'g':lb==='조심'?'b':'m'}">${lb}</span></div>`}).join('')+'</div>'}
