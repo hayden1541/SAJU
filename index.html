@@ -398,6 +398,33 @@ html,body{background:#121110}
 .story .i-link{border:0;padding:8px 0;color:var(--t2);font-family:var(--sans);text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(236,230,218,.25)}
 .story .gh-p{border:0;border-top:1px solid var(--ln);border-radius:0;padding:12px 0}
 .story .gh-t{color:var(--t2);font-family:var(--sans);font-weight:500}
+
+.story .zwg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ln);border-left:1px solid var(--ln);font-family:var(--sans);margin-top:4px}
+.story .zc,.story .zc-mid{border-right:1px solid var(--ln);border-bottom:1px solid var(--ln);padding:4px 4px 3px;min-height:92px;display:flex;flex-direction:column;gap:2px;font-size:10px;color:var(--t2);min-width:0}
+.story .zc-mid{grid-column:2/4;grid-row:2/4;align-items:center;justify-content:center;text-align:center;gap:4px;font-size:11px}
+.story .zc-mid b{font-family:'Noto Serif KR',serif;font-size:16px;color:var(--tx);font-weight:600}
+.story .zc.ming{background:rgba(196,85,60,.09);box-shadow:inset 0 -2px 0 var(--ac)}
+.story .zc.cur{outline:1px solid rgba(236,230,218,.55);outline-offset:-2px}
+.story .zt{display:flex;gap:3px;align-items:center}.story .zn{color:var(--tx);font-size:10.5px}
+.story .zb,.story .zy{font-size:9px;padding:0 3px;border-radius:3px;box-shadow:inset 0 0 0 1px rgba(236,230,218,.3)}.story .zy{color:#eab49e;box-shadow:inset 0 0 0 1px rgba(234,180,158,.5)}
+.story .zm{display:flex;flex-direction:column;font-family:'Noto Serif KR',serif;font-size:13.5px;color:var(--tx);line-height:1.25}.story .zm .em{color:var(--t3)}
+.story .zs{display:flex;flex-wrap:wrap;gap:0 4px;font-size:9.5px;line-height:1.35;color:var(--t3)}.story .zs .g{color:#8fc0a2}.story .zs .b{color:#e2907a}
+.story .zf{margin-top:auto;display:flex;justify-content:space-between;font-size:9px;color:var(--t3)}
+.story .hz{font-style:normal;font-size:9px;margin-left:2px;padding:0 2px;border-radius:2px;color:#121110;font-family:'Noto Serif KR',serif}
+.story .hz.h0{background:#8fc0a2}.story .hz.h1{background:#d9b77a}.story .hz.h2{background:#9fb4cf}.story .hz.h3{background:#e2907a}
+.story .zc-mid .lg{display:flex;gap:4px}
+.story .zwnote{font-family:var(--sans);font-size:11px;color:var(--t3);margin-top:6px;line-height:1.55}
+.story .zwd{border-top:1px solid var(--ln);font-family:var(--sans)}
+.story .zr{display:flex;align-items:center;gap:10px;padding:7px 2px;border-bottom:1px solid rgba(236,230,218,.06);font-size:13px;color:var(--t2)}
+.story .zr .za{width:58px;color:var(--t3)}.story .zr .zp{flex:1;color:var(--tx);display:flex;flex-direction:column}.story .zr small{color:var(--t3);font-size:11px}
+.story .zr.cur{background:rgba(196,85,60,.09)}
+.story .cmpb{border-top:1px solid var(--ln);border-bottom:1px solid var(--ln);padding:12px 0;font-family:var(--sans)}
+.story .cv{font-family:'Noto Serif KR',serif;font-size:16px;color:#8fc0a2;margin-bottom:10px}.story .cv.x{color:#e2907a}
+.story .cb{display:grid;grid-template-columns:64px 1fr 40px;gap:8px;align-items:center;font-size:12.5px;color:var(--t2);margin:6px 0}
+.story .ct{position:relative;height:8px;background:rgba(236,230,218,.08);border-radius:4px}.story .ct i{display:block;height:100%;background:var(--btn);border-radius:4px}.story .ct em{position:absolute;top:-3px;width:1px;height:14px;background:rgba(236,230,218,.35)}
+.story .cb b{color:var(--tx);font-weight:500;text-align:right}
+.story .cn{font-size:11px;color:var(--t3);margin-top:6px}
+.story .i-viewrow{align-items:center;gap:10px}.story .i-vlab{font-family:var(--sans);font-size:12.5px;color:var(--t2)}
 /* PC: 그림이 왼쪽 전체, 글은 오른쪽 칸 */
 @media (min-width:900px){
   .story{display:grid!important;grid-template-columns:minmax(0,1.35fr) minmax(460px,1fr);grid-template-rows:auto minmax(0,1fr) auto}
@@ -550,6 +577,7 @@ html,body{background:#121110}
       <div class="i-row"><div class="i-seg" id="i-gender"><button type="button" data-v="M" class="on">남</button><button type="button" data-v="F">여</button></div>
         <div class="i-seg" id="i-cal"><button type="button" data-v="solar" class="on">양력</button><button type="button" data-v="lunar">음력</button></div>
         <label class="i-chk hidden" id="i-leapWrap"><input type="checkbox" id="i-leap"> 윤달</label></div>
+      <div class="i-row i-viewrow"><span class="i-vlab">보는 법</span><div class="i-seg" id="i-view"><button type="button" data-v="saju" class="on">사주</button><button type="button" data-v="zw">자미두수</button><button type="button" data-v="both">둘 다</button></div></div>
       <div class="i-row"><input type="number" id="i-y" placeholder="년" inputmode="numeric" class="w4"><input type="number" id="i-m" placeholder="월" inputmode="numeric"><input type="number" id="i-d" placeholder="일" inputmode="numeric"></div>
       <div class="i-row"><input type="number" id="i-h" placeholder="시" inputmode="numeric"><input type="number" id="i-mi" placeholder="분" inputmode="numeric"><label class="i-chk"><input type="checkbox" id="i-unk"> 시간 모름</label></div>
       <details class="i-opt"><summary>시간 보정 · 자시 설정</summary><div class="i-row"><select id="i-corr"></select></div><div class="i-row"><select id="i-ja"><option value="yaja">야자시 (0시에 날짜 바뀜)</option><option value="tong">통자시 (23시부터 다음 날)</option></select></div></details>
@@ -703,7 +731,7 @@ function compute(inp0){
   const inp={...inp0};inp.name=String(inp.name||'').replace(/[<>&"'`\\]/g,'').replace(/\s+/g,' ').trim().slice(0,20);
   inp.gender=inp.gender==='F'?'F':'M';inp.cal=inp.cal==='lunar'?'lunar':'solar';inp.ja=inp.ja==='tong'?'tong':'yaja';
   const cv=parseFloat(inp.corr);inp.corr=inp.corr==='std'?'std':(isFinite(cv)&&cv>=110&&cv<=145?String(cv):'127.5');
-  inp.unk=!!inp.unk&&inp.unk!=='0';inp.leap=!!inp.leap&&inp.leap!=='0';
+  inp.unk=!!inp.unk&&inp.unk!=='0';inp.leap=!!inp.leap&&inp.leap!=='0';inp.v=['zw','both'].includes(inp.v)?inp.v:'saju';
   if(inp.h!==''&&inp.h!=null)inp.h=Math.floor(+inp.h);if(inp.mi!==''&&inp.mi!=null)inp.mi=Math.floor(+inp.mi);
   let y=+inp.y,m=+inp.m,d=+inp.d;let lunar=null;
   if(![y,m,d].every(Number.isInteger))throw new Error('생년월일은 숫자로 적어 주세요.');
@@ -745,7 +773,7 @@ function compute(inp0){
   for(const [s,dd] of JJG[mb]){acc+=dd;if(daysIn<acc){saryeong=s;break}}
   let jqAmbig=null;if(!known){const d0=(Date.UTC(y,m-1,d,0,0)-(std+krDst(y,m,d,0,0))*6e4-EPOCH_MS)/6e4;
     for(let q=Math.max(0,k-1);q<=Math.min(JQ.length-1,k+1);q++){if(JQ[q]>=d0&&JQ[q]<d0+1440){const lt=new Date(EPOCH_MS+JQ[q]*6e4+std*6e4);jqAmbig={name:JQ_NAME[q%12],h:lt.getUTCHours(),mi:lt.getUTCMinutes()}}}}
-  const S={inp,known,tmin,jqAmbig,solar:{y,m,d,h,mi},lunar,P,dm,Y,M,D,H,sajuYear,fwd,dsu,daeun,saryeong,
+  const S={inp,known,tmin,jqAmbig,dn,solar:{y,m,d,h,mi},lunar,P,dm,Y,M,D,H,sajuYear,fwd,dsu,daeun,saryeong,
     localTime:{h:LH,m:LM},jqPrev:{name:JQ_NAME[ji],t:JQ[k]},jqNext:{name:JQ_NAME[(ji+1)%12],t:JQ[k+1]},diffDays:diff/1440};
   analyze(S);return S;
 }
@@ -825,7 +853,8 @@ function brFavor(S,b){let v=0;for(const [s,d] of JJG[b])v+=elFavor(S,GAN_EL[s])*
   if(bHave.length>=2)v=v*.5+elFavor(S,bEl)*.5;
   return v}
 function luckNum(S,s,b){return elFavor(S,GAN_EL[s])*0.8+brFavor(S,b)*1.2}
-function luckFavor(S,s,b){const v=luckNum(S,s,b);return v>=1.2?['g','좋음']:v<=-1.2?['b','조심']:['m','보통']}
+// 문턱: 무작위 표본 대운 점수의 상위 30%=좋음, 하위 30%=조심 (낙관 쏠림 방지)
+function luckFavor(S,s,b){const v=luckNum(S,s,b);return v>=1.87?['g','좋음']:v<=-0.24?['b','조심']:['m','보통']}
 
 
 
@@ -906,7 +935,7 @@ function lifeCurve(S){
   const hardest=[...Dv].sort((a,b)=>b.diff-a.diff).slice(0,12);const hD={};hardest.forEach(o=>{hD[o.dai]=(hD[o.dai]||0)+1});
   const hardDai=+Object.entries(hD).sort((a,b)=>b[1]-a[1])[0][0];
   const topYears=[...work].sort((a,b)=>b.wealth-a.wealth).slice(0,3).map(o=>o.year).sort();
-  const level=DA<32.4?['이지',1]:DA<39.7?['노멀',2]:DA<47?['하드',3]:DA<54.3?['베리 하드',4]:['헬',5];
+  const level=DA<32.2?['이지',1]:DA<40.8?['노멀',2]:DA<48.8?['하드',3]:DA<57.5?['베리 하드',4]:['헬',5];
   const bowl=mult<1.11?'종지':mult<1.5?'사발':mult<2.08?'항아리':mult<2.8?'곳간':'큰 창고';
   return {pts:out,W,DA,mult,money,bestDai,hardDai,topYears,level,bowl};
 }
@@ -1368,6 +1397,151 @@ function flawsOf(S){const t=S.tgCount,gc=S.grpCount,r=S.ratio,has=n=>t[n]>0,st=n
     F.push({k:`${GROUP[g]} 기신`,han:'忌神',sev:4,def:`구조적인 큰 병은 없다. 대신 ${G.d}이 니 사주엔 짐(기신)인데, 그게 원국에서 차지하는 몫이 ${Math.round(sh(g)*100)}%다`,at:`${GROUP[g]}이 ${tgPos(S,TEN.slice(g*2,g*2+2)).join('·')||'지장간 속'}에 있다`,sym:G.s,act:G.a,medEl:S.yong.el,medTx:`용신인 ${ELK[S.yong.el]}(${ELH[S.yong.el]}) 기운이 짐을 덜어 준다`})}
   return F}
 function medDaeun(S,el){const now=ageNow(S);return S.daeun.filter(d=>d.age+9>=now&&d.age<=85&&(GAN_EL[d.s]===el||JI_EL[d.b]===el)).slice(0,2)}
+/* ===== 자미두수 명반 (『자미두수전서』 안성법) ===== */
+const ZW_PAL=['명궁','형제궁','부처궁','자녀궁','재백궁','질액궁','천이궁','노복궁','관록궁','전택궁','복덕궁','부모궁'];
+const ZW_PAL_H=['命宮','兄弟','夫妻','子女','財帛','疾厄','遷移','僕役','官祿','田宅','福德','父母'];
+const ZW_MAJ=['紫微','天機','太陽','武曲','天同','廉貞','天府','太陰','貪狼','巨門','天相','天梁','七殺','破軍'];
+const ZW_MAJ_K=['자미','천기','태양','무곡','천동','염정','천부','태음','탐랑','거문','천상','천량','칠살','파군'];
+const ZW_MIN=['左輔','右弼','文昌','文曲','天魁','天鉞','祿存','擎羊','陀羅','火星','鈴星','地空','地劫','天馬'];
+const ZW_MIN_K=['좌보','우필','문창','문곡','천괴','천월','녹존','경양','타라','화성','영성','지공','지겁','천마'];
+const ZW_GOOD=['左輔','右弼','文昌','文曲','天魁','天鉞','祿存'],ZW_BAD=['擎羊','陀羅','火星','鈴星','地空','地劫'];
+const ZW_HUA=['祿','權','科','忌'],ZW_HUA_K=['화록','화권','화과','화기'];
+// 생년사화(甲~癸): [록,권,과,기]
+const ZW_SIHUA=[['廉貞','破軍','武曲','太陽'],['天機','天梁','紫微','太陰'],['天同','天機','文昌','廉貞'],['太陰','天同','天機','巨門'],['貪狼','太陰','右弼','天機'],
+  ['武曲','貪狼','天梁','文曲'],['太陽','武曲','太陰','天同'],['巨門','太陽','文曲','文昌'],['天梁','紫微','左輔','武曲'],['破軍','巨門','太陰','貪狼']];
+const ZW_JU={0:4,1:6,2:3,3:5,4:2},ZW_JU_NAME={2:'수이국',3:'목삼국',4:'금사국',5:'토오국',6:'화육국'};
+const NAP_EL=['금','화','목','토','금','화','수','토','금','목','수','토','화','목','수','금','화','목','토','금','화','수','토','금','목','수','토','화','목','수'];
+function zm(n){return ((n%12)+12)%12}
+/* lunar: {ly,lm,ld,leap}, hb: 시지(0=子), male */
+function zwChart(o){const ys=((o.ly-4)%10+10)%10,yb=((o.ly-4)%12+12)%12;let m=o.lm;if(o.leap&&o.ld>15)m=m===12?1:m+1;const h=o.hb,d=o.ld;
+  const ming=zm(2+(m-1)-h),body=zm(2+(m-1)+h);
+  const s0=[2,4,6,8,0][ys%5];const stemOf=b=>(s0+zm(b-2))%10;
+  const mingS=stemOf(ming);const nap=NAP_EL[Math.floor(((()=>{for(let i=0;i<60;i++)if(i%10===mingS&&i%12===ming)return i})())/2)];
+  const ju={'수':2,'목':3,'금':4,'토':5,'화':6}[nap];
+  let x=0;while((d+x)%ju)x++;const q=(d+x)/ju;let zi=zm(2+q-1);zi=zm(x%2?zi-x:zi+x);
+  const tf=zm(4-zi);
+  const pos={};const put=(n,b)=>pos[n]=zm(b);
+  put('紫微',zi);put('天機',zi-1);put('太陽',zi-3);put('武曲',zi-4);put('天同',zi-5);put('廉貞',zi-8);
+  put('天府',tf);put('太陰',tf+1);put('貪狼',tf+2);put('巨門',tf+3);put('天相',tf+4);put('天梁',tf+5);put('七殺',tf+6);put('破軍',tf+10);
+  put('文昌',10-h);put('文曲',4+h);put('左輔',4+m-1);put('右弼',10-(m-1));
+  const KY=[[1,7],[0,8],[11,9],[11,9],[1,7],[0,8],[1,7],[6,2],[3,5],[3,5]][ys];put('天魁',KY[0]);put('天鉞',KY[1]);
+  const LC=[2,3,5,6,5,6,8,9,11,0][ys];put('祿存',LC);put('擎羊',LC+1);put('陀羅',LC-1);
+  const grp=[2,6,10].includes(yb)?0:[8,0,4].includes(yb)?1:[5,9,1].includes(yb)?2:3;const FL=[[1,3],[2,10],[3,10],[9,10]][grp];put('火星',FL[0]+h);put('鈴星',FL[1]+h);
+  put('地劫',11+h);put('地空',11-h);put('天馬',[8,2,11,5][grp]);
+  const hua={};ZW_SIHUA[ys].forEach((n,i)=>hua[n]=i);
+  const fwd=(ys%2===0)===!!o.male;
+  const pal=[];for(let k=0;k<12;k++){const b=zm(ming-k);pal.push({k,b,s:stemOf(b),name:ZW_PAL[k],han:ZW_PAL_H[k],maj:[],min:[],body:b===body})}
+  const byB={};pal.forEach(p=>byB[p.b]=p);
+  ZW_MAJ.forEach(n=>byB[pos[n]].maj.push(n));ZW_MIN.forEach(n=>byB[pos[n]].min.push(n));
+  // 대한: 명궁부터 국수 나이로 시작, 양남음녀 순행
+  pal.forEach(p=>{const step=fwd?zm(p.b-ming):zm(ming-p.b);p.dec=[ju+step*10,ju+step*10+9]});
+  const mingZhu={0:'貪狼',1:'巨門',11:'巨門',2:'祿存',10:'祿存',3:'文曲',9:'文曲',4:'廉貞',8:'廉貞',5:'武曲',7:'武曲',6:'破軍'}[ming];
+  const shenZhu={0:'火星',6:'火星',1:'天相',7:'天相',2:'天梁',8:'天梁',3:'天同',9:'天同',5:'天機',11:'天機',4:'文昌',10:'文昌'}[yb];
+  return {ys,yb,m,h,d,ming,body,ju,juName:ZW_JU_NAME[ju],pal,byB,pos,hua,fwd,mingZhu,shenZhu,leapAdj:o.leap&&o.ld>15}}
+
+/* ===== 자미두수 풀이 ===== */
+const ZW_STAR={
+ '紫微':{el:2,nick:'임금 별',core:'어디서든 위에 서려는 기질이 있다. 품위와 책임감이 있어 사람들이 자연스레 따르지만, 고집이 세고 듣기 좋은 말에 귀가 얇다.',job:'사람을 거느리고 판을 짜는 자리',money:'큰돈을 굴리고 다루는 쪽',love:'체면과 격을 따지는 짝'},
+ '天機':{el:0,nick:'지혜 별',core:'머리 회전이 빠르고 계획과 궁리가 많다. 변화에 밝은 대신 걱정이 많고 한곳에 오래 머물기 어렵다.',job:'기획·분석·참모·기술처럼 머리를 쓰는 일',money:'머리로 버는 돈이라 들쭉날쭉하다',love:'말이 통하고 영리한 짝'},
+ '太陽':{el:1,nick:'해 별',core:'밝고 베풀기 좋아한다. 이름과 명예를 중히 여기고 남의 일로 바쁘다. 실속보다 체면을 먼저 챙기다 손해를 보기도 한다.',job:'공직·교육·방송처럼 드러나는 일',money:'이름이 먼저 서고 돈은 따라오는 쪽',love:'활달하고 시원시원한 짝'},
+ '武曲':{el:3,nick:'재물 별',core:'결단과 실행이 빠르고 돈 감각이 좋다. 말이 딱딱하고 혼자 버티는 고독한 구석이 있다.',job:'금융·기술·군경처럼 날을 세우는 일',money:'재물을 쥐는 힘이 강한 쪽',love:'늦게 만나야 오래 가는 인연'},
+ '天同':{el:4,nick:'복 별',core:'느긋하고 다정하다. 다툼을 싫어하고 편안함을 찾는데, 그게 지나치면 게을러진다.',job:'서비스·복지·예술·먹거리처럼 사람을 편하게 하는 일',money:'큰 욕심 없이 고르게 들어오는 쪽',love:'따뜻하고 순한 짝'},
+ '廉貞':{el:1,nick:'원칙과 욕망의 별',core:'원칙과 욕망이 한 몸에 있다. 승부욕과 정치 감각이 있고 감정의 오르내림이 크다.',job:'법·행정·영업·연예처럼 판세를 읽는 일',money:'굴곡이 있는 쪽',love:'감정이 진하고 오르내림이 큰 인연'},
+ '天府':{el:2,nick:'곳간 별',core:'안정과 보수를 좋아하고 관리 능력이 뛰어나다. 쌓고 지키는 힘이 있지만 새 판을 벌이는 데는 느리다.',job:'관리·재무·부동산처럼 지키고 불리는 일',money:'모으고 지키는 힘이 강한 쪽',love:'든든하고 살림을 아는 짝'},
+ '太陰':{el:4,nick:'달 별',core:'섬세하고 안으로 깊다. 감수성이 좋고 차곡차곡 모으는 성격인데, 속을 잘 안 드러낸다.',job:'재무·부동산·디자인·예술처럼 섬세한 일',money:'차곡차곡 모으는 쪽',love:'부드럽고 다정한 짝'},
+ '貪狼':{el:4,nick:'욕망과 재주의 별',core:'재주가 많고 사람을 잘 사귄다. 욕심과 호기심이 커서 이것저것 손을 대는데, 끝을 맺는 힘이 숙제다.',job:'영업·예능·외식·무역처럼 사람과 어울리는 일',money:'굴리고 쓰는 돈이 큰 쪽',love:'이성 인기가 많고 연애가 굴곡진 편'},
+ '巨門':{el:4,nick:'말의 별',core:'말과 분석이 날카롭다. 따지고 의심하는 힘이 있어 남의 허점을 잘 보는데, 그 입 때문에 구설에 오른다.',job:'교육·법·상담·방송처럼 말로 먹고사는 일',money:'말과 지식으로 버는 쪽',love:'말다툼을 조심해야 하는 인연'},
+ '天相':{el:4,nick:'도장 별',core:'공정하고 조화를 중히 여긴다. 남을 돕고 받쳐 주는 데 능하고, 차림새와 체면을 챙긴다.',job:'비서·인사·행정·중재처럼 받쳐 주는 일',money:'안정적으로 들어오는 쪽',love:'성실하고 반듯한 짝'},
+ '天梁':{el:2,nick:'그늘 별',core:'어른스럽고 남을 감싸려 한다. 원칙이 분명해 잔소리가 많다는 말을 듣는다.',job:'의료·교육·공직·보험처럼 보살피는 일',money:'큰 욕심 없이 먹고사는 쪽',love:'나이 차가 있거나 서로 보살피는 인연'},
+ '七殺':{el:3,nick:'장수 별',core:'돌파력과 독립심이 강하다. 성급하고 굽히지 않아 인생의 오르내림이 크다.',job:'군경·창업·운동·현장처럼 몸으로 부딪치는 일',money:'크게 벌고 크게 흔들리는 쪽',love:'성격 강한 사람끼리 부딪치는 인연'},
+ '破軍':{el:4,nick:'개척 별',core:'낡은 판을 깨고 새 판을 짓는다. 변화를 겁내지 않는 대신 벌여 놓은 걸 지키는 데 약하다.',job:'창업·개혁·운송·제조처럼 바꾸고 새로 짓는 일',money:'들어오고 나가는 폭이 큰 쪽',love:'변화가 많은 인연'}};
+const ZW_THEME=['나 자신','형제·동료','배우자','자식·아랫사람','돈','몸','바깥·이동','친구·부하','일','집·부동산','마음·복','부모·윗사람·문서'];
+const ZW_HUA_SAY=['복과 돈, 기회가 흘러든다','힘과 주도권이 붙는다','이름과 체면이 서고 귀인이 돕는다','집착이 생기고 막히는 자리, 빚진 자리다'];
+const ZW_MIN_SAY={'左輔':'곁에서 돕는 사람','右弼':'곁에서 돕는 사람','文昌':'글과 시험의 재주','文曲':'말과 예능의 재주','天魁':'윗사람 귀인','天鉞':'뜻밖의 귀인','祿存':'재물과 알뜰함',
+ '擎羊':'다툼과 상처','陀羅':'지연과 질질 끄는 일','火星':'급한 성질과 돌발','鈴星':'속으로 끓는 성질','地空':'헛된 기대와 손실','地劫':'갑작스러운 손실','天馬':'이동과 분주함'};
+const zwK=n=>ZW_MAJ_K[ZW_MAJ.indexOf(n)]||ZW_MIN_K[ZW_MIN.indexOf(n)]||n;
+const zwKH=n=>`${zwK(n)}(${n})`;
+const zwJoin=(l,f)=>l.map((n,i)=>(f||zwKH)(n)+(i<l.length-1?(i===l.length-2?P_(zwK(n),'과','와')+' ':', '):'')).join('');
+function zwOf(S){if(S._zw!==undefined)return S._zw;if(!S.known||S.dn==null){S._zw=null;return null}const L=dayToLunar(S.dn);if(!L){S._zw=null;return null}
+  const Z=zwChart({ly:L.y,lm:L.m,ld:L.d,leap:L.leap,hb:S.H.b,male:S.inp.gender==='M'});Z.lunar=L;S._zw=Z;return Z}
+/* 삼방사정 점수: 본궁 1, 대궁 .7, 삼합 .5씩 */
+function zwScore(Z,b,extraHua){const W=[[0,1],[6,.7],[4,.5],[8,.5]];let s=0;for(const [o,w] of W){const p=Z.byB[zm(b+o)];let v=0;
+    p.min.forEach(n=>{if(ZW_GOOD.includes(n))v+=1;if(ZW_BAD.includes(n))v-=1});
+    [...p.maj,...p.min].forEach(n=>{const h=Z.hua[n];if(h!=null)v+=[1.5,1,.8,-1.5][h];if(extraHua&&extraHua[n]!=null)v+=[1.5,1,.8,-1.5][extraHua[n]]});
+    if(o===0&&!p.maj.length)v-=.5;s+=v*w}return s}
+const ZWQ=[-5.1,-2.25,-1.7,-1.3,-1,-0.7,-0.45,-0.2,0.05,0.3,0.5,0.75,1,1.2,1.5,1.75,2.05,2.4,2.81,3.5,8];
+const ZWDQ=[-5.7,-2.2,-1.5,-1.05,-0.7,-0.4,-0.1,0.15,0.41,0.7,0.91,1.2,1.45,1.7,1.96,2.25,2.6,3,3.5,4.25,8.81];
+function zwLabel(p){return p>=67?'강한 편':p>=34?'보통':'약한 편'}
+function zwDecades(Z){return Z.pal.map(p=>{const hua={};ZW_SIHUA[p.s].forEach((n,i)=>hua[n]=i);return {p,age:p.dec,hua,score:zwScore(Z,p.b,hua)}}).sort((a,b)=>a.age[0]-b.age[0])}
+function zwStars(p){return p.maj.length?p.maj:null}
+function zwPalLine(Z,k){const p=Z.pal[k];const st=zwStars(p);const opp=Z.byB[zm(p.b+6)];
+  return st?st.map(n=>zwKH(n)+(Z.hua[n]!=null?` ${ZW_HUA_K[Z.hua[n]]}`:'')).join(', '):`주성 없음(맞은편 ${opp.name}의 ${opp.maj.length?opp.maj.map(zwK).join('·'):'별'}을 빌려 본다)`}
+function zwMain(Z,k){const p=Z.pal[k];return p.maj.length?p.maj:Z.byB[zm(p.b+6)].maj}
+function zwPages(S,sea){const Z=zwOf(S);const out=[];const add=(chap,scene,paras,extra)=>out.push(Object.assign({chap,scene,paras},extra||{}));const nm=nm2(S);
+  const M=zwMain(Z,0),mp=Z.pal[0],L=Z.lunar,HB=JI[S.H.b];
+  add('자미두수 · 들어가며',{sea,el:4,big:'紫',bigMode:'stroke'},[`이번엔 자미두수(紫微斗數)로 보자. 송나라 진희이(陳希夷)가 전했다는 법으로, 『자미두수전서(紫微斗數全書)』에 정리돼 있다. 사주가 여덟 글자로 보는 법이라면, 자미두수는 하늘의 별 백여 개를 열두 궁에 벌여 놓고 본다.`,
+    `기준은 음력 날짜와 태어난 시다. 니는 음력 ${L.y}년 ${L.leap?'윤':''}${L.m}월 ${L.d}일 ${HB}시(${JIK[S.H.b]}시)에 났다.`+(Z.leapAdj?' 윤달 보름 뒤에 나서 다음 달로 쳐서 판을 세웠다.':'')]);
+  add('자미두수 · 명반',{sea,el:4},[`이게 니 명반(命盤)이다. 열두 칸마다 맡은 일이 있다. <b>명궁</b>이 니 자신이고, 시계 반대로 형제·부처·자녀·재백·질액·천이·노복·관록·전택·복덕·부모궁이 이어진다.`],{block:'zwchart'});
+  const mk=mp.maj.length?mp.maj:null;
+  add('자미두수 · 명궁',{sea,el:ZW_STAR[M[0]]?ZW_STAR[M[0]].el:4,big:M[0]?M[0][0]:'命',bigMode:'outline'},
+    [mk?`니 명궁은 ${JI[mp.b]}궁이고 <b>${zwJoin(mk)}</b>${P_(zwK(mk[mk.length-1]),'이','가')} 앉았다.`:`니 명궁은 ${JI[mp.b]}궁인데 큰 별이 없는 빈 궁이다. 이럴 땐 맞은편 천이궁의 <b>${zwJoin(M)}</b>${P_(zwK(M[M.length-1]),'을','를')} 빌려 본다. 빈 궁은 주변 영향을 많이 받는다는 뜻이니라.`,
+     ...M.slice(0,2).map(n=>`${zwK(n)}은 ${ZW_STAR[n].nick}이다. ${ZW_STAR[n].core}`)]);
+  const g=mp.min.filter(n=>ZW_GOOD.includes(n)||n==='天馬'),bd=mp.min.filter(n=>ZW_BAD.includes(n));
+  const hm=[...mp.maj,...mp.min].filter(n=>Z.hua[n]!=null);
+  add('자미두수 · 명궁',{sea,el:4},[
+    g.length?`명궁 곁에 붙은 작은 별은 ${g.map(n=>`${zwK(n)}(${ZW_MIN_SAY[n]})`).join(', ')}이다.`:'명궁에 돕는 작은 별은 없다.',
+    bd.length?`살성도 있다. ${bd.map(n=>`${zwK(n)}(${ZW_MIN_SAY[n]})`).join(', ')}. 명궁의 살성은 성질이 거칠어지거나 일이 꼬이는 자리로 본다.`:'명궁에 살성은 없다.',
+    hm.length?`명궁에서 일어난 사화는 ${hm.map(n=>`${zwK(n)} ${ZW_HUA_K[Z.hua[n]]}`).join(', ')}이다. ${ZW_HUA_SAY[Z.hua[hm[0]]]}는 뜻이 니 자신에게 걸려 있다.`:'']);
+  const bp=Z.byB[Z.body];
+  add('자미두수 · 신궁과 국',{sea,el:4},[`몸이 머무는 <b>신궁(身宮)</b>은 ${bp.name}에 있다. 신궁은 중년 이후 힘을 쏟게 되는 자리로 보니, 니는 나이 들수록 <b>${ZW_THEME[bp.k]}</b> 쪽에 무게가 실린다.`,
+    `명궁 간지의 납음으로 <b>${Z.juName}</b>${P_('국','이','가')} 나왔다. 그래서 첫 대한이 ${Z.ju}세에 시작한다. 명주(命主)는 ${zwK(Z.mingZhu)}, 신주(身主)는 ${zwK(Z.shenZhu)}${P_(zwK(Z.shenZhu),'이다','다')}.`]);
+  const huaL=ZW_SIHUA[Z.ys].map((n,i)=>{const b=Z.pos[n];const p=Z.byB[b];return `<b>${zwK(n)} ${ZW_HUA_K[i]}</b> → ${p.name}(${ZW_THEME[p.k]}). ${ZW_HUA_SAY[i]}.`});
+  add('자미두수 · 생년사화',{sea,el:4,interact:'tap',hint:'아무 데나 눌러 봐라'},[`태어난 해 천간 ${GAN[Z.ys]}(${GANK[Z.ys]})${P_(GANK[Z.ys],'으로','로')} 네 별이 변한다. 이걸 사화(四化)라 한다. 자미두수에서 가장 많이 보는 대목이니라.`,...huaL]);
+  const dom=[[4,'재백궁 · 돈'],[8,'관록궁 · 일'],[2,'부처궁 · 배우자']];
+  dom.forEach(([k,title])=>{const p=Z.pal[k];const st=zwMain(Z,k);const sc=zwScore(Z,p.b),pc=qPct(ZWQ,sc);const fld=k===4?'money':k===8?'job':'love';
+    const bad=[...p.min].filter(n=>ZW_BAD.includes(n)),good=p.min.filter(n=>ZW_GOOD.includes(n));
+    add('자미두수 · '+title,{sea,el:ZW_STAR[st[0]]?ZW_STAR[st[0]].el:4},[`${p.name}(${JI[p.b]}궁)에 앉은 별: ${zwPalLine(Z,k)}.`,
+      st.length?`${zwK(st[0])}${P_(zwK(st[0]),'이','가')} 보는 ${ZW_THEME[k]}${P_(ZW_THEME[k],'은','는')} <b>${ZW_STAR[st[0]][fld]}</b>이다.`:'',
+      (good.length?`돕는 별 ${good.map(zwK).join('·')}, `:'')+(bad.length?`살성 ${bad.map(zwK).join('·')}${P_(zwK(bad[bad.length-1]),'이','가')} 있다. `:'')+`삼방사정(본궁·맞은편·삼합)의 길성·살성·사화를 셈하면 <b>${zwLabel(pc)}</b>이다. 같은 셈법으로 무작위 6천 명을 매기면 아래에서 ${pc}% 자리다.`])});
+  const decs=zwDecades(Z);const now=ageNow(S);const lv=d=>{const pc=qPct(ZWDQ,d.score);return pc>=67?'좋음':pc>=34?'보통':'조심'};
+  const cur=decs.find(d=>now>=d.age[0]&&now<=d.age[1]);const best=decs.filter(d=>d.age[0]<=80).sort((a,b)=>b.score-a.score)[0];
+  add('자미두수 · 대한',{sea,el:4},[`자미두수의 십 년 운은 <b>대한(大限)</b>이라 한다. ${Z.fwd?'시계 방향':'시계 반대 방향'}으로 한 궁씩 옮겨 간다. 칸마다 그 궁의 삼방사정과 그 궁 천간의 사화를 함께 셈해 좋음·보통·조심을 붙였다.`,
+    cur?`지금은 ${cur.age[0]}~${cur.age[1]}세 대한으로, ${cur.p.name} 자리다(${lv(cur)}).`:'',best?`가장 좋은 대한은 <b>${best.age[0]}~${best.age[1]}세 ${best.p.name}</b> 자리다.`:''],{block:'zwdec'});
+  const yb=mod(new Date().getFullYear()-4,12),ysn=mod(new Date().getFullYear()-4,10);const yp=Z.byB[yb];const yh={};ZW_SIHUA[ysn].forEach((n,i)=>yh[n]=i);const ysc=qPct(ZWDQ,zwScore(Z,yb,yh));
+  const ji=ZW_SIHUA[ysn][3];
+  add('자미두수 · 올해',{sea,el:4},[`올해 ${new Date().getFullYear()}년 ${GAN[ysn]}${JI[yb]}년은 니 명반의 <b>${yp.name}</b>(${ZW_THEME[yp.k]}) 자리로 들어온다. 이걸 유년명궁이라 한다.`,
+    `올해 사화로 ${zwK(ZW_SIHUA[ysn][0])}${P_(zwK(ZW_SIHUA[ysn][0]),'이','가')} 화록, ${zwK(ji)}${P_(zwK(ji),'이','가')} 화기가 된다. 화기가 떨어지는 곳은 니 명반의 ${Z.byB[Z.pos[ji]].name}(${ZW_THEME[Z.byB[Z.pos[ji]].k]})이니 그쪽 일은 서두르지 말거라.`,
+    `올해 판을 셈하면 <b>${ysc>=67?'좋은 편':ysc>=34?'보통':'조심할 편'}</b>이다(아래에서 ${ysc}% 자리).`]);
+  return out}
+/* ── 사주 + 자미두수 나란히 ── */
+function bothCmp(S){const Z=zwOf(S),L=S.life||lifeCurve(S);S.life=L;const RK=rankOf(S,L),X=spouseOf(S);
+  const roleP={용신:90,희신:70,한신:50,구신:30,기신:15}[X.role];
+  const zp=k=>qPct(ZWQ,zwScore(Z,Z.pal[k].b));
+  const rows=[
+    {k:'재물',saju:qPct(MOQ,L.money),sajuTx:`평생 벌 돈 약 ${fmtEok(L.money)}`,zw:zp(4),zwTx:`재백궁 ${zwPalLine(Z,4)}`},
+    {k:'일',saju:Math.max(1,qPct(SCQ,RK.sc)),sajuTx:`오를 자리 ${RK.P.name} 길, 평범하면 ${RK.P.ladder[RK.mid-1]}`,zw:zp(8),zwTx:`관록궁 ${zwPalLine(Z,8)}`},
+    {k:'배우자',saju:roleP,sajuTx:`배우자 별이 ${X.role}`,zw:zp(2),zwTx:`부처궁 ${zwPalLine(Z,2)}`}];
+  rows.forEach(r=>{r.v=r.saju>=60&&r.zw>=60?'둘 다 강하다':r.saju<=40&&r.zw<=40?'둘 다 약하다':Math.abs(r.saju-r.zw)>=35?'두 법이 엇갈린다':'둘 다 중간이다';r.agree=!/엇갈/.test(r.v)});
+  const decs=zwDecades(Z).filter(d=>d.age[0]<=80);const zb=decs.slice().sort((a,b)=>b.score-a.score)[0];const sb=S.daeun[L.bestDai];
+  const ov=Math.max(0,Math.min(zb.age[1],sb.age+9)-Math.max(zb.age[0],sb.age)+1);
+  return {rows,zb,sb,ov}}
+function bothPages(S,sea){const Z=zwOf(S),C=bothCmp(S);const out=[];const add=(chap,scene,paras,extra)=>out.push(Object.assign({chap,scene,paras},extra||{}));
+  const dm=S.dm,M=zwMain(Z,0);
+  add('사주와 자미두수',{sea,el:GAN_EL[dm],big:'合',bigMode:'stroke'},['이번엔 사주와 자미두수를 나란히 놓고 보자. 사주는 태어난 순간의 절기와 간지 여덟 글자로, 자미두수는 음력 날짜와 시로 별을 벌여 본다. 출발점이 다른 두 법이다.',
+    '그래서 둘이 같은 말을 하는 곳과 다른 말을 하는 곳을 그대로 보여 주마. 미리 말해 두자면, 두 법이 같은 결론을 낸다고 맞을 확률이 올라간다는 근거는 없다. 각 법 안에서 판단이 일관된지 보는 정도로 쓰거라.']);
+  add('사주와 자미두수 · 두 판',{sea,el:GAN_EL[dm]},['왼쪽이 사주 만세력, 아래가 자미두수 명반이다.'],{block:'chart'});
+  add('사주와 자미두수 · 두 판',{sea,el:4},['자미두수 명반이다.'],{block:'zwchart'});
+  add('사주와 자미두수 · 성격',{sea,el:GAN_EL[dm]},[`사주로 보면 니 본바탕은 <b>${GANK[dm]}${ELK[GAN_EL[dm]]}(${GAN[dm]})</b>이다. ${String(DM_STORY[dm][1]||'').split('. ').slice(0,2).join('. ')}`.trim(),
+    `자미두수로 보면 명궁에 <b>${zwJoin(M)}</b>${P_(zwK(M[M.length-1]),'이','가')} 있다. ${ZW_STAR[M[0]].core}`,
+    '성격은 두 법을 점수로 맞대기 어려워 나란히만 둔다. 둘 중 니가 더 맞다고 느끼는 쪽이 있으면 그쪽 설명에 무게를 두거라.']);
+  C.rows.forEach(r=>add('사주와 자미두수 · '+r.k,{sea,el:GAN_EL[dm]},[`${r.k}은 <b>${r.v}</b>.`,`사주: ${r.sajuTx}. 같은 셈법 기준 아래에서 ${r.saju}% 자리.`,`자미두수: ${r.zwTx}. 같은 셈법 기준 아래에서 ${r.zw}% 자리.`],{block:'cmp',cmp:r}));
+  add('사주와 자미두수 · 시기',{sea,el:GAN_EL[dm]},[`사주로 가장 좋은 십 년은 <b>${C.sb.age}~${C.sb.age+9}세 ${gjK(C.sb)} 대운</b>이다.`,`자미두수로 가장 좋은 십 년은 <b>${C.zb.age[0]}~${C.zb.age[1]}세 ${C.zb.p.name} 대한</b>이다.`,
+    C.ov>0?`두 법이 겹치는 해가 ${C.ov}년 있다. ${Math.max(C.zb.age[0],C.sb.age)}~${Math.min(C.zb.age[1],C.sb.age+9)}세가 두 법 모두 좋다고 가리키는 때다.`:'두 법이 가리키는 좋은 때가 겹치지 않는다. 어느 한쪽만 믿고 큰 결정을 걸지 말거라.']);
+  const ag=C.rows.filter(r=>r.agree).length;
+  add('사주와 자미두수 · 정리',{sea,el:GAN_EL[dm]},[`재물·일·배우자 세 가지 가운데 두 법이 같은 방향을 가리킨 건 ${ag}가지다.`,...C.rows.map(r=>`${r.k}: ${r.v} (사주 ${r.saju}% · 자미두수 ${r.zw}%)`),
+    `시기: ${C.ov>0?`${Math.max(C.zb.age[0],C.sb.age)}~${Math.min(C.zb.age[1],C.sb.age+9)}세에서 겹친다`:'겹치지 않는다'}.`],{block:'summary'});
+  return out}
+
 function storyPages(S){
   const pages=[];const dm=S.dm,de=GAN_EL[dm],P=S.P,male=S.inp.gender==='M';
   const who=pname(S);const sea=SEASON_OF(S.M.b);const life=lifeCurve(S);
@@ -1553,6 +1727,7 @@ function loveStory(S){const male=S.inp.gender==='M',gc=S.grpCount,dm=S.dm;const 
   if(sl.length)o.push(`${nm} 운은 ${sl.slice(0,3).join(', ')} 대운에 드니 그 무렵을 눈여겨보거라.`);
   return o}
 /* ── 배우자 그림 (배우자성·배우자궁: 『연해자평』 육친, 오행 형상은 옛 형상론, 나이는 민간 통변) ── */
+const SP_ROLE_PCT={M:{용신:14.5,희신:26.6,한신:5.1,구신:15.8,기신:38.1},F:{용신:25.4,희신:9.2,한신:40.8,구신:9.4,기신:15.2}};
 const SP_LOOK=[
  {b:'키가 크거나 늘씬하고 팔다리가 긴 편',f:'얼굴이 갸름하고 눈썹이 또렷한',v:'맑고 곧은 인상'},
  {b:'몸이 날렵하고 움직임이 가벼운 편',f:'이목구비가 뚜렷하고 눈빛이 반짝이는',v:'밝고 화사해서 눈에 띄는 인상'},
@@ -1592,11 +1767,11 @@ function spouseStory(S){const X=spouseOf(S),L=SP_LOOK,nm=X.male?'아내':'남편
   p2.push(ag+' 나이 얘기는 옛 책에 없는 민간 통변이라 근거가 약하다.');
   const meet=[];if(X.where.some(x=>x.i===2))meet.push('직장이나 학교처럼 늘 다니는 곳');if(X.where.some(x=>x.i===3))meet.push('집안 어른이나 오랜 지인의 소개');if(X.where.some(x=>x.i===0))meet.push('일로 엮인 자리나 늦게 들어간 모임');if(X.yeok)meet.push('여행이나 출장처럼 먼 곳');if(X.dohwa)meet.push('사람 많은 모임');
   if(meet.length)p2.push(`만나는 곳은 ${meet.slice(0,3).join(', ')}일 가능성이 크다.`);
-  p2.push({용신:`${nm} 별이 니 용신이다. 배우자 덕을 크게 보는 사주니라.`,희신:`${nm} 별이 희신이라 곁에 있으면 일이 술술 풀린다.`,한신:`${nm} 별이 보탬도 짐도 아닌 한신이라, 서로 하기 나름이다.`,구신:`${nm} 별이 구신이라 기대는 것보다 각자 서는 게 편한 사이다.`,기신:`${nm} 별이 기신이라 덕보다 숙제가 많은 인연이다. 서로 역할을 나눠 맡으면 탈이 없다.`}[X.role]);
+  p2.push({용신:`${nm} 별이 니 용신이다. 배우자 덕을 크게 보는 사주니라.`,희신:`${nm} 별이 희신이라 곁에 있으면 일이 술술 풀린다.`,한신:`${nm} 별이 보탬도 짐도 아닌 한신이라, 서로 하기 나름이다.`,구신:`${nm} 별이 구신이라 기대는 것보다 각자 서는 게 편한 사이다.`,기신:`${nm} 별이 기신이라 덕보다 숙제가 많은 인연이다. 서로 역할을 나눠 맡으면 탈이 없다.`}[X.role]+` 같은 성별 무작위 3천 명 가운데 ${SP_ROLE_PCT[X.male?'M':'F'][X.role]}%가 이 판정을 받는다. ${X.male?'남자는 재성을':'여자는 관성을'} 배우자 별로 보는 옛 법 때문에 ${X.male?'남자 쪽에 기신 판정이 많이 나온다':'여자 쪽엔 한신 판정이 많이 나온다'}는 점도 알고 보거라.`);
   return {p1,p2,X}}
 function spouseCard(S){const X=spouseOf(S),lookEl=X.where.length?X.el:X.dEl,nm=X.male?'아내':'남편';
   const age=X.age==null?'크게 안 가림':X.age>=1.2?'연상·나이 차':X.age>=.4?'동갑~조금 위':X.age>-.4?'동갑 언저리':X.age>-1.2?'동갑~조금 아래':'연하';
-  return [['생김새',`${ELK[lookEl]}(${ELH[lookEl]}) 형상 · ${SP_LOOK[lookEl].v}`],['성품',SP_MIND[X.dTG].split('. ')[0].replace(/이다$/,'')],['하는 일',SP_JOB[X.el].replace(/처럼.*$/,'')],['나이',age],['배우자 덕',{용신:'크다',희신:'있다',한신:'보통',구신:'적은 편',기신:'숙제가 많다'}[X.role]]]}
+  return [['생김새',`${ELK[lookEl]}(${ELH[lookEl]}) 형상 · ${SP_LOOK[lookEl].v}`],['성품',SP_MIND[X.dTG].split('. ')[0].replace(/이다$/,'')],['하는 일',SP_JOB[X.el].replace(/처럼.*$/,'')],['나이',age],['배우자 덕',`${{용신:'크다',희신:'있다',한신:'보통',구신:'적은 편',기신:'숙제가 많다'}[X.role]} (같은 성별 ${SP_ROLE_PCT[X.male?'M':'F'][X.role]}%)`]]}
 function childStory(S){const male=S.inp.gender==='M',gc=S.grpCount;const g=male?3:1;const nm=male?'관성':'식상';
   const o=[`자식은 ${male?'남자에겐 나를 다스리는 관성':'여자에겐 내가 낳는 식상'}${P_(male?'남자에겐 나를 다스리는 관성':'여자에겐 내가 낳는 식상','으로','로')} 본다. 이것도 『연해자평』의 법이니라.`];
   o.push(gc[g]===0?`원국에 ${nm}${P_(nm,'이','가')} 드러나지 않았으니 자식 인연이 늦거나, 낳더라도 서로 제 길을 가는 사이가 되기 쉽다.`:gc[g]>=3?`${nm}${P_(nm,'이','가')} 넉넉하니 자식 복이 있다. 대신 자식 걱정도 그만큼 따라오느니라.`:`${nm}${P_(nm,'이','가')} 적당히 있으니 자식과의 인연은 무난하다.`);
@@ -1734,7 +1909,7 @@ function gunghap(A,B){
   const mv=t=>({정재:15,정관:15,편재:11,편관:10,정인:12,식신:12,비견:9,겁재:7,상관:6,편인:7})[t];
   P.mate=Math.round((mv(tAB)+mv(tBA))/2);
   const total=Math.max(30,Math.min(99,P.stem+P.ji+P.tti+P.el+P.mate));
-  const grade=total>=88?'천생연분':total>=76?'잘 맞는 인연':total>=64?'맞춰 가면 좋은 인연':total>=52?'고비를 넘어야 하는 인연':'서로 많이 배워야 하는 인연';
+  const grade=total>=86?'천생연분':total>=74?'잘 맞는 인연':total>=59?'맞춰 가면 좋은 인연':total>=49?'고비를 넘어야 하는 인연':'서로 많이 배워야 하는 인연';
   return {P,total,grade,sr,dr,yr,tAB,tBA,ca,cb}}
 
 function gunghapPages(A,B){
@@ -1964,7 +2139,7 @@ function fallback(t,done){const ta=document.createElement('textarea');ta.value=t
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),1600)}
 function encodeHash(i){const p=new URLSearchParams();Object.entries(i).forEach(([k,v])=>p.set(k,typeof v==='boolean'?(v?1:0):v));return p.toString()}
 function decodeHash(){const h=location.hash.slice(1);if(!h)return null;const p=new URLSearchParams(h);if(!p.get('y'))return null;
-  return {name:p.get('name')||'',gender:p.get('gender')||'M',cal:p.get('cal')||'solar',leap:p.get('leap')==='1',y:p.get('y'),m:p.get('m'),d:p.get('d'),h:p.get('h')||0,mi:p.get('mi')||0,unk:p.get('unk')==='1',corr:p.get('corr')||'127.5',ja:p.get('ja')||'yaja'}}
+  return {name:p.get('name')||'',gender:p.get('gender')||'M',cal:p.get('cal')||'solar',leap:p.get('leap')==='1',y:p.get('y'),m:p.get('m'),d:p.get('d'),h:p.get('h')||0,mi:p.get('mi')||0,unk:p.get('unk')==='1',corr:p.get('corr')||'127.5',ja:p.get('ja')||'yaja',v:p.get('v')||'saju'}}
 /* ================= 이야기 모드: 화면 ================= */
 const ST={pages:[],i:0,S:null,typing:null,parts:[],blooms:[],stamps:[],coins:[],fx:null,raf:0,brushOn:false,bgFlip:0,lastKey:''};
 function srng(seed){let s=(seed*2654435761)>>>0||7;return()=>{s^=s<<13;s>>>=0;s^=s>>>17;s^=s<<5;s>>>=0;return s/4294967296}}
@@ -2266,7 +2441,9 @@ function showPage(i){const pg=ST.pages[i];if(!pg)return;ST.i=i;const sc=pg.scene
   stEl('stChart').style.display='none';stEl('stX').style.visibility=pg.form?'hidden':'';
   stEl('stPrev').disabled=i===0;stEl('stNext').textContent=pg.form==='gh'?'궁합 펼쳐 보기':pg.form?'사주 펼쳐 보기':i===ST.pages.length-1?'처음으로':'다음';stEl('stPrev').style.display=pg.form?'none':'';}
 function redrawScene(){const pg=ST.pages[ST.i];if(!pg)return;const sc=pg.scene||{};if(!sc.graph){const a=stEl(ST.bgFlip?'stBgA':'stBgB');drawScene(a,sc,ST.i*31+sc.el*7+(sc.sea||0))}fitCanvas(stEl('stFx'));ST.blooms=[];ST.stamps=[];ST.coins=[];ST.parts=[];if(ST.brushOn)setupCover(true)}
-function openStory(S){ST.mode='solo';ST.S=S;ST.pages=storyPages(S);ST.lastKey='';const o=stEl('story');o.classList.remove('hidden');document.body.style.overflow='hidden';
+function viewPages(S){const v=S.inp.v;if(v==='saju'||!zwOf(S))return storyPages(S);const sea=SEASON_OF(S.M.b);
+  if(v==='zw')return [...zwPages(S,sea),{chap:'요약 · 저장',scene:{sea,el:4,house:true},paras:['여기까지가 니 자미두수 이야기다. 한 장으로 추려 놨다.'],block:'summary'}];return bothPages(S,sea)}
+function openStory(S){ST.mode='solo';ST.S=S;ST.pages=viewPages(S);ST.lastKey='';const o=stEl('story');o.classList.remove('hidden');document.body.style.overflow='hidden';
   requestAnimationFrame(()=>showPage(0))}
 function closeStory(){stEl('story').classList.add('hidden');document.body.style.overflow='';if(ST.typing)ST.typing.done=true}
 function nextPage(){const T=ST.typing;if(T&&!T.done){T.finish();return}if(ST.pages[ST.i]&&ST.pages[ST.i].form){ST.pages[ST.i].form==='gh'?submitGH():submitIntro();return}if(ST.i>=ST.pages.length-1&&ST.mode!=='gh-form'){openIntro();return}if(ST.i>=ST.pages.length-1){closeStory();return}showPage(ST.i+1)}
@@ -2278,18 +2455,20 @@ function sceneTap(e){const cv=stEl('stFx');const r=cv.getBoundingClientRect();co
   const cols=['#c8362b','#c8362b','#2a2420','#b8862b'];const n=3+Math.floor(Math.random()*3);
   for(let k=0;k<n;k++)ST.blooms.push({x:x+(Math.random()-.5)*cv.width*.12*(k?1:0),y:y+(Math.random()-.5)*cv.height*.12*(k?1:0),R:cv.width*(k?.03+Math.random()*.05:.09),t:-k*.08,c:k?cols[Math.floor(Math.random()*4)]:'#c8362b'})}
 
-const IS={gender:'M',cal:'solar'};
+const IS={gender:'M',cal:'solar',v:'saju'};
 function iseg(id,key){stEl(id).querySelectorAll('button').forEach(b=>b.onclick=()=>{stEl(id).querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));IS[key]=b.dataset.v;if(key==='cal')stEl('i-leapWrap').classList.toggle('hidden',IS.cal!=='lunar')})}
 function isetSeg(id,key,v){IS[key]=v;stEl(id).querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.v===v))}
 function introFill(i){stEl('i-name').value=i.name||'';isetSeg('i-gender','gender',i.gender||'M');isetSeg('i-cal','cal',i.cal||'solar');stEl('i-leapWrap').classList.toggle('hidden',IS.cal!=='lunar');
   stEl('i-leap').checked=!!i.leap;stEl('i-y').value=i.y||'';stEl('i-m').value=i.m||'';stEl('i-d').value=i.d||'';stEl('i-unk').checked=!!i.unk;stEl('i-h').value=i.unk?'':(i.h??'');stEl('i-mi').value=i.unk?'':(i.mi??'');
-  stEl('i-corr').value=i.corr||'127.5';stEl('i-ja').value=i.ja||'yaja';stEl('i-h').disabled=stEl('i-mi').disabled=!!i.unk}
+  stEl('i-corr').value=i.corr||'127.5';stEl('i-ja').value=i.ja||'yaja';isetSeg('i-view','v',i.v||'saju');stEl('i-h').disabled=stEl('i-mi').disabled=!!i.unk}
 function introRead(){return {name:stEl('i-name').value.trim(),gender:IS.gender,cal:IS.cal,leap:stEl('i-leap').checked,y:stEl('i-y').value,m:stEl('i-m').value,d:stEl('i-d').value,
-  h:stEl('i-h').value||0,mi:stEl('i-mi').value||0,unk:stEl('i-unk').checked,corr:stEl('i-corr').value,ja:stEl('i-ja').value}}
+  h:stEl('i-h').value||0,mi:stEl('i-mi').value||0,unk:stEl('i-unk').checked,corr:stEl('i-corr').value,ja:stEl('i-ja').value,v:IS.v}}
 function submitIntro(){const i=introRead();const E=stEl('i-err');E.textContent='';
   if(!i.y||!i.m||!i.d){E.textContent='생년월일을 적어 주거라.';return}
   if(!i.unk&&stEl('i-h').value===''){E.textContent='태어난 시를 적거나 「시간 모름」에 체크하거라.';return}
+  if(i.v!=='saju'&&i.unk){E.textContent='자미두수는 태어난 시가 있어야 명반을 세울 수 있다. 시를 적거나 「사주」로 보거라.';return}
   let S;try{S=compute(i)}catch(e){E.textContent=e.message||String(e);return}
+  if(i.v!=='saju'&&!zwOf(S)){E.textContent='자미두수는 음력 2049년까지만 명반을 세울 수 있다.';return}
   fillForm(i);run(i,false);if(CUR)openStory(CUR)}
 function introPage(){const m=new Date().getMonth()+1;const b=m%12;const sea=SEASON_OF(b);
   return {chap:'할배 만세력',form:true,scene:{sea,el:[0,1,3,4][sea],house:true,fx:['petal','ember','leaf','snow'][sea]},
@@ -2299,7 +2478,7 @@ function openIntro(){ST.mode='solo';ST.S=null;ST.pages=[introPage()];ST.lastKey=
   stEl('i-saved').querySelectorAll('span').forEach(el=>el.onclick=()=>{introFill(loadSaved()[+el.dataset.k]);submitIntro()});
   requestAnimationFrame(()=>showPage(0))}
 function initIntro(){stEl('i-corr').innerHTML=document.getElementById('f-corr').innerHTML;stEl('i-corr').value='127.5';
-  iseg('i-gender','gender');iseg('i-cal','cal');stEl('i-unk').onchange=()=>{stEl('i-h').disabled=stEl('i-mi').disabled=stEl('i-unk').checked};
+  iseg('i-gender','gender');iseg('i-cal','cal');iseg('i-view','v');stEl('i-unk').onchange=()=>{stEl('i-h').disabled=stEl('i-mi').disabled=stEl('i-unk').checked};
   stEl('stChart').onclick=closeStory;
   ['i-y','i-m','i-d','i-h','i-mi'].forEach(id=>stEl(id).addEventListener('keydown',e=>{if(e.key==='Enter')submitIntro()}));
   stEl('stForm').addEventListener('pointerdown',e=>e.stopPropagation());
@@ -2338,6 +2517,10 @@ function renderBlock(kind,box){const d=document.createElement('div');d.className
   if(kind==='chart')d.innerHTML=chartBlock(ST.S);
   else if(kind==='daeun')daeunBlock(ST.S,d);
   else if(kind==='rank')d.innerHTML=rankBlock(ST.S);
+  else if(kind==='zwchart')d.innerHTML=zwChartHTML(ST.S);
+  else if(kind==='zwdec')d.innerHTML=zwDecHTML(ST.S);
+  else if(kind==='cmp')d.innerHTML=cmpHTML(ST.pages[ST.i].cmp);
+
   else if(kind==='spouse'){const X=spouseOf(ST.S);d.innerHTML=`<div class="rk spc"><div class="rk-h">${X.male?'아내':'남편'} 될 사람 그림</div>`+spouseCard(ST.S).map(([k,v],i)=>`<div class="r in" style="animation-delay:${(i*.09).toFixed(2)}s"><i>${esc(k)}</i><span class="n">${esc(v)}</span></div>`).join('')+'</div>'}
   else if(kind==='summary'){d.innerHTML=cardHTML(summaryData(ST.S))+sumButtons(false);bindSum(d,false)}
   else if(kind==='ghsummary'){d.innerHTML=cardHTML(ghData(ST.S,ST.B))+sumButtons(true);bindSum(d,true)}}
@@ -2346,6 +2529,22 @@ function rankBlock(S){const R=rankOf(S,S.life||lifeCurve(S)),P=R.P;let h=`<div c
     const bars=[[R.Hv,'hi',R.Hv.n!==R.Mv.n],[R.Mv,'mid',true],[R.Lv,'lo',R.Lv.n!==R.Mv.n]].filter(([v,c,on])=>on&&v.t===k).map(([v,c])=>`<b class="bar ${c}" style="width:${Math.max(4,Math.round((v.d-v.t)*100))}%"></b>`).join('');
     h+=`<div class="r${k>=R.lo&&k<=R.hi?' in':''}${k===R.mid?' me':''}" style="animation-delay:${((k-1)*.07).toFixed(2)}s"><i>${k}</i><span class="n">${P.ladder[k-1]}<small>${P.old[k-1]}</small></span>${tg}${bars?`<span class="bars">${bars}</span>`:''}</div>`}
   return h+'</div>'}
+
+const ZW_LAYOUT=[5,6,7,8,4,null,null,9,3,null,null,10,2,1,0,11];
+function zwChartHTML(S){const Z=zwOf(S);if(!Z)return '';const now=ageNow(S);const yb=mod(new Date().getFullYear()-4,12);
+  const hk=n=>Z.hua[n]!=null?`<i class="hz h${Z.hua[n]}">${ZW_HUA[Z.hua[n]]}</i>`:'';let h='<div class="zwg">';
+  ZW_LAYOUT.forEach((b,ix)=>{if(b==null){if(ix===5){const L=Z.lunar;h+=`<div class="zc-mid"><b>${esc(nm2(S))}</b><span>음력 ${L.y}.${L.leap?'윤':''}${L.m}.${L.d} ${JI[S.H.b]}시</span><span>${Z.juName} · ${S.inp.gender==='M'?'남':'여'}</span><span>명주 ${zwK(Z.mingZhu)} · 신주 ${zwK(Z.shenZhu)}</span><span class="lg"><i class="hz h0">祿</i><i class="hz h1">權</i><i class="hz h2">科</i><i class="hz h3">忌</i></span></div>`}return}
+    const p=Z.byB[b];const cur=now>=p.dec[0]&&now<=p.dec[1];
+    h+=`<div class="zc${p.k===0?' ming':''}${cur?' cur':''}"><div class="zt"><span class="zn">${p.name.replace('궁','')}</span>${p.body?'<span class="zb">身</span>':''}${b===yb?'<span class="zy">올해</span>':''}</div>`+
+      `<div class="zm">${p.maj.map(n=>`<span>${n}${hk(n)}</span>`).join('')||'<span class="em">·</span>'}</div>`+
+      `<div class="zs">${p.min.map(n=>`<span class="${ZW_GOOD.includes(n)?'g':ZW_BAD.includes(n)?'b':''}">${n.slice(0,2)}${hk(n)}</span>`).join('')}</div>`+
+      `<div class="zf"><span>${GAN[p.s]}${JI[p.b]}</span><span>${p.dec[0]}-${p.dec[1]}</span></div></div>`});
+  return h+'</div><div class="zwnote">굵은 한자가 14주성, 작은 글씨가 보좌·살성(초록 길성, 붉은 살성). 祿權科忌는 생년사화, 身은 신궁, 테두리 칸이 지금 대한이다.</div>'}
+function zwDecHTML(S){const Z=zwOf(S);const now=ageNow(S);const ds=zwDecades(Z).filter(d=>d.age[0]<=94);
+  return '<div class="zwd">'+ds.map(d=>{const pc=qPct(ZWDQ,d.score);const lb=pc>=67?'좋음':pc>=34?'보통':'조심';const cur=now>=d.age[0]&&now<=d.age[1];
+    return `<div class="zr${cur?' cur':''}"><span class="za">${d.age[0]}~${d.age[1]}</span><span class="zp">${d.p.name}<small>${d.p.maj.map(zwK).join('·')||'빈 궁'}</small></span><span class="badge ${lb==='좋음'?'g':lb==='조심'?'b':'m'}">${lb}</span></div>`}).join('')+'</div>'}
+function cmpHTML(r){if(!r)return '';const bar=(lab,v)=>`<div class="cb"><span>${lab}</span><div class="ct"><i style="width:${v}%"></i><em style="left:50%"></em></div><b>${v}%</b></div>`;
+  return `<div class="cmpb"><div class="cv${r.agree?'':' x'}">${r.v}</div>${bar('사주',r.saju)}${bar('자미두수',r.zw)}<div class="cn">막대는 같은 셈법으로 매긴 무작위 6천 명 중 위치. 가운데 선이 중간이다.</div></div>`}
 function chartBlock(S){const P=S.P;const c=[];const lb=x=>c.push(`<div class="lb">${x}</div>`);const each=f=>P.forEach((p,i)=>c.push(f(p,i)));
   lb('');['시주','일주','월주','년주'].forEach((x,i)=>c.push(`<div class="hd${i===1?' me':''}">${x}</div>`));
   lb('십성');each((p,i)=>`<div>${p?(i===1?'나':S.stemTG[i]):'-'}</div>`);
@@ -2374,7 +2573,18 @@ function daeunBlock(S,d){let sd=curDaeIdx(S),sy=new Date().getFullYear();if(sd<0
     ['dae','se','wo'].forEach(k=>center(q(k)))};
   draw()}
 function nowAgeTxt(S){const a=ageNow(S);return a>=1?a+'세':'태어나기 전'}
-function summaryData(S){const L=S.life||lifeCurve(S);S.life=L;const tot=S.elScore.reduce((a,b)=>a+b,0);const ord=[0,1,2,3,4].sort((a,b)=>S.elScore[b]-S.elScore[a]);
+function summaryData(S){if(S.inp.v==='zw'||S.inp.v==='both'){try{return zwSummaryData(S)}catch(e){}}return summaryData0(S)}
+
+function zwSummaryData(S){const Z=zwOf(S);const base=summaryData0(S);if(!Z)return base;const M=zwMain(Z,0);const decs=zwDecades(Z);const now=ageNow(S);const cur=decs.find(d=>now>=d.age[0]&&now<=d.age[1]);const best=decs.filter(d=>d.age[0]<=80).sort((a,b)=>b.score-a.score)[0];
+  const lab=k=>zwLabel(qPct(ZWQ,zwScore(Z,Z.pal[k].b)));
+  const zr=[['자미 명궁',`${JI[Z.ming]}궁 · ${M.map(zwKH).join('·')}${Z.pal[0].maj.length?'':' (빈 궁, 맞은편 차성)'}`],['신궁·국',`${Z.byB[Z.body].name} · ${Z.juName}`],
+    ['생년사화',ZW_SIHUA[Z.ys].map((n,i)=>`${zwK(n)}${ZW_HUA_K[i].slice(1)}→${Z.byB[Z.pos[n]].name}`).join(' / ')],
+    ['자미 재물·일·배우자',`재백 ${lab(4)} · 관록 ${lab(8)} · 부처 ${lab(2)}`],['자미 대한',`${cur?`지금 ${cur.age[0]}~${cur.age[1]}세 ${cur.p.name}`:''}${best?` · 좋은 때 ${best.age[0]}~${best.age[1]}세`:''}`]];
+  const zs=[['자미두수 명궁',`${M.map(zwK).join('·')}: ${ZW_STAR[M[0]].core}`]];
+  if(S.inp.v==='zw')return {title:base.title,rows:[base.rows[0],base.rows[1],...zr],secs:zs};
+  const C=bothCmp(S);
+  return {title:base.title,rows:[...base.rows,...zr,...C.rows.map(r=>[`두 법 · ${r.k}`,`${r.v} (사주 ${r.saju}% · 자미 ${r.zw}%)`]),['두 법 · 좋은 때',C.ov>0?`${Math.max(C.zb.age[0],C.sb.age)}~${Math.min(C.zb.age[1],C.sb.age+9)}세 겹침`:'겹치지 않음']],secs:[...base.secs,...zs]}}
+function summaryData0(S){const L=S.life||lifeCurve(S);S.life=L;const tot=S.elScore.reduce((a,b)=>a+b,0);const ord=[0,1,2,3,4].sort((a,b)=>S.elScore[b]-S.elScore[a]);
   const ci=curDaeIdx(S),cd=ci>=0?S.daeun[ci]:null,bd=S.daeun[L.bestDai],hd=S.daeun[L.hardDai];const st=x=>stripB(String(x)).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
   const rows=[['타고난 날',`(양력) ${S.solar.y}.${S.solar.m}.${S.solar.d} ${S.known?pad(S.solar.h)+':'+pad(S.solar.mi):'시간 모름'}${S.lunar?` · (음력) ${S.lunar.y}.${S.lunar.m}.${S.lunar.d}${S.lunar.leap?' 윤달':''}`:''}`],
     ['사주팔자',[3,2,1,0].map(i=>S.P[i]?gjH(S.P[i]):'??').join(' ')+`  (${[3,2,1,0].map(i=>S.P[i]?gjK(S.P[i]):'모름').join(' ')})`],
