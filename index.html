@@ -617,9 +617,19 @@ function analyze(S){
   S.johuEl=GAN_EL[S.johu[0]];
   S.extremeSeason=[5,6,7,11,0,1].includes(mb);
 }
-function elFavor(S,e){const R=S.yong.role[e];let v={용신:2,희신:1,한신:0,구신:-1,기신:-2}[R];
-  if(e===S.johuEl)v+=S.extremeSeason?1.5:0.8;return v}
-function luckFavor(S,s,b){const v=elFavor(S,GAN_EL[s])*0.8+elFavor(S,JI_EL[b])*1.2;return v>=1.2?['g','좋음']:v<=-1.2?['b','조심']:['m','보통']}
+function johuBonus(S,e){const W=[1,.6,.35,.2];const seen=[];let v=0;S.johu.forEach(s=>{const el=GAN_EL[s];if(!seen.includes(el)){if(el===e)v=W[seen.length]||.2;seen.push(el)}});return v*(S.extremeSeason?1.5:.8)}
+function elFavor(S,e){const R=S.yong.role[e];return {용신:2,희신:1,한신:0,구신:-1,기신:-2}[R]+johuBonus(S,e)}
+// 지지: 지장간 비율로 보고, 원국과 삼합·반합·방합이 되면 합화 기운을 섞는다
+function brFavor(S,b){let v=0;for(const [s,d] of JJG[b])v+=elFavor(S,GAN_EL[s])*d/30;
+  const orig=S.P.filter(Boolean).map(p=>p.b);
+  const sam=[0,4,8].map(k=>(b%4+k)%12),samEl=[4,3,1,0][b%4];const sHave=sam.filter(x=>x!==b&&orig.includes(x));
+  const wang=x=>x%3===0; // 子卯午酉
+  if(sHave.length>=2)v=v*.4+elFavor(S,samEl)*.6;else if(sHave.length===1)v=(wang(b)||wang(sHave[0]))?v*.7+elFavor(S,samEl)*.3:v*.85+elFavor(S,samEl)*.15;
+  const sea=Math.floor(mod(b-2,12)/3),bang=[0,1,2].map(k=>(2+sea*3+k)%12),bEl=[0,1,3,4][sea];const bHave=bang.filter(x=>x!==b&&orig.includes(x));
+  if(bHave.length>=2)v=v*.5+elFavor(S,bEl)*.5;
+  return v}
+function luckNum(S,s,b){return elFavor(S,GAN_EL[s])*0.8+brFavor(S,b)*1.2}
+function luckFavor(S,s,b){const v=luckNum(S,s,b);return v>=1.2?['g','좋음']:v<=-1.2?['b','조심']:['m','보통']}
 
 
 
@@ -661,7 +671,7 @@ function deukCheck(S){const dmEl=GAN_EL[S.dm];const help=b=>JJG[b].reduce((x,[s,
   return {ryeong:ry,ji,se:a>=n/2}}
 
 /* ================= 인생 그래프 (재미용) ================= */
-function favorNum(S,s,b){return elFavor(S,GAN_EL[s])*0.8+elFavor(S,JI_EL[b])*1.2}
+function favorNum(S,s,b){return luckNum(S,s,b)}
 function lifeCurve(S){
   const dm=S.dm,by=S.solar.y,out=[];const jae0=S.grpCount[2]>0;const weak=S.ratio<0.42;
   for(let a=1;a<=90;a++){
@@ -694,10 +704,10 @@ function lifeCurve(S){
   let mult=Math.pow(W/48,2.2)*(1+0.1*Math.min(3,S.grpCount[2])+(S.grpCount[1]&&S.grpCount[2]?0.12:0)+(S.ratio>=0.42?0.1:0)-(S.ratio<0.42&&S.grpCount[2]>=3?0.15:0));
   mult=Math.max(0.35,Math.min(3.8,mult));
   const money=Math.round(10*mult*10)/10; // 억 단위
-  const peak=[...work].sort((a,b)=>b.wealth-a.wealth).slice(0,40);
+  const peak=[...work].sort((a,b)=>b.wealth-a.wealth).slice(0,12);
   const peakD={};peak.forEach(o=>{peakD[o.dai]=(peakD[o.dai]||0)+1});
   const bestDai=+Object.entries(peakD).sort((a,b)=>b[1]-a[1])[0][0];
-  const hardest=[...Dv].sort((a,b)=>b.diff-a.diff).slice(0,30);const hD={};hardest.forEach(o=>{hD[o.dai]=(hD[o.dai]||0)+1});
+  const hardest=[...Dv].sort((a,b)=>b.diff-a.diff).slice(0,12);const hD={};hardest.forEach(o=>{hD[o.dai]=(hD[o.dai]||0)+1});
   const hardDai=+Object.entries(hD).sort((a,b)=>b[1]-a[1])[0][0];
   const topYears=[...work].sort((a,b)=>b.wealth-a.wealth).slice(0,3).map(o=>o.year).sort();
   const level=DA<40?['이지',1]:DA<46?['노멀',2]:DA<52?['하드',3]:DA<58?['베리 하드',4]:['헬',5];
@@ -907,7 +917,7 @@ function buildReading(S){
     return `<b>${x.age}세 ${gjH(x)}(${gjK(x)}) 대운</b> <span class="badge ${f[0]}">${f[1]}</span> — 천간 ${a}: ${LUCK_TG[a]} 지지 ${b}: ${LUCK_TG[b]}`};
   if(cur>=0){t7+=`<p>지금(${curAge}세)은 ${descLuck(S.daeun[cur])}</p>`;if(S.daeun[cur+1])t7+=`<p>다음은 ${descLuck(S.daeun[cur+1])}</p>`}
   else t7+=`<p>아직 첫 대운(${S.dsu}세) 전이니 월주 ${gjK(S.M)}의 기운으로 자라느니라.</p>`;
-  const best=S.daeun.slice(0,8).map(x=>({x,v:elFavor(S,GAN_EL[x.s])*0.8+elFavor(S,JI_EL[x.b])*1.2})).sort((a,b)=>b.v-a.v)[0];
+  const best=S.daeun.slice(0,8).map(x=>({x,v:luckNum(S,x.s,x.b)})).sort((a,b)=>b.v-a.v)[0];
   if(best)t7+=`<p>여든 전까지 가장 힘이 붙는 때는 <b>${best.x.age}세 ${gjK(best.x)} 대운</b>으로 보인다.</p>`;
   t7+=`<div class="src">대운은 월주에서 ${S.fwd?'순행':'역행'}하고, 절입까지 ${S.diffDays.toFixed(1)}일이라 3일을 1년으로 쳐서 ${S.dsu}세에 첫 대운이 든다.</div>`;
   H.push(sec('대운 흐름',t7));
