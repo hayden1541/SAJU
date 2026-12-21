@@ -786,7 +786,7 @@ function lifeCurve(S){
   const Dv=out.filter(o=>o.age>=15&&o.age<=75);const DA=Dv.reduce((x,o)=>x+o.diff,0)/Dv.length;
   let mult=Math.pow(W/48,2.2)*(1+0.1*Math.min(3,S.grpCount[2])+(S.grpCount[1]&&S.grpCount[2]?0.12:0)+(S.ratio>=0.42?0.1:0)-(S.ratio<0.42&&S.grpCount[2]>=3?0.15:0));
   mult=Math.max(0.35,Math.min(3.8,mult));
-  const money=Math.round(10*mult/1.64*10)/10; // 억 단위 (중앙값이 10억 안팎이 되게 보정)
+  const money=Math.round(mult*8.32*10)/10; // 억 단위, 세전 근로소득·현재 가치 (만근 근로자 33년, 중앙값 15억 안팎)
   const peak=[...work].sort((a,b)=>b.wealth-a.wealth).slice(0,12);
   const peakD={};peak.forEach(o=>{peakD[o.dai]=(peakD[o.dai]||0)+1});
   const bestDai=+Object.entries(peakD).sort((a,b)=>b[1]-a[1])[0][0];
@@ -891,7 +891,7 @@ function P_(w,a,b){if(!HJ_READ['甲']){[...GAN].forEach((c,i)=>HJ_READ[c]=GANK[i
 function jo(w,a,b){return w+P_(w,a,b)}
 function elPill(e){return `<span class="pill ${ELC[e]}">${ELH[e]} ${ELK[e]}</span>`}
 const DAQ=[14.83,26,28.84,30.75,32.21,33.68,35.03,36.28,37.46,38.55,39.72,40.84,42,43.25,44.48,45.62,47.17,48.81,51.11,54.5,64.78],
- MOQ=[2.4,5.5,6.5,7.3,8,8.6,9.1,9.6,10.1,10.6,11,11.5,12.1,12.6,13.3,14,14.7,15.8,17.1,19.2,23.2],
+ MOQ=[3.2,7.5,8.9,10,11,11.7,12.5,13.1,13.7,14.4,15,15.7,16.4,17.2,18.1,19,20.1,21.5,23.3,26.1,31.6],
  GHQ=[32,49,53,55,57,59,60,62,63,64,66,67,68,69,71,72,74,76,78,82,99],TIER_PCT=[3,10,26,29,20,9,3,0];
 function qPct(Q,x){if(x<=Q[0])return 0;if(x>=Q[20])return 100;for(let i=1;i<21;i++)if(x<=Q[i])return Math.round((i-1+(x-Q[i-1])/((Q[i]-Q[i-1])||1))*5);return 100}
 function grpEl(S,g){return mod(GAN_EL[S.dm]+g,5)}
@@ -1408,7 +1408,7 @@ function storyPages(S){
     `다 합쳐 보니 니 인생은 <b>${life.level[0]}</b> 난이도다. 같은 셈법으로 무작위 6천 명을 세우면 니보다 쉬운 판이 ${qPct(DAQ,life.DA)}%다. ${life.level[1]<=2?'큰 파도 없이 건너갈 판이다. 쉬운 판일수록 게을러지는 게 제일 큰 적이지.':life.level[1]===3?'쉽지는 않아도 공략법만 알면 깰 만한 판이다.':'솔직히 판이 빡세다.'}`]);
   add('인생 그래프',{graph:'wealth',interact:'stamp',stamp:life.bowl.replace('큰 ','')},
    [`이건 재물운 그래프다. 니 돈 그릇은 <b>${life.bowl}</b>만 하다.`,
-    `평생 손에 쥐는 돈을 셈해 보면 대략 <b>${fmtEok(life.money)}</b>${P_(fmtEok(life.money),'이니라','니라')}. 같은 셈법으로 무작위 6천 명을 매겨 보면 니보다 적게 나오는 사람이 ${qPct(MOQ,life.money)}%다. 직장인 평생 벌이를 10억쯤으로 놓고 재물운으로 배수를 매긴 할애비 셈법이라, 실제 소득 자료로 맞춰 본 숫자는 아니다.`,
+    `평생 버는 돈(세전)을 셈해 보면 대략 <b>${fmtEok(life.money)}</b>${P_(fmtEok(life.money),'이니라','니라')}. 같은 셈법으로 무작위 6천 명을 매겨 보면 니보다 적게 나오는 사람이 ${qPct(MOQ,life.money)}%다. 기준은 1년 내내 일하는 직장인이 스물여덟부터 예순까지 33년 동안 받는 세전 근로소득 합계를 중간값 15억(지금 돈 가치)으로 놓고, 재물운으로 배수를 매긴 할애비 셈법이다. 물가 오르는 몫과 사업·투자 소득은 넣지 않았다.`,
     `돈이 유독 잘 붙는 해로는 ${life.topYears.join('년, ')}년이 눈에 띈다.`]);
   // ── 15장 당부
   add('할애비의 당부',{sea,el:S.yong.el,house:true,fx:['petal','ember','leaf','snow'][sea]},
@@ -1790,7 +1790,7 @@ function drawLife(S){const L=lifeCurve(S);S.life=L;const nowAge=new Date().getFu
   s+=`${who}, 네 인생은 <b>${L.level[0]}</b> 난이도니라. `;
   s+=L.level[1]<=2?'큰 파도 없이 무난히 건너갈 판이다. 대신 쉬운 판일수록 게을러지기 쉬우니 그게 제일 큰 적이지. ':L.level[1]===3?'쉽지는 않아도 공략법을 알면 깰 만한 판이다. ':'솔직히 판이 빡세다. ';
   if(hd)s+=`제일 숨이 찬 구간은 <b>${hd.age}세 ${gjK(hd)} 대운</b> 무렵이니 그때는 무리한 확장보다 버티기를 택하거라. `;
-  s+=`<br><br>돈으로 치면 평생 대략 <b>${fmtEok(L.money)}</b> 정도 손에 쥐는 그릇이라 본다. 직장인 평생 소득을 10억쯤으로 놓고 재물운으로 배수를 매긴 할애비 셈법이니 곧이듣지는 말거라. `;
+  s+=`<br><br>돈으로 치면 평생 대략 <b>${fmtEok(L.money)}</b> 정도 손에 쥐는 그릇이라 본다. 만근 직장인 33년 세전 근로소득 중간값 15억(지금 돈 가치)을 기준으로 재물운 배수를 매긴 할애비 셈법이니 곧이듣지는 말거라. `;
   if(bd)s+=`돈이 제일 잘 붙는 때는 <b>${bd.age}세 ${gjK(bd)} 대운</b>이고, 해로 꼽자면 ${L.topYears.join('년, ')}년이 눈에 띈다.`;
   s+='</div></div>';$('lifeTalk').innerHTML=s}
 function lineChart(box,pts,key,color,S,nowAge){const W=360,H=170,pl=24,pr=6,pt=12,pb=20;const xs=a=>pl+(a-1)/(89)*(W-pl-pr),ys=v=>pt+(1-v/100)*(H-pt-pb);
@@ -2251,7 +2251,7 @@ function summaryData(S){const L=S.life||lifeCurve(S);S.life=L;const tot=S.elScor
     ['용신',`${ELK[S.yong.el]}(${ELH[S.yong.el]}) · 희신 ${ELK[S.yong.heeEl]} · 기신 ${ELK[S.yong.giEl]}`],['조후',S.johu.map(s=>GAN[s]).join('·')],
     ['오행',S.elCount.map((v,i)=>`${ELH[i]}${v}`).join(' ')+` · 가장 센 기운 ${ELK[ord[0]]} ${Math.round(S.elScore[ord[0]]/tot*100)}%`],
     ['지금 대운',cd?`${cd.age}세 ${gjK(cd)} (${luckFavor(S,cd.s,cd.b)[1]})`:'-'],['좋은 때',bd?`${bd.age}세 ${gjK(bd)} 대운`:'-'],['조심할 때',hd?`${hd.age}세 ${gjK(hd)} 대운`:'-'],
-    ['인생 난이도',`${L.level[0]} ${'★'.repeat(L.level[1])}${'☆'.repeat(5-L.level[1])}`],['평생 벌 돈',`약 ${fmtEok(L.money)} (돈 그릇: ${L.bowl}, 같은 셈법 기준 하위 ${qPct(MOQ,L.money)}%)`]];
+    ['인생 난이도',`${L.level[0]} ${'★'.repeat(L.level[1])}${'☆'.repeat(5-L.level[1])}`],['평생 벌 돈',`약 ${fmtEok(L.money)} (세전 근로소득·지금 돈 가치 / 돈 그릇: ${L.bowl}, 같은 셈법 기준 하위 ${qPct(MOQ,L.money)}%)`]];
   {const sc=spouseCard(S);rows.push(['배우자 그림',sc.slice(0,4).map(x=>x[1]).join(' / ')])}
   {const RK=rankOf(S,L),ld=RK.P.ladder;rows.push(['오를 자리',`${RK.P.name} 길 · 평범하면 ${ld[RK.mid-1]}, 잘 풀리면 ${ld[RK.hi-1]}, 안 풀리면 ${ld[RK.lo-1]}`])}
   if(S.jqAmbig)rows.push(['주의',`${S.jqAmbig.name} 드는 날 태어나 시를 알면 기둥이 바뀔 수 있음`]);
