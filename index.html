@@ -1382,7 +1382,7 @@ function storyPages(S){
   add('인연',{sea,el:grpEl(S,1)},childStory(S));
   // ── 12장 일과 몸
   add('일',{sea,el:S.yong.el},jobStory(S));
-  {const rk=rankStory(S,life);add('일 · 오를 자리',{sea,el:grpEl(S,3)},rk.paras.slice(0,3));pages.push({chap:'일 · 오를 자리',scene:{sea,el:grpEl(S,3)},paras:['세 갈래로 나눠 보마. 위로 갈수록 높은 자리고, 가운데 금빛 줄이 평범하게 갔을 때다.'],block:'rank'});add('일 · 오를 자리',{sea,el:grpEl(S,3),interact:'tap',hint:'아무 데나 눌러 봐라'},rk.paras.slice(3))}
+  {const rk=rankStory(S,life);add('일 · 오를 자리',{sea,el:grpEl(S,3)},rk.paras.slice(0,3));pages.push({chap:'일 · 오를 자리',scene:{sea,el:grpEl(S,3)},paras:[`세 갈래로 나눠 보마. 위로 갈수록 높은 자리고, 금빛 줄이 평범하게 갔을 때다. 소수점은 그 단 안에서 얼마나 올라왔는지다. 니 평범한 자리 ${rk.R.Mv.ds}단은 ${rk.R.mid}단에 올라 ${rk.R.mid+1}단까지 ${(rk.R.mid+1-rk.R.Mv.d).toFixed(1)}단 남았다는 뜻이니라.`],block:'rank'});add('일 · 오를 자리',{sea,el:grpEl(S,3),interact:'tap',hint:'아무 데나 눌러 봐라'},rk.paras.slice(3))}
   add('몸',{sea,el:ord[4]},healthStory(S));
   // ── 13장 운의 길
   add('운의 길 · 대운표',{sea,el:S.yong.el},['이번엔 니 대운과 세운을 한 장에 펼쳐 보자. 대운 칸을 누르면 아래 세운이 그 십 년으로 바뀌고, 세운 칸을 누르면 그해 열두 달이 나온다.','칸마다 붙은 배지는 할애비가 용신을 기준으로 본 길흉이다.'],{block:'daeun'});
@@ -1510,7 +1510,7 @@ const SCQ=[-11.3,10.6,14.6,17.1,19.1,20.7,22.3,23.6,24.9,26,27.3,28.5,29.8,31,32
 const RANK_TH=[8.2,16.5,24.6,32.1,38.6,44.6],RANK_TOP=56.4,RANK_SUB=['아래쪽','가운데','위쪽'];
 /* 8단 × 위·가운데·아래 = 24칸. 점수 x → {t:단, s:0~2, n:비교용 순번} */
 function rankLv(x,maxT){const tierOf=v=>1+RANK_TH.filter(w=>v>=w).length;let t=x>=RANK_TOP?8:tierOf(x);if(maxT&&t>maxT)t=maxT;
-  const lo=t===1?0.9:t===8?RANK_TOP:RANK_TH[t-2],hi=t===8?62:t===7?RANK_TOP:RANK_TH[t-1];const f=Math.max(0,Math.min(.999,(x-lo)/(hi-lo)));const s=Math.floor(f*3);return {t,s,n:t*3+s}}
+  const lo=t===1?0.9:t===8?RANK_TOP:RANK_TH[t-2],hi=t===8?62:t===7?RANK_TOP:RANK_TH[t-1];const f=Math.max(0,Math.min(.999,(x-lo)/(hi-lo)));const s=Math.floor(f*3),d=t+Math.floor(f*10)/10;return {t,s,d,n:t*3+s,ds:d.toFixed(1)}}
 function rankOf(S,life){const L=life||S.life||lifeCurve(S);const gc=S.grpCount,t=S.tgCount,dmEl=GAN_EL[S.dm],has=n=>t[n]>0,st=n=>S.stemTGset.has(n);
   const tot=S.grpScore.reduce((a,b)=>a+b,0),share=g=>S.grpScore[g]/tot;const fav=g=>elFavor(S,(dmEl+g)%5);
   const gk={정관격:3,칠살격:3,정인격:4,편인격:4,식신격:1,상관격:1,정재격:2,편재격:2}[S.gyeok];const gkG=gk==null?0:gk;
@@ -1558,12 +1558,12 @@ function rankOf(S,life){const L=life||S.life||lifeCurve(S);const gc=S.grpCount,t
   const Mv=rankLv(sc,7);let Hv=rankLv(scUp),Lv=rankLv(scDn,7);if(Hv.n<Mv.n)Hv=Mv;if(Lv.n>Mv.n)Lv=Mv;const hi=Hv.t,lo=Lv.t;
   const nx=RANK_TH[mid_-1],pv_=RANK_TH[mid_-2];const edge=mid_<7&&nx-sc<1.5?'up':mid_>1&&pv_!=null&&sc-pv_<1.5?'down':'';
   return {_spread:spread,_up:scUp,edge,Mv,Hv,Lv,path,P:RANK_PATH[path],alt:Object.keys(w).sort((a,b)=>w[b]-w[a])[1],sc,why,down,best:best&&best.v>0.4?best.d:null,worst:worst&&worst.v<-0.4?worst.d:null,past,cur,mid:mid_,hi,lo}}
-function rankStory(S,life){const R=rankOf(S,life),P=R.P,lad=P.ladder,old=P.old;const nm=(k,v)=>`<b>${lad[k-1]}</b>(${k}단 ${RANK_SUB[v.s]}, 옛날로 치면 ${old[k-1]})`;
+function rankStory(S,life){const R=rankOf(S,life),P=R.P,lad=P.ladder,old=P.old;const nm=(k,v)=>`<b>${v.ds}단 ${lad[k-1]}</b>(옛날로 치면 ${old[k-1]})`;
   const o=[`니가 어디까지 올라갈 수 있나 보자. 『자평진전』은 관성을 벼슬로, 재성을 녹으로, 인성을 도장과 문서로 봤다. 할애비는 거기에 그릇(신강약)과 서른에서 쉰아홉까지의 대운을 얹어 본다.`,
     `니 사주는 <b>${P.lead}</b>에서 크는 쪽이다.`+(R.alt&&R.alt!==R.path?` 두 번째로는 ${RANK_PATH[R.alt].lead}도 맞는다.`:''),
     R.why.slice(0,4).map(x=>x[1]).join('. ')+'.'];
   o.push((R.Hv.n===R.Mv.n?`<b>잘 풀려도</b> 평범할 때와 같은 칸이다. 30~59세 대운의 오르내림이 작아 운으로 크게 뛰는 사주는 아니다.`:`<b>잘 풀리면</b> ${nm(R.hi,R.Hv)}까지 간다.`)+(R.best?(R.past(R.best)?` 가장 밀어 주던 때는 이미 지나온 <b>${R.best.age}세 ${gjK(R.best)} 대운</b>이었다. 그때 쌓은 걸 지키는 게 이제부터의 일이다.`:` 그 갈림길은 ${R.cur(R.best)?'지금 지나는 ':''}<b>${R.best.age}세 ${gjK(R.best)} 대운</b>이다. 그 십 년에 자리를 옮기거나 책임을 맡는 걸 피하지 말거라.`):' 정해진 때보다는 꾸준히 쌓은 게 한 번에 터지는 쪽이다.'));
-  o.push(`<b>평범하게 가면</b> ${nm(R.mid,R.Mv)} 언저리에서 자리를 잡는다.${R.Mv.s===2&&R.mid<7?` ${R.mid+1}단 문턱 바로 아래다.`:R.Mv.s===0&&R.mid>1?` ${R.mid-1}단과 맞닿은 자리다.`:''} 같은 셈법으로 무작위 6천 명을 돌려 보면 이 단계가 나오는 사람이 ${TIER_PCT[R.mid-1]}%이고, 니 점수는 그 가운데 위에서 ${Math.max(1,100-qPct(SCQ,R.sc))}% 자리다.`);
+  o.push(`<b>평범하게 가면</b> ${nm(R.mid,R.Mv)} 언저리에서 자리를 잡는다.${R.Mv.d-R.mid>=.7&&R.mid<7?` ${R.mid+1}단까지 거의 다 왔다.`:R.Mv.d-R.mid<.2&&R.mid>1?` ${R.mid}단에 막 올라선 자리다.`:''} 같은 셈법으로 무작위 6천 명을 돌려 보면 이 단계가 나오는 사람이 ${TIER_PCT[R.mid-1]}%이고, 니 점수는 그 가운데 위에서 ${Math.max(1,100-qPct(SCQ,R.sc))}% 자리다.`);
   o.push((R.Lv.n===R.Mv.n?`<b>안 풀려도</b> 평범할 때와 같은 칸에 머문다. 운이 나빠도 크게 꺼지지 않는 구조다.`:`<b>안 풀리면</b> ${nm(R.lo,R.Lv)}에 머문다.`)+(R.down.length?` 내려앉는 이유는 대개 ${R.down.slice(0,2).join(', 아니면 ')}이다.`:'')+(R.worst&&!R.past(R.worst)?` 특히 ${R.cur(R.worst)?'지금 지나는 ':''}<b>${R.worst.age}세 ${gjK(R.worst)} 대운</b>엔 판을 크게 벌이지 말거라.`:''));
   return {paras:o,R}}
 function healthStory(S){const c=S.elCount;const o=['몸 얘기는 옛 오행 배속으로만 짚어 보마.'];const h=[];
@@ -2222,7 +2222,7 @@ function renderBlock(kind,box){const d=document.createElement('div');d.className
   else if(kind==='summary'){d.innerHTML=cardHTML(summaryData(ST.S))+sumButtons(false);bindSum(d,false)}
   else if(kind==='ghsummary'){d.innerHTML=cardHTML(ghData(ST.S,ST.B))+sumButtons(true);bindSum(d,true)}}
 function rankBlock(S){const R=rankOf(S,S.life||lifeCurve(S)),P=R.P;let h=`<div class="rk"><div class="rk-h">${P.name}의 사다리</div>`;
-  for(let k=8;k>=1;k--){const sb=v=>`<em>${RANK_SUB[v.s]}</em>`;const tg=(k===R.hi&&R.Hv.n!==R.Mv.n?`<span class="tag hi">잘 풀리면 ${sb(R.Hv)}</span>`:'')+(k===R.mid?`<span class="tag mid">평범하게 ${sb(R.Mv)}</span>`:'')+(k===R.lo&&R.Lv.n!==R.Mv.n?`<span class="tag lo">안 풀리면 ${sb(R.Lv)}</span>`:'');
+  for(let k=8;k>=1;k--){const sb=v=>`<em>${v.ds}단</em>`;const tg=(k===R.hi&&R.Hv.n!==R.Mv.n?`<span class="tag hi">잘 풀리면 ${sb(R.Hv)}</span>`:'')+(k===R.mid?`<span class="tag mid">평범하게 ${sb(R.Mv)}</span>`:'')+(k===R.lo&&R.Lv.n!==R.Mv.n?`<span class="tag lo">안 풀리면 ${sb(R.Lv)}</span>`:'');
     h+=`<div class="r${k>=R.lo&&k<=R.hi?' in':''}${k===R.mid?' me':''}" style="animation-delay:${((k-1)*.07).toFixed(2)}s"><i>${k}</i><span class="n">${P.ladder[k-1]}<small>${P.old[k-1]}</small></span>${tg}</div>`}
   return h+'</div>'}
 function chartBlock(S){const P=S.P;const c=[];const lb=x=>c.push(`<div class="lb">${x}</div>`);const each=f=>P.forEach((p,i)=>c.push(f(p,i)));
@@ -2263,7 +2263,7 @@ function summaryData(S){const L=S.life||lifeCurve(S);S.life=L;const tot=S.elScor
     ['지금 대운',cd?`${cd.age}세 ${gjK(cd)} (${luckFavor(S,cd.s,cd.b)[1]})`:'-'],['좋은 때',bd?`${bd.age}세 ${gjK(bd)} 대운`:'-'],['조심할 때',hd?`${hd.age}세 ${gjK(hd)} 대운`:'-'],
     ['인생 난이도',`${L.level[0]} ${'★'.repeat(L.level[1])}${'☆'.repeat(5-L.level[1])}`],['평생 벌 돈',`약 ${fmtEok(L.money)} (세전 근로소득·지금 돈 가치 / 돈 그릇: ${L.bowl}, 같은 셈법 기준 하위 ${qPct(MOQ,L.money)}%)`]];
   {const sc=spouseCard(S);rows.push(['배우자 그림',sc.slice(0,4).map(x=>x[1]).join(' / ')])}
-  {const RK=rankOf(S,L),ld=RK.P.ladder;const lv=(k,v)=>`${ld[k-1]}(${k}단 ${RANK_SUB[v.s]})`;rows.push(['오를 자리',`${RK.P.name} 길 · 평범하면 ${lv(RK.mid,RK.Mv)}, 잘 풀리면 ${lv(RK.hi,RK.Hv)}, 안 풀리면 ${lv(RK.lo,RK.Lv)}`])}
+  {const RK=rankOf(S,L),ld=RK.P.ladder;const lv=(k,v)=>`${v.ds}단 ${ld[k-1]}`;rows.push(['오를 자리',`${RK.P.name} 길 · 평범하면 ${lv(RK.mid,RK.Mv)}, 잘 풀리면 ${lv(RK.hi,RK.Hv)}, 안 풀리면 ${lv(RK.lo,RK.Lv)}`])}
   if(S.jqAmbig)rows.push(['주의',`${S.jqAmbig.name} 드는 날 태어나 시를 알면 기둥이 바뀔 수 있음`]);
   const y0=new Date().getFullYear();
   const secs=[['본바탕',st(DM_STORY[S.dm][1])],['물상',st(mulsang(S))],['재물',st(moneyStory(S,L).slice(1).join(' '))],['인연',st(loveStory(S).slice(1).join(' '))],
