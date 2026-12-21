@@ -426,12 +426,34 @@ html,body{background:#121110}
 .story .cb b{color:var(--tx);font-weight:500;text-align:right}
 .story .cn{font-size:11px;color:var(--t3);margin-top:6px}
 .story .i-viewrow{align-items:center;gap:10px}.story .i-vlab{font-family:var(--sans);font-size:12.5px;color:var(--t2)}
+/* 바로 가기 막대 */
+.story .st-top{position:relative;z-index:6}
+.story .st-nv{display:flex;align-items:stretch;margin:4px -22px -10px;font-family:var(--sans)}
+.story .st-tabs{position:relative;flex:1;min-width:0;display:flex;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;padding:0 20px 0 13px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 26px),transparent);mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 26px),transparent)}
+.story .st-tabs::-webkit-scrollbar{display:none}
+.story .st-nv button{font-family:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.story .st-tabs button{position:relative;flex:0 0 auto;height:44px;padding:0 9px;font-size:13.5px;color:var(--t2);white-space:nowrap}
+.story .st-tabs button.on{color:var(--tx);font-weight:500}
+.story .st-tabs button.on::after{content:'';position:absolute;left:9px;right:9px;bottom:8px;height:2px;background:var(--ac)}
+.story .st-more{flex:0 0 50px;display:grid;place-items:center;padding:0 8px 0 0!important}
+.story .st-more svg{width:18px;height:18px;fill:none;stroke:var(--t2);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+.story .st-more[aria-expanded=true] svg{transform:rotate(180deg)}
+.story .st-all{position:absolute;left:0;right:0;top:100%;background:#1a1816;border-bottom:1px solid var(--ln);padding:6px 14px 14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(106px,1fr));max-height:min(66vh,520px);overflow-y:auto;overscroll-behavior:contain}
+.story .st-all button{display:flex;align-items:baseline;justify-content:space-between;gap:6px;min-height:44px;padding:12px 8px;font-size:14px;color:var(--tx);text-align:left;border-bottom:1px solid rgba(236,230,218,.06)}
+.story .st-all small{font-size:11px;color:var(--t2);font-variant-numeric:tabular-nums}
+.story .st-all button.on{color:#eab49e;font-weight:500;box-shadow:inset 0 -1px 0 var(--ac)}
+.story .st-scrim{position:fixed;inset:0;z-index:5;background:rgba(8,7,6,.6)}
+.story .st-nv button:focus-visible{outline:2px solid var(--t2);outline-offset:-4px;border-radius:4px}
+@media (hover:hover){.story .st-tabs button:hover,.story .st-all button:hover{color:#eab49e}}
+@media (max-width:899px){.story .st-scene{height:min(40vh,300px)}}
 /* PC: 그림이 왼쪽 전체, 글은 오른쪽 칸 */
 @media (min-width:900px){
   .story{display:grid!important;grid-template-columns:minmax(0,1.35fr) minmax(460px,1fr);grid-template-rows:auto minmax(0,1fr) auto}
   .story .st-scene{grid-column:1;grid-row:1/4;height:100%!important;min-height:0}
   .story .st-top,.story .st-body,.story .st-nav{grid-column:2;box-sizing:border-box;width:100%;max-width:620px;padding-left:52px;padding-right:60px}
   .story .st-top{grid-row:1;padding-top:30px}
+  .story .st-nv{margin-right:-18px}
+  .story .st-all{left:30px;right:42px;border:1px solid var(--ln);border-radius:12px;padding:8px 14px 12px;grid-template-columns:repeat(4,minmax(0,1fr))}
   .story .st-body{grid-row:2;justify-content:center;padding-top:10px}
   .story .st-text{flex:0 1 auto;font-size:17.5px}
   .story .st-text>p:first-child{font-size:24px;line-height:1.5}
@@ -572,7 +594,8 @@ html,body{background:#121110}
 </div>
 <div id="splash" class="sp" aria-hidden="true"><div class="sp-in"><div class="sp-disk"><canvas id="spCv"></canvas></div><svg class="sp-ring" viewBox="0 0 220 220"><circle cx="110" cy="110" r="102"/><circle class="o" cx="110" cy="110" r="109"/></svg><div class="sp-seal">翁</div></div><div class="sp-t">할배 만세력</div><div class="sp-s">사주 이야기</div></div>
 <div id="story" class="story hidden" role="dialog" aria-label="사주 이야기">
-  <div class="st-top"><div class="st-bar"><i id="stProg"></i></div><div class="st-head"><span id="stChap"></span><span id="stCount"></span><button id="stChart" class="st-chartbtn">만세력 표</button><button id="stX" aria-label="닫기">✕</button></div></div>
+  <div class="st-top"><div class="st-bar"><i id="stProg"></i></div><div class="st-head"><span id="stChap"></span><span id="stCount"></span><button id="stChart" class="st-chartbtn">만세력 표</button><button id="stX" aria-label="닫기">✕</button></div>
+    <nav class="st-nv hidden" id="stNv" aria-label="바로 가기"><div class="st-tabs" id="stTabs"></div><button type="button" class="st-more" id="stMore" aria-label="전체 차례 펼치기" aria-expanded="false" aria-controls="stAll"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5"/></svg></button><div class="st-all hidden" id="stAll"></div></nav></div><div class="st-scrim hidden" id="stScrim"></div>
   <div class="st-scene" id="stScene">
     <canvas id="stBgA" class="bg"></canvas><canvas id="stBgB" class="bg"></canvas>
     <div id="stGraph" class="st-graph"></div>
@@ -2261,7 +2284,7 @@ function storyPages(S){
   add('인생 그래프',{graph:'diff'},
    [`이제 재미 삼아 니 인생을 판 하나로 그려 보자. 위 그림은 해마다의 난이도다. 높을수록 빡센 해니라.`,
     `다 합쳐 보니 니 인생은 <b>${life.level[0]}</b> 난이도다. 같은 셈법으로 무작위 2만 명을 세우면 니보다 쉬운 판이 ${qPct(DAQ,life.DA)}%다. ${life.level[1]===1?'큰 파도 없이 건너갈 판이다. 쉬운 판일수록 게을러지는 게 제일 큰 적이지.':life.level[1]===2?'어렵지도 쉽지도 않은 보통 판이다. 좋은 대운과 조심할 대운을 가려 쓰는 게 관건이지.':life.level[1]===3?'쉽지는 않아도 공략법만 알면 깰 만한 판이다.':'솔직히 판이 빡세다.'}`]);
-  add('인생 그래프',{graph:'wealth',interact:'stamp',stamp:life.bowl.replace('큰 ','')},
+  add('인생 그래프 · 평생 벌 돈',{graph:'wealth',interact:'stamp',stamp:life.bowl.replace('큰 ','')},
    [`이건 재물운 그래프다. 니 돈 그릇은 <b>${life.bowl}</b>만 하다.`,
     `평범하게 가면 평생 버는 돈(세전)은 대략 <b>${fmtEok(life.tot.mid)}</b>이다. 일해서 받는 근로소득 ${fmtEok(life.wage.mid)}에, 사업·투자로 버는 몫${life.biz.mid<0.05?'은 거의 없다고 봤다.':` ${fmtEok(life.biz.mid)}을 더한 거다.`} 같은 셈법으로 무작위 2만 명을 매겨 보면 니보다 적게 나오는 사람이 ${qPct(MOQ,life.money)}%다.`,
     `근로소득은 1년 내내 일하는 직장인이 스물여덟부터 예순까지 받는 세전 합계의 중간값 15억(지금 돈 가치)을 기준으로 재물운 배수를 매겼다. 사업·투자 몫은 보통 사람이면 2억 남짓으로 잡고, 재성의 힘과 운으로 늘리고 줄였다. 물가 오르는 몫은 넣지 않았다.`,
@@ -3010,9 +3033,28 @@ function showGrid(gr){const S=ST.S,grid=stEl('stGrid');const hl=new Set((gr.hl||
     h+=`<div class="gc ${on?'on':''}" ${on&&e!=null?`style="--ec:var(--${ELC[e]})"`:''}>${ch}</div>`})});
   h+=['시','일','월','년'].map(x=>`<div class="gl">${x}</div>`).join('');grid.innerHTML=h;grid.classList.add('vis');requestAnimationFrame(()=>grid.classList.add('on'))}
 
+/* 바로 가기: 장 이름을 짧은 이름표로 묶고, 누르면 그 묶음의 첫 쪽으로 간다 */
+const NAV_LB=[[/니가 태어난 날|^사주와 자미두수|둘이 왔구나/,'시작'],[/^니 만세력/,'만세력'],[/^두 판|^두 법이 보는/,'두 판'],[/^명반/,'명반'],[/^명궁/,'명궁'],[/본바탕/,'본바탕'],[/^깔고/,'앉은 자리'],[/^뿌리/,'년주'],[/^줄기/,'월주'],[/^열매/,'시주'],[/^다섯 기운/,'오행'],[/격국$/,'격국'],[/^그릇/,'그릇'],[/^힘의 크기/,'강약'],
+  [/용신$/,'용신'],[/조후$/,'조후'],[/원국 종합$/,'종합'],[/흠|처방/,'흠과 처방'],[/신살$/,'신살'],[/^신궁/,'신궁'],[/^사화/,'사화'],[/^열두 방/,'열두 방'],[/^곁별/,'곁별'],[/^사람/,'사람'],[/사다리|오를 자리/,'오를 자리'],[/연애운/,'연애운'],[/배우자/,'배우자'],[/자식$/,'자식'],[/^재물/,'재물'],[/^인연/,'인연'],[/^일( |$)/,'일'],[/^몸/,'몸'],
+  [/세운$/,'세운'],[/대한표|무대$/,'대한'],[/좋은 때와/,'좋은 때'],[/올해|내년/,'올해·내년'],[/^운의 길/,'대운'],[/^시기/,'시기'],[/등급/,'등급'],[/벌 돈|세 갈래/,'평생 돈'],[/^인생 그래프/,'인생 그래프'],[/당부/,'당부'],[/^정리/,'정리'],[/^요약/,'요약'],[/띠$/,'띠'],[/납음$/,'납음'],[/^서로를 보는/,'서로 보는 눈'],[/^서로 채워/,'채워 주는 것'],[/^싸움/,'싸움의 씨앗'],[/점수$/,'점수']];
+function navLabel(ch){const f=NAV_LB.find(x=>x[0].test(ch));return f?f[1]:ch.split(' · ')[0]}
+function navGroups(pages){const g=[],seen=new Set();pages.forEach((p,i)=>{if(p.form)return;const k=navLabel(p.chap);if(!seen.has(k)){seen.add(k);g.push({k,i})}});return g}
+function navAll(open){stEl('stAll').classList.toggle('hidden',!open);stEl('stScrim').classList.toggle('hidden',!open);const m=stEl('stMore');m.setAttribute('aria-expanded',open?'true':'false');m.setAttribute('aria-label',open?'전체 차례 접기':'전체 차례 펼치기');
+  if(open){const c=stEl('stAll').querySelector('.on');if(c)c.scrollIntoView({block:'nearest'})}}
+function navSync(i){const nv=stEl('stNv'),tabs=stEl('stTabs'),all=stEl('stAll');let fresh=false;
+  if(ST.navOf!==ST.pages){ST.navOf=ST.pages;ST.seen=new Set();ST.nav=navGroups(ST.pages);fresh=true;const on=ST.nav.length>2;nv.classList.toggle('hidden',!on);
+    tabs.innerHTML=on?ST.nav.map(g=>`<button type="button" data-i="${g.i}">${esc(g.k)}</button>`).join(''):'';all.innerHTML=on?ST.nav.map(g=>`<button type="button" data-i="${g.i}">${esc(g.k)}<small>${g.i+1}</small></button>`).join(''):''}
+  navAll(false);let c=-1;ST.nav.forEach((g,k)=>{if(g.i<=i)c=k});
+  [tabs,all].forEach(box=>[...box.children].forEach((b,k)=>{b.classList.toggle('on',k===c);if(k===c)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')}));
+  const b=tabs.children[c];if(b){const x=b.offsetLeft-(tabs.clientWidth-b.offsetWidth)/2;const still=fresh||(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches);tabs.scrollTo({left:x,behavior:still?'auto':'smooth'})}}
+function goPage(i){if(i===ST.i)navAll(false);else showPage(i);if(ST.typing&&!ST.typing.done)ST.typing.finish()}
+function initNav(){const hit=e=>{const b=e.target.closest('button[data-i]');if(!b)return;goPage(+b.dataset.i);if(e.detail)b.blur()};
+  const tabs=stEl('stTabs');tabs.onclick=hit;stEl('stAll').onclick=hit;stEl('stMore').onclick=()=>navAll(stEl('stAll').classList.contains('hidden'));stEl('stScrim').onclick=()=>navAll(false);
+  tabs.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){e.preventDefault();tabs.scrollLeft+=e.deltaY}},{passive:false})}
+
 /* 페이지 */
 function sceneKey(sc){return [sc.sea,sc.el,sc.night,sc.house,sc.graph].join('|')}
-function showPage(i){const pg=ST.pages[i];if(!pg)return;ST.i=i;const sc=pg.scene||{};
+function showPage(i){const pg=ST.pages[i];if(!pg)return;ST.i=i;const sc=pg.scene||{};navSync(i);
   stEl('stChap').textContent=pg.chap;stEl('stProg').style.width=((i+1)/ST.pages.length*100)+'%';stEl('stCount').textContent=`${i+1} / ${ST.pages.length}`;
   stEl('story').classList.toggle('intro',!!pg.form);stEl('story').classList.toggle('st-blk',!!pg.block);stEl('story').classList.toggle('grd',!!pg.grid&&!pg.block);
   const key=sceneKey(sc)+'|'+stEl('stScene').offsetHeight+'|'+stEl('stScene').offsetWidth;
@@ -3027,7 +3069,8 @@ function showPage(i){const pg=ST.pages[i];if(!pg)return;ST.i=i;const sc=pg.scene
   ['stForm','stFormGH'].forEach(id=>{const F=stEl(id);F.classList.add('hidden');F.classList.remove('on')});stEl('stText').style.flex=pg.form?'0 0 auto':'';
   setBig(pg);setGraph(pg);typePage(pg);startFx();
   stEl('stChart').style.display='none';stEl('stX').style.visibility=pg.form?'hidden':'';
-  stEl('stPrev').disabled=i===0;stEl('stNext').textContent=pg.form==='gh'?'궁합 펼쳐 보기':pg.form?'사주 펼쳐 보기':i===ST.pages.length-1?'처음으로':'다음';stEl('stPrev').style.display=pg.form?'none':'';}
+  stEl('stPrev').disabled=i===0;stEl('stNext').textContent=pg.form==='gh'?'궁합 펼쳐 보기':pg.form?'사주 펼쳐 보기':i===ST.pages.length-1?'처음으로':'다음';stEl('stPrev').style.display=pg.form?'none':'';
+  if(!pg.form){if(ST.seen.has(i)&&!ST.typing.done)ST.typing.finish();ST.seen.add(i)}}
 function redrawScene(){const pg=ST.pages[ST.i];if(!pg)return;const sc=pg.scene||{};if(!sc.graph){const a=stEl(ST.bgFlip?'stBgA':'stBgB');drawScene(a,sc,ST.i*31+sc.el*7+(sc.sea||0))}fitCanvas(stEl('stFx'));ST.blooms=[];ST.stamps=[];ST.coins=[];ST.parts=[];if(ST.brushOn)setupCover(true)}
 function viewPages(S){const v=S.inp.v;if(v==='saju'||!zwOf(S))return storyPages(S);const sea=SEASON_OF(S.M.b);
   if(v==='zw')return [...zwPages(S,sea),{chap:'요약 · 저장',scene:{sea,el:4,house:true},paras:['여기까지가 니 자미두수 이야기다. 한 장으로 추려 놨다.'],block:'summary'}];return bothPages(S,sea)}
@@ -3244,13 +3287,13 @@ async function drawSummaryPNG(D,people){try{await Promise.race([Promise.all(['40
   y+=10;c.font=`400 21px ${F}`;c.fillStyle='#6c665e';c.fillText(`할배 만세력 · ${location.protocol.startsWith('http')?location.host+location.pathname:'hayden1541.github.io/SAJU'} · ${new Date().toLocaleDateString('ko-KR')} · 전통 명리 해석, 검증된 예측 아님`,M,y);y+=M-10;
   const out=document.createElement('canvas');out.width=W;out.height=Math.min(cv.height,Math.ceil(y));out.getContext('2d').drawImage(cv,0,0);
   return await new Promise(r=>out.toBlob(r,'image/png'))}
-function initStory(){
+function initStory(){initNav();
   stEl('stNext').onclick=nextPage;stEl('stPrev').onclick=prevPage;stEl('stX').onclick=()=>{if(confirm('처음 화면으로 돌아갈까요?'))openIntro()};
   stEl('stText').onclick=()=>{const T=ST.typing;if(T&&!T.done)T.finish()};stEl('stText').addEventListener('scroll',()=>{if(ST.typing&&ST.typing.done)moreMark()},{passive:true});
   const sc=stEl('stScene');let down=false;
   sc.addEventListener('pointerdown',e=>{down=true;if(ST.brushOn){brushAt(e);stEl('stHint').classList.remove('on')}else sceneTap(e)});
   sc.addEventListener('pointermove',e=>{if(down)brushAt(e)});window.addEventListener('pointerup',()=>down=false);
-  document.addEventListener('keydown',e=>{if(stEl('story').classList.contains('hidden'))return;if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();nextPage()}else if(e.key==='ArrowLeft')prevPage();});
+  document.addEventListener('keydown',e=>{if(stEl('story').classList.contains('hidden'))return;if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;if(e.key==='Escape'){navAll(false);return}if(e.key===' '&&e.target.tagName==='BUTTON')return;if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();nextPage()}else if(e.key==='ArrowLeft')prevPage();});
   let rzW=window.innerWidth,rzT=0;window.addEventListener('resize',()=>{if(stEl('story').classList.contains('hidden'))return;if(Math.abs(window.innerWidth-rzW)<2)return;rzW=window.innerWidth;clearTimeout(rzT);rzT=setTimeout(redrawScene,250)});
   stEl('bStory').onclick=()=>{if(CUR)openStory(CUR)};
 }
