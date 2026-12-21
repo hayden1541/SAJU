@@ -220,6 +220,11 @@ footer b{color:var(--ink)}
 .story.intro .st-body{overflow-y:auto}
 .story.intro .st-text{overflow:visible;padding-bottom:0}
 .story.intro #stCount{visibility:hidden}
+
+.gh-p{border:1px solid #3a2f28;border-radius:12px;padding:10px;margin-bottom:10px}
+.gh-t{font-size:13px;color:#c9a050;margin-bottom:6px;font-weight:700}
+.i-link{font-family:inherit;background:none;border:1px solid rgba(201,160,80,.5);color:#e0c483;border-radius:999px;padding:7px 14px;font-size:14px;margin-top:6px;cursor:pointer}
+@media (max-height:700px){.story.intro .st-scene{height:16vh}.st-scene{height:38vh}.st-text{font-size:15.5px;line-height:1.75}}
 .hidden{display:none!important}
 @media (max-width:380px){ .chart{font-size:12.5px} .chart{grid-template-columns:36px repeat(4,1fr)} }
 </style>
@@ -363,7 +368,18 @@ footer b{color:var(--ink)}
       <details class="i-opt"><summary>시간 보정 · 자시 설정</summary><div class="i-row"><select id="i-corr"></select></div><div class="i-row"><select id="i-ja"><option value="yaja">야자시 (0시에 날짜 바뀜)</option><option value="tong">통자시 (23시부터 다음 날)</option></select></div></details>
       <div class="i-saved" id="i-saved"></div>
       <div class="i-err" id="i-err"></div>
-    </div><div class="st-grid" id="stGrid"></div></div>
+      <button type="button" class="i-link" id="toGH">둘이 궁합 보기 →</button>
+    </div><div class="st-form hidden" id="stFormGH"><div class="gh-p"><div class="gh-t">첫 번째 사람</div><input type="text" id="ga-name" placeholder="이름" maxlength="20">
+      <div class="i-row"><div class="i-seg" id="ga-gender"><button type="button" data-v="M" class="on">남</button><button type="button" data-v="F">여</button></div>
+        <div class="i-seg" id="ga-cal"><button type="button" data-v="solar" class="on">양력</button><button type="button" data-v="lunar">음력</button></div>
+        <label class="i-chk hidden" id="ga-leapWrap"><input type="checkbox" id="ga-leap"> 윤달</label></div>
+      <div class="i-row"><input type="number" id="ga-y" placeholder="년" inputmode="numeric" class="w4"><input type="number" id="ga-m" placeholder="월" inputmode="numeric"><input type="number" id="ga-d" placeholder="일" inputmode="numeric"></div>
+      <div class="i-row"><input type="number" id="ga-h" placeholder="시" inputmode="numeric"><input type="number" id="ga-mi" placeholder="분" inputmode="numeric"><label class="i-chk"><input type="checkbox" id="ga-unk"> 시간 모름</label></div></div><div class="gh-p"><div class="gh-t">두 번째 사람</div><input type="text" id="gb-name" placeholder="이름" maxlength="20">
+      <div class="i-row"><div class="i-seg" id="gb-gender"><button type="button" data-v="M" class="on">남</button><button type="button" data-v="F">여</button></div>
+        <div class="i-seg" id="gb-cal"><button type="button" data-v="solar" class="on">양력</button><button type="button" data-v="lunar">음력</button></div>
+        <label class="i-chk hidden" id="gb-leapWrap"><input type="checkbox" id="gb-leap"> 윤달</label></div>
+      <div class="i-row"><input type="number" id="gb-y" placeholder="년" inputmode="numeric" class="w4"><input type="number" id="gb-m" placeholder="월" inputmode="numeric"><input type="number" id="gb-d" placeholder="일" inputmode="numeric"></div>
+      <div class="i-row"><input type="number" id="gb-h" placeholder="시" inputmode="numeric"><input type="number" id="gb-mi" placeholder="분" inputmode="numeric"><label class="i-chk"><input type="checkbox" id="gb-unk"> 시간 모름</label></div></div><div class="i-err" id="gh-err"></div><button type="button" class="i-link" id="toSolo">← 혼자 볼래요</button></div><div class="st-grid" id="stGrid"></div></div>
   <div class="st-nav"><button id="stPrev">이전</button><button id="stNext">다음</button></div>
 </div>
 <div class="toast" id="toast"></div>
@@ -614,14 +630,14 @@ const MS_SEASON=['한겨울','늦겨울','이른 봄','한봄','늦봄','초여�
 const MS_HOUR=['한밤','첫닭 울기 전','새벽','아침','아침나절','오전','한낮','오후','늦은 오후','해질녘','저녁','깊은 밤'];
 const MS_GROUND=['나무 우거진 땅','달아오른 땅','두터운 흙','단단한 바위 땅','물기 많은 땅'];
 function mulsang(S){const dm=S.dm,de=GAN_EL[dm],P=S.P;const o=[];
-  o.push(`<b>${MS_SEASON[S.M.b]}${S.known?' '+MS_HOUR[S.H.b]:''}</b>의 <b>${MS_DAY[dm]}</b>이니라.`);
+  o.push(`<b>${MS_SEASON[S.M.b]}${S.known?' '+MS_HOUR[S.H.b]:''}</b>의 <b>${MS_DAY[dm]}</b>${P_(MS_DAY[dm],'이니라','니라')}.`);
   const others=[3,2,0].map(i=>P[i]?P[i].s:null).filter(x=>x!==null);const seen=new Set();const parts=[];
   others.forEach(s=>{if(seen.has(s))return;seen.add(s);const n=others.filter(x=>x===s).length;const nm=(n>1?n+'개의 ':'')+MS_OTHER[s];
     const r=mod(GAN_EL[s]-de,5);const A=jo(nm,'이','가'),B=jo(nm,'을','를');
     parts.push([[`${A} 곁에 나란히 서 있고`,`${A} 곁에 나란히 서 있는`],[`내가 ${B} 피워 내고`,`내가 ${B} 피워 내는`],[`내가 ${B} 쥐고 있고`,`내가 ${B} 쥐고 있는`],[`${A} 위에서 나를 다듬고`,`${A} 위에서 나를 다듬는`],[`${A} 나를 적셔 길러 주고`,`${A} 나를 적셔 길러 주는`]][r])});
   if(parts.length)o.push('하늘에는 '+parts.map((p,i)=>i===parts.length-1?p[1]:p[0]).join(', ')+' 형국이다.');
   const bc=[0,0,0,0,0];P.forEach(p=>{if(p)JJG[p.b].forEach(([s,d])=>bc[GAN_EL[s]]+=d)});
-  const top=bc.indexOf(Math.max(...bc));o.push(`발밑은 ${MS_GROUND[top]}이라 ${top===de?'뿌리 내리기 좋은 자리다.':mod(top-de,5)===4?'뿌리에 물을 대 주는 형국이다.':'뿌리 내리기가 녹록지 않은 자리다.'}`);
+  const top=bc.indexOf(Math.max(...bc));o.push(`발밑은 ${MS_GROUND[top]}${P_(MS_GROUND[top],'이라','라')} ${top===de?'뿌리 내리기 좋은 자리다.':mod(top-de,5)===4?'뿌리에 물을 대 주는 형국이다.':'뿌리 내리기가 녹록지 않은 자리다.'}`);
   const has=s=>others.includes(s);const sp=[];
   if(dm===0&&has(6)&&has(3))sp.push('도끼(庚)로 나무를 쪼개 불(丁)을 지피는 벽갑인정(劈甲引丁)의 형상이라, 궁통보감이 귀하게 친 그림이니라.');
   if(dm===2&&has(8))sp.push('강물(壬)에 햇빛(丙)이 비치는 강휘상영(江暉相映)이라 이름이 멀리 빛나는 그림이니라.');
@@ -775,7 +791,11 @@ const YONG_ADVICE=[
 
 function pname(S){const n=(S.inp.name||'').trim();if(!n)return '자네';const g=n.length>=3?n.slice(-2):n;const c=g.charCodeAt(g.length-1);
   const has=c>=0xAC00&&c<=0xD7A3&&((c-0xAC00)%28)!==0;return g+(has?'아':'야')}
-function jo(w,a,b){const c=w.charCodeAt(w.length-1);const has=c>=0xAC00&&c<=0xD7A3&&((c-0xAC00)%28)!==0;return w+(has?a:b)}
+const HJ_READ={};
+function P_(w,a,b){if(!HJ_READ['甲']){[...GAN].forEach((c,i)=>HJ_READ[c]=GANK[i]);[...JI].forEach((c,i)=>HJ_READ[c]=JIK[i]);Object.assign(HJ_READ,{'木':'목','火':'화','土':'토','金':'금','水':'수','成':'성','格':'격'})}
+  w=String(w).replace(/<[^>]*>/g,'').replace(/[\s)」』"'.,·]+$/,'');let c=w[w.length-1]||'';if(HJ_READ[c])c=HJ_READ[c];if(/[0-9]/.test(c))c='영일이삼사오육칠팔구'[+c];
+  const code=c.charCodeAt(0);if(!(code>=0xAC00&&code<=0xD7A3))return b;const jong=(code-0xAC00)%28;if(!jong)return b;if(a==='으로'&&jong===8)return b;return a}
+function jo(w,a,b){return w+P_(w,a,b)}
 function elPill(e){return `<span class="pill ${ELC[e]}">${ELH[e]} ${ELK[e]}</span>`}
 function grpEl(S,g){return mod(GAN_EL[S.dm]+g,5)}
 
@@ -785,7 +805,7 @@ function buildReading(S){
   const H=[];
   // 총평
   const curAge=new Date().getFullYear()-S.solar.y+1;
-  H.push(`<div class="grandpa">${avatarSvg(true)}<div class="bubble">허허, ${who}. 네 사주를 펼쳐 보니 <b>${GAN[dm]}${GANK[dm]}${ELK[GAN_EL[dm]]}</b>, ${IG.img}로 태어났구나. 월령으로는 <b>${S.gyeok}</b>이고, 일간의 힘은 <b>${S.strength}</b>이라 할애비 눈엔 ${elPill(yong.el)} 기운이 제일 반가운 손님이니라.</div></div>`);
+  H.push(`<div class="grandpa">${avatarSvg(true)}<div class="bubble">허허, ${who}. 네 사주를 펼쳐 보니 <b>${GAN[dm]}${GANK[dm]}${ELK[GAN_EL[dm]]}</b>, ${IG.img}로 태어났구나. 월령으로는 <b>${S.gyeok}</b>${P_(S.gyeok,'이고','고')}, 일간의 힘은 <b>${S.strength}</b>${P_(S.strength,'이라','라')} 할애비 눈엔 ${elPill(yong.el)} 기운이 제일 반가운 손님이니라.</div></div>`);
   // 1 기질
   let t1=`<p>${IG.t}</p><div class="src">『적천수』 천간론: <q>${IG.q}</q></div>`;
   t1+=`<p>일주는 <b>${gjH(S.D)}(${gjK(S.D)})</b>이니라. 일지에 ${jo(S.branchTG[1],'이','가')} 앉았고 십이운성으로는 ${S.unsMain[1]} 자리다. `;
@@ -796,13 +816,13 @@ function buildReading(S){
   else t1+='자라나는 중인 자리라 배우는 속도가 빠르고 새 것에 마음이 잘 간다.';
   t1+='</p>';
   const st=S.strength;
-  t1+=`<p>일간의 힘을 『적천수』 식으로 득령·득지·득세를 따져 보면, 나를 돕는 기운(비겁·인성)이 전체의 ${Math.round(S.ratio*100)}%라 <b>${st}</b>으로 본다. `;
+  t1+=`<p>일간의 힘을 『적천수』 식으로 득령·득지·득세를 따져 보면, 나를 돕는 기운(비겁·인성)이 전체의 ${Math.round(S.ratio*100)}%라 <b>${st}</b>${P_(st,'으로','로')} 본다. `;
   t1+=st.includes('약')?'남의 판에 휘둘리기 쉬우니 제 편을 먼저 만들어야 하는 사주니라.':st.includes('강')?'제 뜻이 강해 밀어붙이는 힘은 좋은데, 힘을 쏟을 곳이 없으면 고집으로 새느니라.':'한쪽으로 크게 기울지 않아 무던한 편이니, 철(계절)의 기운을 맞추는 게 먼저니라.';
   t1+='</p>';
   H.push(sec('1. 타고난 기질',t1));
   // 2 격국과 사회
   const G=GYEOK[S.gyeok];
-  let t2=`<p>사회에서 놓이는 자리는 월지를 본다. 월지가 <b>${JI[S.M.b]}(${JIK[S.M.b]})</b>이고${S.gstem!==null?`, 그 속의 <b>${GAN[S.gstem]}</b>${S.tou?'이 천간에 떠올랐으니':'을 본기로 삼으니'}`:''} <b>${S.gyeok}</b>이니라. 『자평진전』은 <q>八字用神，專求月令</q>이라 해서 격을 먼저 잡고 나머지를 본다.</p>`;
+  let t2=`<p>사회에서 놓이는 자리는 월지를 본다. 월지가 <b>${JI[S.M.b]}(${JIK[S.M.b]})</b>이고${S.gstem!==null?`, 그 속의 <b>${GAN[S.gstem]}</b>${S.tou?P_(GAN[S.gstem],'이','가')+' 천간에 떠올랐으니':P_(GAN[S.gstem],'을','를')+' 본기로 삼으니'}`:''} <b>${S.gyeok}</b>${P_(S.gyeok,'이니라','니라')}. 『자평진전』은 <q>八字用神，專求月令</q>이라 해서 격을 먼저 잡고 나머지를 본다.</p>`;
   t2+=`<p>이 격은 <b>${G.env}</b>에 놓이기 쉽고, ${G.how}. ${G.note}</p>`;
   const sb=seongpae(S);if(sb.length)t2+=`<p>${sb.join(' ')}</p>`;
   t2+=`<div class="src">『자평진전』 논용신: 재·관·인·식은 순하게 쓰고, 살·상·효·인(양인)은 거슬러 다스린다.</div>`;
@@ -835,7 +855,7 @@ function buildReading(S){
   lack.forEach(e=>{const T=EL_TIP[e];t4+=`<p><b>${ELH[e]}(${ELK[e]}) ${c[e]===0?'없음':'약함'}</b> — ${T.color} 옷이나 소품을 가까이 두고, 잠자리나 책상은 ${T.dir} 쪽을 살려라. 습관으로 붙일 만한 건 ${T.habit}.</p>`});
   over.forEach(e=>{const T=EL_TIP[e];const dr=(e+1)%5;t4+=`<p><b>${ELH[e]}(${ELK[e]}) ${c[e]}개로 많음</b> — 넘치는 ${ELK[e]} 기운은 ${T.drain} 쪽으로 흘려보내야 순하다. ${EL_TIP[dr].color} 계열을 곁들이고, ${EL_TIP[dr].habit} 같은 습관으로 힘을 빼 주거라. ${T.color} 계열은 조금 덜어 내고.</p>`});
   if(!lack.length&&!over.length)t4+='<p>오행이 고르게 앉아 있으니 크게 메울 건 없다.</p>';
-  t4+=`<p>숫자 말고 사주 전체의 필요로 보면 용신은 ${elPill(yong.el)}, 희신은 ${elPill(yong.heeEl)}이니라. 색을 하나만 고르라면 ${EL_TIP[yong.el].color} 계열을 쓰거라.</p>`;
+  t4+=`<p>숫자 말고 사주 전체의 필요로 보면 용신은 ${elPill(yong.el)}, 희신은 ${elPill(yong.heeEl)}${P_(elPill(yong.heeEl),'이니라','니라')}. 색을 하나만 고르라면 ${EL_TIP[yong.el].color} 계열을 쓰거라.</p>`;
   H.push(sec('4. 오행 보완법',t4));
   // 5 영역
   let t5='';
@@ -852,7 +872,7 @@ function buildReading(S){
   // 연애결혼
   let love='';const spG=male?2:3;const spName=male?'재성(아내 별)':'관성(남편 별)';
   const spCnt=gc[spG];
-  love+=spCnt===0?`${spName}이 원국에 드러나 있지 않다. 인연이 늦거나, 운에서 들어올 때 갑자기 맺어지느니라.`:spCnt>=3?`${spName}이 ${spCnt}개로 많아 이성 인연은 잦은데 마음이 한 곳에 머물기 어렵다.`:`${spName}이 ${spCnt}개 있어 인연 자리는 갖춰져 있다.`;
+  love+=spCnt===0?`${spName}${P_(spName,'이','가')} 원국에 드러나 있지 않다. 인연이 늦거나, 운에서 들어올 때 갑자기 맺어지느니라.`:spCnt>=3?`${spName}${P_(spName,'이','가')} ${spCnt}개로 많아 이성 인연은 잦은데 마음이 한 곳에 머물기 어렵다.`:`${spName}${P_(spName,'이','가')} ${spCnt}개 있어 인연 자리는 갖춰져 있다.`;
   if(!male&&S.tgCount['정관']&&S.tgCount['편관'])love+=' 정관과 편관이 섞여 있어 인연이 복잡해지기 쉬우니, 서두르지 말고 사람을 오래 보거라.';
   if(male&&S.tgCount['정재']&&S.tgCount['편재'])love+=' 정재와 편재가 함께 있어 마음 가는 데가 여럿이니 정리를 잘 해야 한다.';
   love+=' '+ILJI_TG[S.branchTG[1]];
@@ -865,7 +885,7 @@ function buildReading(S){
   t5+=`<p><b>연애·결혼</b> — ${love}</p>`;
   // 직업
   const gkGroup=S.gyeok==='건록격'||S.gyeok==='양인격'||S.gyeok==='월겁격'?0:tgGroup({정관격:'정관',칠살격:'편관',정인격:'정인',편인격:'편인',식신격:'식신',상관격:'상관',정재격:'정재',편재격:'편재'}[S.gyeok]);
-  let job=gkGroup===yong.group?`격으로 보나 용신으로 보나 ${JOB[gkGroup]}이 제일 잘 맞는다.`:`격으로 보면 ${JOB[gkGroup]}이 어울리고, 용신으로 보면 ${JOB[yong.group]}에서 힘이 붙는다.`;
+  let job=gkGroup===yong.group?`격으로 보나 용신으로 보나 ${JOB[gkGroup]}${P_(JOB[gkGroup],'이','가')} 제일 잘 맞는다.`:`격으로 보면 ${JOB[gkGroup]}${P_(JOB[gkGroup],'이','가')} 어울리고, 용신으로 보면 ${JOB[yong.group]}에서 힘이 붙는다.`;
   const allSS=[...S.ssY,...S.ssD];const allSp=S.spec.flat();
   if(allSS.includes('역마살'))job+=' 역마가 있으니 이동이 많거나 해외와 닿는 일이면 더 좋다.';
   if(allSp.includes('현침살'))job+=' 현침이 있어 정밀한 손기술이나 날카로운 분석이 통한다.';
@@ -901,7 +921,7 @@ function buildReading(S){
   let t6=`<p>${YONG_ADVICE[yong.group]}</p>`;
   const jh=S.johu[0],js=S.johuState[0];
   t6+=`<p>『궁통보감』으로 철을 맞춰 보면 ${GAN[dm]}일간이 ${JI[S.M.b]}월에 났으니 <b>${S.johu.map(s=>GAN[s]).join('·')}</b>부터 찾는다. 으뜸인 ${GAN[jh]}(${jo(GANK[jh]+ELK[GAN_EL[jh]],'이','가')}) ${js==='투출'?'천간에 떠 있으니 철은 맞춰져 있느니라.':js==='암장'?'지지 속에 숨어 있으니, 운에서 드러날 때 힘이 난다.':'원국에 없으니 운에서 오기를 기다리고, 생활에서라도 그 기운을 채워 주거라.'}</p>`;
-  if(S.johuEl!==yong.el)t6+=`<p>억부로 본 용신(${ELK[yong.el]})과 조후로 본 용신(${ELK[S.johuEl]})이 갈리는데, ${S.extremeSeason?'한겨울·한여름 생이니 철 맞추는 걸 먼저 챙기고':'사철의 끝이 아니니 힘의 균형을 먼저 챙기고'} 나머지는 곁들여 쓰거라.</p>`;
+  if(S.johuEl!==yong.el)t6+=`<p>억부로 본 용신(${ELK[yong.el]})${P_(ELK[yong.el],'과','와')} 조후로 본 용신(${ELK[S.johuEl]})${P_(ELK[S.johuEl],'이','가')} 갈리는데, ${S.extremeSeason?'한겨울·한여름 생이니 철 맞추는 걸 먼저 챙기고':'사철의 끝이 아니니 힘의 균형을 먼저 챙기고'} 나머지는 곁들여 쓰거라.</p>`;
   t6+=`<p>할애비가 한마디만 남기자면, ${S.strength.includes('약')?'남과 견주지 말고 제 속도로 가거라. 늦게 가도 꺾이지 않는 놈이 끝에 웃느니라.':S.strength.includes('강')?'힘이 있을 때 남을 세워 주거라. 쓸 데 없는 힘은 고집이 되고, 남에게 쓴 힘은 덕이 되어 돌아온다.':'치우치지 않은 게 네 복이니 욕심 부려 한쪽으로 몰지 마라.'}</p>`;
   H.push(sec('6. 할애비의 당부',t6));
   return H.join('');
@@ -1064,12 +1084,12 @@ function storyPages(S){
     S.known?`그것도 <b>${HOUR_DESC[S.H.b]}</b>에 났지.`:'몇 시에 났는지는 모른다 하니, 시주는 비워 두고 보자.']);
   const dIn=Math.round((S.tmin-S.jqPrev.t)/1440*10)/10;
   add('니가 태어난 날',{sea,el:de,night:hourNight,fx:['petal','ember','leaf','snow'][sea]},
-   [`달력으론 ${S.solar.m}월이지만, 사주는 달을 절기로 나눈다. 니가 나기 <b>${dIn}일</b> 전에 ${S.jqPrev.name}이 들었으니, 니 달은 <b>${JI[S.M.b]}월(${JIK[S.M.b]}월)</b>이니라.`,
+   [`달력으론 ${S.solar.m}월이지만, 사주는 달을 절기로 나눈다. 니가 나기 <b>${dIn}일</b> 전에 ${S.jqPrev.name}${P_(S.jqPrev.name,'이','가')} 들었으니, 니 달은 <b>${JI[S.M.b]}월(${JIK[S.M.b]}월)</b>이니라.`,
     `해도 마찬가지다. 사주의 한 해는 설날이 아니라 입춘에서 시작하거든. 그래서 니 해는 <b>${gjH(S.Y)}년(${gjK(S.Y)}년)</b>이 된다.`]);
   add('니가 태어난 날',{sea,el:de},
    [`그날 그 시각을 하늘 글자 넷, 땅 글자 넷으로 옮겨 적은 게 니 <b>사주팔자</b>다. 기둥 넷에 글자 여덟이라 그렇게 부르지.`,
     `오른쪽부터 년주, 월주, 일주, 시주. 『연해자평』 이래로 사주는 일간, 그러니까 일주의 위 글자를 '나'로 삼아 나머지 일곱 글자를 읽는다.`,
-    `니 '나'는 <b>${GAN[dm]}</b>이니라. 이제부터 이 글자를 중심에 놓고 하나씩 풀어 보자.`],{grid:{hl:[[0,1]]}});
+    `니 '나'는 <b>${GAN[dm]}</b>${P_(GAN[dm],'이니라','니라')}. 이제부터 이 글자를 중심에 놓고 하나씩 풀어 보자.`],{grid:{hl:[[0,1]]}});
   // ── 2장 니 본바탕
   const D=DM_STORY[dm];
   add('니 본바탕 · 일간',{sea,el:de,big:GAN[dm],bigMode:'stroke'},[D[0]]);
@@ -1081,27 +1101,27 @@ function storyPages(S){
   const us=S.unsMain[1],US=UNS_STORY[us];
   add('깔고 앉은 자리 · 일지',{sea,el:JI_EL[S.D.b],interact:'tap',hint:'아무 데나 눌러 봐라'},
    [`이번엔 니가 깔고 앉은 글자, 일지 <b>${JI[S.D.b]}(${JIK[S.D.b]})</b>를 보자. 『삼명통회』는 일간이 일지에서 어떤 기운을 받는지 열두 단계로 나눠 봤다. 이게 <b>십이운성</b>이니라.`,
-    `${GAN[dm]}이 ${JI[S.D.b]} 위에 앉으면 <b>「${us}」</b>을 쥐고 난 거다.`],{grid:{hl:[[0,1],[1,1]]}});
+    `${GAN[dm]}${P_(GAN[dm],'이','가')} ${JI[S.D.b]} 위에 앉으면 <b>「${us}」</b>을 쥐고 난 거다.`],{grid:{hl:[[0,1],[1,1]]}});
   add('깔고 앉은 자리 · 일지',{sea,el:JI_EL[S.D.b],interact:'tap',hint:'아무 데나 눌러 봐라'},[US[0],US[1]]);
   add('깔고 앉은 자리 · 일지',{sea,el:JI_EL[S.D.b],big:S.branchTG[1],bigMode:'outline'},
-   [`일지는 배우자 자리이기도 하다. 니 일지엔 <b>${S.branchTG[1]}</b>, 「${TG_STORY[S.branchTG[1]][0]}」이 앉아 있다.`,ILJI_TG[S.branchTG[1]]]);
+   [`일지는 배우자 자리이기도 하다. 니 일지엔 <b>${S.branchTG[1]}</b>, 「${TG_STORY[S.branchTG[1]][0]}」${P_(TG_STORY[S.branchTG[1]][0],'이','가')} 앉아 있다.`,ILJI_TG[S.branchTG[1]]]);
   // ── 4장 여덟 글자의 자리 (궁성)
   PALACE.forEach(pl=>{const p=P[pl.i];if(!p)return;if(pl.i===1)return;
     const st=S.stemTG[pl.i],bt=S.branchTG[pl.i];const gs=tgGroup(st),gb=tgGroup(bt);
     add(`${pl.name} · ${['시','일','월','년'][pl.i]}주 ${gjK(p)}`,{sea,el:GAN_EL[p.s],interact:pl.i===3?'tap':null,hint:'아무 데나 눌러 봐라'},
      [`니 사주에서 ${pl.where} 두 글자를 보자. ${['시','일','월','년'][pl.i]}주 <b>${gjH(p)}</b>, 이 두 글자는 니 팔자의 <b>${pl.name}</b>다.`,
       `${jo(pl.who,'을','를')} 여기서 본다.`,
-      `위 글자 ${GAN[p.s]}은 <b>${st}</b>, 아래 글자 ${JI[p.b]}는 <b>${bt}</b>이니라.`],{grid:{hl:[[0,pl.i],[1,pl.i]]}});
+      `위 글자 ${GAN[p.s]}${P_(GAN[p.s],'은','는')} <b>${st}</b>, 아래 글자 ${JI[p.b]}${P_(JI[p.b],'은','는')} <b>${bt}</b>${P_(bt,'이니라','니라')}.`],{grid:{hl:[[0,pl.i],[1,pl.i]]}});
     add(`${pl.name} · ${['시','일','월','년'][pl.i]}주 ${gjK(p)}`,{sea,el:GAN_EL[p.s],big:st,bigMode:'outline'},
-     [`${st}은 「${TG_STORY[st][0]}」${jo(TG_STORY[st][0],'이다','다').slice(TG_STORY[st][0].length)}.`,TG_STORY[st][1]]);
+     [`${st}${P_(st,'은','는')} 「${TG_STORY[st][0]}」${jo(TG_STORY[st][0],'이다','다').slice(TG_STORY[st][0].length)}.`,TG_STORY[st][1]]);
     if(bt!==st)add(`${pl.name} · ${['시','일','월','년'][pl.i]}주 ${gjK(p)}`,{sea,el:JI_EL[p.b],big:bt,bigMode:'outline'},
-     [`그 밑에 앉은 ${bt}은 「${TG_STORY[bt][0]}」${jo(TG_STORY[bt][0],'이다','다').slice(TG_STORY[bt][0].length)}.`,TG_STORY[bt][1]]);
+     [`그 밑에 앉은 ${bt}${P_(bt,'은','는')} 「${TG_STORY[bt][0]}」${jo(TG_STORY[bt][0],'이다','다').slice(TG_STORY[bt][0].length)}.`,TG_STORY[bt][1]]);
     let rel;const d=mod(gb-gs,5),d2=mod(gs-gb,5);
-    if(gs===gb)rel=`위아래가 같은 ${GROUP[gs]}이라 그 성질이 진하게 드러난다. 좋게 쓰면 니 무기고, 넘치면 니 약점이다.`;
-    else if(d===1)rel=`위의 ${st}이 아래 ${bt}을 낳아 주니 <b>${FLOW_GOOD[gs]}</b>이다. 막힘없이 흐르는 기둥이니라.`;
-    else if(d2===1)rel=`아래의 ${bt}이 위의 ${st}을 받쳐 주니 <b>${FLOW_GOOD[gb]}</b>이다. 뿌리가 줄기를 밀어 올리는 형국이지.`;
-    else if(d===2)rel=`위의 ${st}이 아래 ${bt}을 누르니 <b>${FLOW_BAD[gs]}</b>이다. 이 자리의 일은 마음먹은 대로만 흘러가진 않는다.`;
-    else rel=`아래의 ${bt}이 위의 ${st}을 치니 <b>${FLOW_BAD[gb]}</b>이다. 겉과 속이 다른 소리를 내는 기둥이니라.`;
+    if(gs===gb)rel=`위아래가 같은 ${GROUP[gs]}${P_(GROUP[gs],'이라','라')} 그 성질이 진하게 드러난다. 좋게 쓰면 니 무기고, 넘치면 니 약점이다.`;
+    else if(d===1)rel=`위의 ${st}${P_(st,'이','가')} 아래 ${bt}${P_(bt,'을','를')} 낳아 주니 <b>${FLOW_GOOD[gs]}</b>${P_(FLOW_GOOD[gs],'이다','다')}. 막힘없이 흐르는 기둥이니라.`;
+    else if(d2===1)rel=`아래의 ${bt}${P_(bt,'이','가')} 위의 ${st}${P_(st,'을','를')} 받쳐 주니 <b>${FLOW_GOOD[gb]}</b>${P_(FLOW_GOOD[gb],'이다','다')}. 뿌리가 줄기를 밀어 올리는 형국이지.`;
+    else if(d===2)rel=`위의 ${st}${P_(st,'이','가')} 아래 ${bt}${P_(bt,'을','를')} 누르니 <b>${FLOW_BAD[gs]}</b>${P_(FLOW_BAD[gs],'이다','다')}. 이 자리의 일은 마음먹은 대로만 흘러가진 않는다.`;
+    else rel=`아래의 ${bt}${P_(bt,'이','가')} 위의 ${st}${P_(st,'을','를')} 치니 <b>${FLOW_BAD[gb]}</b>${P_(FLOW_BAD[gb],'이다','다')}. 겉과 속이 다른 소리를 내는 기둥이니라.`;
     const seg=life.pts.filter(o=>o.age>=pl.from&&o.age<=pl.to);const da=seg.reduce((a,o)=>a+o.diff,0)/seg.length;
     add(`${pl.name} · ${['시','일','월','년'][pl.i]}주 ${gjK(p)}`,{sea,el:GAN_EL[p.s]},
      [rel,`${pl.from}세부터 ${pl.to}세 무렵까지를 운으로 짚어 보면, ${da<42?'바람이 순한 편이라 큰 걱정은 없다.':da<52?'오르막 내리막이 섞인 보통 길이다.':'숨이 찬 구간이 끼어 있으니 각오는 해 두거라.'}`],{grid:{hl:[[0,pl.i],[1,pl.i]]}});
@@ -1113,7 +1133,7 @@ function storyPages(S){
    [`다음은 오행이다. 니 팔자 여덟 글자를 다섯 기운으로 세면 ${c.map((v,i)=>`${ELK[i]} ${v}`).join(', ')}이니라.`,
     `지장간 속까지 무게를 달아 보면 가장 센 게 <b>${ELK[ord[0]]}(${ELH[ord[0]]}) ${ep[ord[0]]}%</b>, 가장 약한 게 <b>${ELK[ord[4]]}(${ELH[ord[4]]}) ${ep[ord[4]]}%</b>다.`]);
   add('다섯 기운 · 오행',{sea,el:ord[0],big:ELH[ord[0]],bigMode:'stroke'},
-   [ELEM_STORY[ord[0]],`니 팔자에선 이 기운이 판을 쥐고 있으니, 니 성정에도 그 빛깔이 짙게 묻어 있느니라. 십성으로 치면 ${GROUP[mod(ord[0]-de,5)]}이 센 셈이다.`]);
+   [ELEM_STORY[ord[0]],`니 팔자에선 이 기운이 판을 쥐고 있으니, 니 성정에도 그 빛깔이 짙게 묻어 있느니라. 십성으로 치면 ${GROUP[mod(ord[0]-de,5)]}${P_(GROUP[mod(ord[0]-de,5)],'이','가')} 센 셈이다.`]);
   const lack=[0,1,2,3,4].filter(e=>c[e]===0);const weakE=lack.length?lack[0]:ord[4];
   add('다섯 기운 · 오행',{sea,el:weakE,big:ELH[weakE],bigMode:'outline'},
    [c[weakE]===0?`그런데 ${ELK[weakE]}(${ELH[weakE]})${jo(ELK[weakE],'은','는').slice(-1)} 여덟 글자에 하나도 없다.`:`${ELK[weakE]}(${ELH[weakE]})${jo(ELK[weakE],'은','는').slice(-1)} 가장 약하게 들어 있다.`,
@@ -1123,9 +1143,9 @@ function storyPages(S){
   const G=GYEOK[S.gyeok];const sp=seongpae(S);
   add('그릇의 모양 · 격국',{sea,el:JI_EL[S.M.b],big:S.gyeok.replace('격',''),bigMode:'outline'},
    [`이제 니 그릇의 모양을 보자. 『자평진전』은 「八字用神，專求月令」이라 했다. 팔자의 쓰임은 오로지 월령에서 찾으라는 말이니라.`,
-    `니 월지 ${JI[S.M.b]}${S.gstem!==null?` 속에서 <b>${GAN[S.gstem]}</b>${S.tou?'이 천간으로 떠올랐으니':'을 본기로 삼으니'}`:'는 일간의 록·양인 자리라'}, 니 그릇은 <b>${S.gyeok}</b>이다.`],{grid:{hl:[[1,2]]}});
+    `니 월지 ${JI[S.M.b]}${S.gstem!==null?` 속에서 <b>${GAN[S.gstem]}</b>${S.tou?P_(GAN[S.gstem],'이','가')+' 천간으로 떠올랐으니':P_(GAN[S.gstem],'을','를')+' 본기로 삼으니'}`:P_(JI[S.M.b],'은','는')+' 일간의 록·양인 자리라'}, 니 그릇은 <b>${S.gyeok}</b>${P_(S.gyeok,'이다','다')}.`],{grid:{hl:[[1,2]]}});
   add('그릇의 모양 · 격국',{sea,el:JI_EL[S.M.b]},
-   [`${S.gyeok}으로 난 사람은 <b>${G.env}</b>에 놓이기 쉽다. 그 안에서 ${G.how}.`,G.note]);
+   [`${S.gyeok}${P_(S.gyeok,'으로','로')} 난 사람은 <b>${G.env}</b>에 놓이기 쉽다. 그 안에서 ${G.how}.`,G.note]);
   if(sp.length)add('그릇의 모양 · 격국',{sea,el:JI_EL[S.M.b],interact:'stamp',stamp:sp.join('').includes('성격')?'成格':'用心',hint:'도장을 눌러 봐라'},
    ['그릇이 제대로 섰는지(성격), 금이 갔는지(파격)도 따져 봐야지.',...sp]);
   // ── 7장 힘의 크기
@@ -1134,7 +1154,7 @@ function storyPages(S){
    ['『적천수』는 「能知衰旺之真機，其於三命之奧，思過半矣」라 했다. 기운이 센지 약한지만 제대로 알아도 사주 공부 반은 한 셈이라는 말이니라.',
     `세 가지를 본다. 태어난 달이 나를 돕나(득령), 깔고 앉은 자리가 나를 돕나(득지), 주변 글자가 내 편이 많나(득세).`]);
   add('힘의 크기 · 신강신약',{sea,el:de,interact:'tap',hint:'아무 데나 눌러 봐라'},
-   [`니 건 득령 ${dk.ryeong?'○':'✕'}, 득지 ${dk.ji?'○':'✕'}, 득세 ${dk.se?'○':'✕'}이다. 나를 돕는 기운이 전체의 ${pct}%이니 <b>${S.strength}</b>으로 본다.`,
+   [`니 건 득령 ${dk.ryeong?'○':'✕'}, 득지 ${dk.ji?'○':'✕'}, 득세 ${dk.se?'○':'✕'}로 나왔다. 나를 돕는 기운이 전체의 ${pct}%이니 <b>${S.strength}</b>${P_(S.strength,'으로','로')} 본다.`,
     S.strength.includes('약')?'신약하다는 건 약하다는 게 아니다. 제 힘보다 주변 판이 크다는 말이지. 혼자 다 짊어지려 하면 지치고, 도와줄 사람과 배움을 곁에 두면 큰 판도 굴린다.':S.strength.includes('강')?'신강하다는 건 제 힘이 넘친다는 말이다. 넘치는 힘은 쓸 곳을 찾아 줘야 한다. 일거리든 사람이든 책임이든, 힘을 쏟을 데가 없으면 고집으로 새느니라.':'중화는 어느 쪽으로도 크게 기울지 않았다는 말이다. 무던하고 탈이 적은데, 대신 철(계절)의 기운을 맞추는 게 먼저니라.']);
   // ── 8장 병과 약
   const bad=[0,1,2,3,4].filter(e=>S.yong.role[e]==='기신'||S.yong.role[e]==='구신').sort((a,b)=>ep[b]-ep[a])[0];
@@ -1148,7 +1168,7 @@ function storyPages(S){
   const jh=S.johu[0],js=S.johuState[0];
   add('병과 약 · 조후',{sea,el:GAN_EL[jh],fx:['petal','ember','leaf','snow'][sea]},
    [`철도 봐야 한다. 『궁통보감』은 일간과 태어난 달을 짝지어 철에 맞는 약을 따로 적어 두었다.`,
-    `${GAN[dm]}일간이 ${JI[S.M.b]}월에 났으면 <b>${S.johu.map(s=>GAN[s]).join('·')}</b>부터 찾는다. 으뜸인 ${GAN[jh]}은 니 원국에 ${js==='투출'?'천간에 떠 있으니 철은 맞춰져 있느니라.':js==='암장'?'지지 속에 숨어 있다. 그 기운이 드러나는 운에서 힘이 붙는다.':'없다. 운에서 오기를 기다리고, 생활에서라도 그 기운을 채워 주거라.'}`]);
+    `${GAN[dm]}일간이 ${JI[S.M.b]}월에 났으면 <b>${S.johu.map(s=>GAN[s]).join('·')}</b>부터 찾는다. 으뜸인 ${GAN[jh]}${P_(GAN[jh],'은','는')} 니 원국에 ${js==='투출'?'천간에 떠 있으니 철은 맞춰져 있느니라.':js==='암장'?'지지 속에 숨어 있다. 그 기운이 드러나는 운에서 힘이 붙는다.':'없다. 운에서 오기를 기다리고, 생활에서라도 그 기운을 채워 주거라.'}`]);
   // ── 9장 신살
   const seen=new Set();const items=[];
   S.spec.forEach((a,i)=>a.forEach(n=>{if(!seen.has(n)&&SPEC_TXT[n]){seen.add(n);items.push([n,SPEC_TXT[n],i])}}));
@@ -1162,6 +1182,7 @@ function storyPages(S){
   add('재물',{sea,el:grpEl(S,2),fx:'coin',interact:'tap',hint:'눌러 봐라. 엽전이 떨어진다'},moneyStory(S,life));
   // ── 11장 인연
   add('인연',{sea,el:grpEl(S,male?2:3),fx:'petal'},loveStory(S));
+  {const y0=new Date().getFullYear();add('인연 · 연애운',{sea,el:grpEl(S,male?2:3),fx:'petal',interact:'tap',hint:'아무 데나 눌러 봐라'},['그럼 해마다 연애 기운이 어떻게 드나 보자. 배우자 별이 들어오는지, 도화가 피는지, 배우자 자리가 합을 하는지를 본다.',...[0,1,2].map(k=>loveYearText(S,loveYear(S,y0+k)))]);}
   add('인연',{sea,el:grpEl(S,1)},childStory(S));
   // ── 12장 일과 몸
   add('일',{sea,el:S.yong.el},jobStory(S));
@@ -1189,7 +1210,7 @@ function storyPages(S){
     `다 합쳐 보니 니 인생은 <b>${life.level[0]}</b> 난이도다. ${life.level[1]<=2?'큰 파도 없이 건너갈 판이다. 쉬운 판일수록 게을러지는 게 제일 큰 적이지.':life.level[1]===3?'쉽지는 않아도 공략법만 알면 깰 만한 판이다.':'솔직히 판이 빡세다. 그래도 어려운 판을 깬 놈이 레벨은 제일 많이 오르는 법이니라.'}`]);
   add('인생 그래프',{graph:'wealth',interact:'stamp',stamp:life.bowl.replace('큰 ','')},
    [`이건 재물운 그래프다. 니 돈 그릇은 <b>${life.bowl}</b>만 하다.`,
-    `평생 손에 쥐는 돈을 셈해 보면 대략 <b>${fmtEok(life.money)}</b>이니라. 직장인 평생 벌이를 10억쯤으로 놓고 재물운으로 배수를 매긴 할애비 셈법이니 곧이듣지는 말거라.`,
+    `평생 손에 쥐는 돈을 셈해 보면 대략 <b>${fmtEok(life.money)}</b>${P_(fmtEok(life.money),'이니라','니라')}. 직장인 평생 벌이를 10억쯤으로 놓고 재물운으로 배수를 매긴 할애비 셈법이니 곧이듣지는 말거라.`,
     `돈이 유독 잘 붙는 해로는 ${life.topYears.join('년, ')}년이 눈에 띈다.`]);
   // ── 15장 당부
   add('할애비의 당부',{sea,el:S.yong.el,house:true,fx:['petal','ember','leaf','snow'][sea]},
@@ -1211,7 +1232,7 @@ function moneyStory(S,life){const gc=S.grpCount,dm=S.dm;const o=['돈 얘기를 
   return o}
 function loveStory(S){const male=S.inp.gender==='M',gc=S.grpCount,dm=S.dm;const spG=male?2:3;const nm=male?'재성':'관성';
   const o=[`인연은 『연해자평』의 육친법으로 본다. ${male?'남자에게 아내는 내가 다스리는 기운, 재성이다. 그 가운데 정재가 바른 아내 자리지.':'여자에게 남편은 나를 다스리는 기운, 관성이다. 그 가운데 정관이 바른 남편 자리지.'}`];
-  const n=gc[spG];o.push(n===0?`니 원국엔 ${nm}이 드러나 있지 않다. 인연이 늦게 오거나, 운에서 들어올 때 갑자기 맺어지느니라.`:n>=3?`${nm}이 ${n}개로 많아 이성 인연은 잦은데, 마음이 한곳에 머물기 어렵다.`:`${nm}이 ${n}개 있으니 인연 자리는 갖춰져 있다.`);
+  const n=gc[spG];o.push(n===0?`니 원국엔 ${nm}${P_(nm,'이','가')} 드러나 있지 않다. 인연이 늦게 오거나, 운에서 들어올 때 갑자기 맺어지느니라.`:n>=3?`${nm}${P_(nm,'이','가')} ${n}개로 많아 이성 인연은 잦은데, 마음이 한곳에 머물기 어렵다.`:`${nm}${P_(nm,'이','가')} ${n}개 있으니 인연 자리는 갖춰져 있다.`);
   if(!male&&S.tgCount['정관']&&S.tgCount['편관'])o.push('정관과 편관이 섞여 있으니 서두르지 말고 사람을 오래 보거라.');
   if(male&&S.tgCount['정재']&&S.tgCount['편재'])o.push('정재와 편재가 함께 있어 마음 가는 데가 여럿이니 정리를 잘 해야 한다.');
   if(S.brRel[1].some(r=>r[0].startsWith('충')))o.push('배우자 자리가 충을 맞았다. 이별수라기보다 서로 떨어져 있는 시간이 필요한 인연이니, 각자 바쁜 집이 오히려 편하다.');
@@ -1220,14 +1241,14 @@ function loveStory(S){const male=S.inp.gender==='M',gc=S.grpCount,dm=S.dm;const 
   if(sl.length)o.push(`${nm} 운은 ${sl.slice(0,3).join(', ')} 대운에 드니 그 무렵을 눈여겨보거라.`);
   return o}
 function childStory(S){const male=S.inp.gender==='M',gc=S.grpCount;const g=male?3:1;const nm=male?'관성':'식상';
-  const o=[`자식은 ${male?'남자에겐 나를 다스리는 관성':'여자에겐 내가 낳는 식상'}으로 본다. 이것도 『연해자평』의 법이니라.`];
-  o.push(gc[g]===0?`원국에 ${nm}이 드러나지 않았으니 자식 인연이 늦거나, 낳더라도 서로 제 길을 가는 사이가 되기 쉽다.`:gc[g]>=3?`${nm}이 넉넉하니 자식 복이 있다. 대신 자식 걱정도 그만큼 따라오느니라.`:`${nm}이 적당히 있으니 자식과의 인연은 무난하다.`);
-  if(S.P[0])o.push(`말년과 자식 자리인 시주엔 ${S.stemTG[0]}과 ${S.branchTG[0]}이 앉았다. ${['비겁','식상'].includes(GROUP[tgGroup(S.branchTG[0])])?'늘그막에도 제 손으로 뭔가를 하고 있을 팔자다.':GROUP[tgGroup(S.branchTG[0])]==='재성'?'말년에 손에 쥐는 게 있는 팔자다.':GROUP[tgGroup(S.branchTG[0])]==='관성'?'말년까지 이름과 책임이 따라다닌다.':'말년엔 배우고 가르치며 조용히 지내는 팔자다.'}`);
+  const o=[`자식은 ${male?'남자에겐 나를 다스리는 관성':'여자에겐 내가 낳는 식상'}${P_(male?'남자에겐 나를 다스리는 관성':'여자에겐 내가 낳는 식상','으로','로')} 본다. 이것도 『연해자평』의 법이니라.`];
+  o.push(gc[g]===0?`원국에 ${nm}${P_(nm,'이','가')} 드러나지 않았으니 자식 인연이 늦거나, 낳더라도 서로 제 길을 가는 사이가 되기 쉽다.`:gc[g]>=3?`${nm}${P_(nm,'이','가')} 넉넉하니 자식 복이 있다. 대신 자식 걱정도 그만큼 따라오느니라.`:`${nm}${P_(nm,'이','가')} 적당히 있으니 자식과의 인연은 무난하다.`);
+  if(S.P[0])o.push(`말년과 자식 자리인 시주엔 ${S.stemTG[0]}${P_(S.stemTG[0],'과','와')} ${S.branchTG[0]}${P_(S.branchTG[0],'이','가')} 앉았다. ${['비겁','식상'].includes(GROUP[tgGroup(S.branchTG[0])])?'늘그막에도 제 손으로 뭔가를 하고 있을 팔자다.':GROUP[tgGroup(S.branchTG[0])]==='재성'?'말년에 손에 쥐는 게 있는 팔자다.':GROUP[tgGroup(S.branchTG[0])]==='관성'?'말년까지 이름과 책임이 따라다닌다.':'말년엔 배우고 가르치며 조용히 지내는 팔자다.'}`);
   else o.push('시간을 모르니 말년 자리는 비워 두자.');
   return o}
 function jobStory(S){const gk=S.gyeok==='건록격'||S.gyeok==='양인격'||S.gyeok==='월겁격'?0:tgGroup({정관격:'정관',칠살격:'편관',정인격:'정인',편인격:'편인',식신격:'식신',상관격:'상관',정재격:'정재',편재격:'편재'}[S.gyeok]);
   const o=['일 얘기다. 『자평진전』식으로 격을 먼저 보고, 용신으로 힘이 붙는 쪽을 본다.'];
-  o.push(gk===S.yong.group?`격으로 보나 용신으로 보나 <b>${JOB[gk]}</b>이 제일 잘 맞는다.`:`격으로 보면 <b>${JOB[gk]}</b>이 어울리고, 용신으로 보면 <b>${JOB[S.yong.group]}</b>에서 힘이 붙는다.`);
+  o.push(gk===S.yong.group?`격으로 보나 용신으로 보나 <b>${JOB[gk]}</b>${P_(JOB[gk],'이','가')} 제일 잘 맞는다.`:`격으로 보면 <b>${JOB[gk]}</b>${P_(JOB[gk],'이','가')} 어울리고, 용신으로 보면 <b>${JOB[S.yong.group]}</b>에서 힘이 붙는다.`);
   const ss=[...S.ssY,...S.ssD],sp=S.spec.flat();const x=[];
   if(ss.includes('역마살'))x.push('역마가 있으니 이동이 많거나 바다 건너와 닿는 일이면 더 좋다');
   if(sp.includes('현침살'))x.push('현침이 있어 정밀한 손기술이나 날카로운 분석이 통한다');
@@ -1241,6 +1262,141 @@ function healthStory(S){const c=S.elCount;const o=['몸 얘기는 옛 오행 배
   const sp=S.spec.flat();if(sp.includes('백호살')||sp.includes('양인살'))o.push('백호나 양인이 있으니 운전하고 운동할 때 다치는 일을 조심하거라.');
   if(S.extremeSeason)o.push([5,6,7].includes(S.M.b)?'한여름에 났으니 더위와 열을 식히는 데 신경 쓰거라.':'한겨울에 났으니 몸을 따뜻하게 하는 게 첫째니라.');
   o.push('이건 옛 이론일 뿐이니, 몸이 아프면 할애비 말 말고 병원부터 가거라.');return o}
+
+/* ================= 궁합 · 연애운 ================= */
+const TTI=['쥐','소','호랑이','토끼','용','뱀','말','양','원숭이','닭','개','돼지'];
+const WONJIN_SAY={'0,7':'서기양두각(鼠忌羊頭角), 쥐는 양의 뿔을 꺼린다','1,6':'우진마불경(牛嗔馬不耕), 소는 밭 갈지 않는 말에게 성낸다','2,9':'호증계취단(虎憎鷄嘴短), 호랑이는 닭의 짧은 부리를 미워한다',
+ '3,8':'토원후불평(兎怨猴不平), 토끼는 원숭이가 고르지 못하다고 원망한다','4,11':'용혐저면흑(龍嫌猪面黑), 용은 돼지의 검은 낯을 싫어한다','5,10':'사경견폐성(蛇驚犬吠聲), 뱀은 개 짖는 소리에 놀란다'};
+const HAP_NAME={'0,5':'중정지합(中正之合)','1,6':'인의지합(仁義之合)','2,7':'위제지합(威制之合)','3,8':'인수지합(仁壽之合)','4,9':'무정지합(無情之合)'};
+const PAIR_SP={'2,8':'해와 강이 서로 비추는 강휘상영(江暉相映)이라, 같이 있으면 둘 다 빛나는 그림이니라.','4,8':'큰 강을 둑이 받아 주니 넘치지 않고 제 길로 흐르는 그림이니라.',
+ '1,2':'풀꽃이 햇볕을 만났으니 꽃이 피는 그림이니라.','7,8':'맑은 강물에 보석을 씻는 도세주옥(淘洗珠玉)이라, 만날수록 맑아지는 그림이니라.','3,6':'등불이 쇠를 달구니 서로를 단련시키는 그림이니라.',
+ '0,3':'장작이 등불을 만났으니 오래 타는 불이 되는 그림이니라.','2,9':'해와 비가 만나 무지개가 서는 그림이니라.','0,6':'도끼가 나무를 다듬는 그림이라, 아프지만 쓸모를 만들어 주는 사이니라.','5,9':'논밭에 단비가 드는 그림이니라.','0,8':'강물이 큰 나무를 키우는 그림이니라.','1,9':'이슬이 풀잎을 적시는 그림이니라.','4,2':'산 위로 해가 뜨는 그림이니라.'};
+const MATE_TG={비견:'친구 같은 짝. 말이 통하고 대등한데, 둘 다 물러서지 않아 싸우면 길어진다.',겁재:'밀고 당기며 끌리는 짝. 지기 싫은 마음이 설렘이 되기도 하고 다툼이 되기도 한다.',
+ 식신:'챙겨 주고 싶은 짝. 같이 있으면 편하고 먹이고 싶어진다.',상관:'티격태격하는 짝. 잔소리가 늘지만 같이 있으면 심심할 틈이 없다.',
+ 편재:'설레고 끌리는 짝. 자유롭고 재밌는데, 붙잡아 두기는 어렵다.',정재:'아끼고 지키고 싶은 짝. 오래 갈수록 믿음이 쌓인다.',
+ 편관:'끌리면서도 버거운 짝. 긴장감이 있어 뜨겁지만 지치기도 한다.',정관:'믿음직하고 기대고 싶은 짝. 바르게 다잡아 주는 사람이다.',
+ 편인:'묘하게 신비로운 짝. 깊이 통하는 날과 멀게 느껴지는 날이 갈린다.',정인:'포근하게 품어 주는 짝. 기대면 받아 주는 사람이다.'};
+const HONGYEOM=[6,6,2,7,4,4,10,9,0,8];
+function dohwaOf(b){return [9,6,3,0][b%4]} // 申子辰→酉, 巳酉丑→午, 寅午戌→卯, 亥卯未→子
+function napEl(S){const n=NAPEUM[Math.floor(gjIdx(S.Y.s,S.Y.b)/2)];return '목화토금수'.indexOf(n.slice(-1))}
+function brRelNames(a,b){return branchRel(a,b,[a,b]).map(x=>x[0])}
+
+function loveYear(S,y){const i=mod(y-4,60),s=i%10,b=i%12,dm=S.dm,male=S.inp.gender==='M';const spG=male?2:3;const o=[];let v=0;
+  if(tgGroup(tenGod(dm,s))===spG||tgGroup(tenGodB(dm,b))===spG){v+=2;o.push(male?'아내 별(재성)이 드는 해':'남편 별(관성)이 드는 해')}
+  if(b===dohwaOf(S.Y.b)||b===dohwaOf(S.D.b)){v+=1.5;o.push('도화가 피는 해')}
+  if(b===HONGYEOM[dm]){v+=1;o.push('홍염이 비치는 해')}
+  const r=brRelNames(b,S.D.b);
+  if(r.includes('육합')||r.includes('반합')||r.includes('삼합')){v+=1;o.push('배우자 자리가 합을 하는 해')}
+  if(r.includes('충')){v+=.5;o.push('배우자 자리가 흔들리는 해라 만남도 헤어짐도 생기기 쉽다')}
+  if(r.includes('원진'))o.push('괜히 서운한 일이 잦은 해');
+  const star=Math.max(1,Math.min(5,Math.round(1+v)));return {y,s,b,v,star,notes:o}}
+function loveYearText(S,o){const st='★'.repeat(o.star)+'☆'.repeat(5-o.star);
+  return `<b>${o.y}년 ${gjK(o)}년</b> ${st} — ${o.notes.length?o.notes.join(', ')+'.':'연애 쪽으로는 조용한 해다. 새 인연보다 있는 사람을 챙기는 해니라.'}`}
+
+function gunghap(A,B){
+  const a=A.dm,b=B.dm,ea=GAN_EL[a],eb=GAN_EL[b];const P={};
+  // 1 일간
+  const sr=stemRel(a,b);const rab=mod(eb-ea,5);
+  P.stem=sr&&sr[0]==='합'?20:sr&&sr[0]==='충'?3:rab===0?11:(rab===1||rab===4)?15:6;
+  // 2 일지
+  const dr=brRelNames(A.D.b,B.D.b);
+  P.ji=dr.includes('육합')?20:dr.includes('삼합')||dr.includes('반합')?16:dr.includes('암합')?15:dr.includes('방합')?13:dr.includes('충')?3:dr.includes('원진')?4:dr.some(x=>['형','해','파','자형'].includes(x))?7:11;
+  // 3 띠
+  const yr=brRelNames(A.Y.b,B.Y.b);
+  P.tti=yr.includes('육합')||yr.includes('삼합')||yr.includes('반합')?15:yr.includes('충')||yr.includes('원진')?3:yr.some(x=>['형','해','파'].includes(x))?6:yr.includes('방합')?12:10;
+  // 4 오행 보완
+  const comp=(X,Y)=>{const tot=Y.elScore.reduce((p,q)=>p+q,0);return (Y.elScore[X.yong.el]+Y.elScore[X.yong.heeEl]*.6)/tot};
+  const ca=comp(A,B),cb=comp(B,A);P.el=Math.round(Math.min(15,ca*38))+Math.round(Math.min(15,cb*38));
+  // 5 서로를 보는 눈
+  const tAB=tenGod(a,b),tBA=tenGod(b,a);
+  const mv=t=>({정재:15,정관:15,편재:11,편관:10,정인:12,식신:12,비견:9,겁재:7,상관:6,편인:7})[t];
+  P.mate=Math.round((mv(tAB)+mv(tBA))/2);
+  const total=Math.max(30,Math.min(99,P.stem+P.ji+P.tti+P.el+P.mate));
+  const grade=total>=88?'천생연분':total>=76?'잘 맞는 인연':total>=64?'맞춰 가면 좋은 인연':total>=52?'고비를 넘어야 하는 인연':'서로 많이 배워야 하는 인연';
+  return {P,total,grade,sr,dr,yr,tAB,tBA,ca,cb}}
+
+function gunghapPages(A,B){
+  const G=gunghap(A,B);const pages=[];const na=nm2(A),nb=nm2(B);const a=A.dm,b=B.dm;
+  const sea=SEASON_OF(A.M.b);const add=(chap,scene,paras)=>pages.push({chap,scene,paras});
+  add('궁합 · 둘이 왔구나',{sea,el:GAN_EL[a],house:true,fx:'petal',interact:'tap',hint:'아무 데나 눌러 봐라'},
+   [`허허, ${jo(na,'이랑','랑')} ${nb}, 둘이 같이 왔구나.`,`${jo(na,'은','는')} ${A.solar.y}년생 ${gjK(A.D)}일주, ${jo(nb,'은','는')} ${B.solar.y}년생 ${gjK(B.D)}일주다. 두 사람 팔자를 나란히 펴 놓고 하나씩 맞춰 보자.`,
+    '옛 어른들은 궁합을 겉궁합과 속궁합으로 나눠 봤다. 띠와 납음으로 보는 게 겉궁합이고, 일간과 일지, 오행으로 보는 게 속궁합이니라.']);
+  // 띠
+  const ya=A.Y.b,yb=B.Y.b;const key=ya<yb?ya+','+yb:yb+','+ya;
+  let tt=`${jo(na,'은','는')} ${TTI[ya]}띠, ${jo(nb,'은','는')} ${TTI[yb]}띠다. `;
+  if(G.yr.includes('육합'))tt+='띠끼리 육합이라 동네 어른들이 보면 손뼉 칠 궁합이다.';
+  else if(G.yr.includes('삼합')||G.yr.includes('반합'))tt+='띠끼리 삼합 기운으로 묶이니 같은 편이 되는 사이다.';
+  else if(G.yr.includes('충'))tt+='띠끼리 충이라 옛날 같으면 어른들이 한 번쯤 말렸을 게다. 대신 부딪히는 만큼 서로를 단단하게 만든다.';
+  else if(G.yr.includes('원진'))tt+=`띠끼리 원진이다. 옛말에 「${WONJIN_SAY[key]}」고 했지. 이유 없이 미운 날이 있는 사이니라.`;
+  else if(G.yr.includes('방합'))tt+='같은 계절 띠라 생활 리듬이 비슷하다.';
+  else tt+='띠끼리는 크게 얽히는 게 없으니 무난하다.';
+  add('겉궁합 · 띠',{sea,el:JI_EL[ya],big:TTI[ya]+'·'+TTI[yb],bigMode:'outline'},[tt,'다만 띠 궁합은 겉만 보는 거다. 진짜는 속에 있으니 너무 마음 쓰지 마라.']);
+  // 납음
+  const pa=napEl(A),pb=napEl(B);const rn=mod(pb-pa,5);
+  add('겉궁합 · 납음',{sea,el:pa},
+   [`『삼명통회』에 나오는 납음으로 보면 ${jo(na,'은','는')} ${napeum(A.Y.s,A.Y.b)}, ${jo(nb,'은','는')} ${napeum(B.Y.s,B.Y.b)}${P_(napeum(B.Y.s,B.Y.b),'이다','다')}.`,
+    rn===0?`둘 다 ${jo(ELK[pa],'이라','라')} 성정이 비슷하다. 편하지만 서로 채워 주는 맛은 덜하다.`:rn===1?`${na}의 ${jo(ELK[pa],'이','가')} ${nb}의 ${jo(ELK[pb],'을','를')} 낳아 주니 ${jo(na,'이','가')} 베푸는 사이다.`:rn===4?`${nb}의 ${jo(ELK[pb],'이','가')} ${na}의 ${jo(ELK[pa],'을','를')} 낳아 주니 ${jo(nb,'이','가')} 베푸는 사이다.`:rn===2?`${na}의 ${jo(ELK[pa],'이','가')} ${nb}의 ${jo(ELK[pb],'을','를')} 이기는 상극이라, ${jo(na,'이','가')} 주도권을 쥐기 쉽다.`:`${nb}의 ${jo(ELK[pb],'이','가')} ${na}의 ${jo(ELK[pa],'을','를')} 이기는 상극이라, ${jo(nb,'이','가')} 주도권을 쥐기 쉽다.`]);
+  // 일간 물상
+  const pk=a<b?a+','+b:b+','+a;const rab=mod(GAN_EL[b]-GAN_EL[a],5);
+  let ms=rab===0?`${jo(MS_DAY[a],'과','와')} ${jo(MS_DAY[b],'이','가')} 나란히 선 그림이다.`:rab===1?`${jo(MS_DAY[a],'이','가')} ${jo(MS_DAY[b],'을','를')} 길러 주는 그림이다.`:rab===4?`${jo(MS_DAY[b],'이','가')} ${jo(MS_DAY[a],'을','를')} 길러 주는 그림이다.`:rab===2?`${jo(MS_DAY[a],'이','가')} ${jo(MS_DAY[b],'을','를')} 다듬는 그림이다.`:`${jo(MS_DAY[b],'이','가')} ${jo(MS_DAY[a],'을','를')} 다듬는 그림이다.`;
+  add('속궁합 · 두 사람의 본바탕',{sea,el:GAN_EL[b],big:GAN[a]+GAN[b],bigMode:'stroke'},
+   [`이제 속을 보자. ${jo(na,'은','는')} <b>${GAN[a]}${GANK[a]}${ELK[GAN_EL[a]]}</b>, ${jo(MS_DAY[a],'이고','고')}, ${jo(nb,'은','는')} <b>${GAN[b]}${GANK[b]}${ELK[GAN_EL[b]]}</b>, ${jo(MS_DAY[b],'이다','다')}.`,ms+(PAIR_SP[pk]?' '+PAIR_SP[pk]:'')]);
+  let st;if(G.sr&&G.sr[0]==='합')st=`게다가 두 일간이 천간합을 한다. ${HAP_NAME[pk]||''}${P_(HAP_NAME[pk]||'','이라','라')} 해서 옛 책에서 부부 인연으로 가장 반겼던 짝이니라. 처음 봤을 때 묘하게 끌렸을 게다.`;
+  else if(G.sr&&G.sr[0]==='충')st='두 일간이 서로 부딪히는 천간충이다. 생각하는 방향이 정반대라 처음엔 신기하고, 나중엔 답답하다. 그 다름을 재미로 여기면 오래 간다.';
+  else st=rab===0?'같은 오행끼리라 말이 잘 통하고 취향도 비슷하다. 대신 둘 다 물러서지 않으니 싸우면 길어진다.':(rab===1||rab===4)?'한쪽이 다른 쪽을 낳아 주는 상생이라, 주고받는 흐름이 자연스럽다.':'한쪽이 다른 쪽을 누르는 상극이라 긴장이 있다. 누르는 쪽이 힘 조절만 해 주면 오히려 단단한 짝이 된다.';
+  add('속궁합 · 두 사람의 본바탕',{sea,el:GAN_EL[a],interact:'tap',hint:'아무 데나 눌러 봐라'},[st]);
+  // 서로를 보는 눈
+  add('서로를 보는 눈',{sea,el:GAN_EL[b],big:G.tAB,bigMode:'outline'},
+   [`${na} 쪽에서 ${jo(nb,'을','를')} 보면 <b>${G.tAB}</b>${P_(G.tAB,'이다','다')}.`,MATE_TG[G.tAB]]);
+  add('서로를 보는 눈',{sea,el:GAN_EL[a],big:G.tBA,bigMode:'outline'},
+   [`거꾸로 ${nb} 쪽에서 ${jo(na,'을','를')} 보면 <b>${G.tBA}</b>${P_(G.tBA,'이다','다')}.`,MATE_TG[G.tBA],
+    (A.inp.gender!==B.inp.gender)?mateNote(A,B,G):'']);
+  // 일지
+  const dr=G.dr;let dj=`배우자 자리인 일지를 맞대 보면 ${jo(na,'은','는')} ${JI[A.D.b]}, ${jo(nb,'은','는')} ${JI[B.D.b]}다. `;
+  if(dr.includes('육합'))dj+='일지끼리 육합이라 살을 맞대고 살기 좋은 궁합이다. 같이 있으면 편하다는 소리가 절로 나온다.';
+  else if(dr.includes('삼합')||dr.includes('반합'))dj+='일지끼리 삼합 기운으로 묶이니 같은 목표를 보고 가는 사이다.';
+  else if(dr.includes('암합'))dj+='일지끼리 암합이라 남들은 모르게 속으로 통하는 사이다.';
+  else if(dr.includes('충'))dj+='일지끼리 충이다. 집 안에서 부딪히기 쉽고, 생활 방식이 다르다. 각자 공간을 하나씩 갖고 있으면 훨씬 낫다.';
+  else if(dr.includes('원진'))dj+='일지끼리 원진이라 괜히 서운하고 미운 날이 있다. 그런 날엔 말을 아끼거라.';
+  else if(dr.some(x=>['형','해','파','자형'].includes(x)))dj+='일지끼리 형·해·파가 걸려 사소한 말에 상처받기 쉽다.';
+  else if(dr.includes('방합'))dj+='같은 계절 기운이라 생활 리듬이 잘 맞는다.';
+  else dj+='크게 얽히는 게 없으니 무난하다. 정은 쌓아 가기 나름이다.';
+  add('배우자 자리',{sea,el:JI_EL[B.D.b],big:JI[A.D.b]+JI[B.D.b],bigMode:'stroke'},[dj]);
+  // 오행 보완
+  const la=A.yong.el,lb=B.yong.el;
+  add('서로 채워 주는 것',{sea,el:la},
+   [`${na}에게 가장 반가운 기운은 ${ELK[la]}(${ELH[la]})${jo(ELK[la],'이다','다').slice(1)}. ${nb} 팔자엔 그게 ${Math.round(B.elScore[la]/B.elScore.reduce((p,q)=>p+q,0)*100)}% 들어 있다.`,
+    `${nb}에게 가장 반가운 기운은 ${ELK[lb]}(${ELH[lb]})${jo(ELK[lb],'이다','다').slice(1)}. ${na} 팔자엔 그게 ${Math.round(A.elScore[lb]/A.elScore.reduce((p,q)=>p+q,0)*100)}% 들어 있다.`,
+    G.ca>.25&&G.cb>.25?'서로가 서로의 약이 되는 사이니라. 이런 짝은 흔치 않다.':G.ca>.25?`${jo(nb,'이','가')} ${na}에게 약이 되는 쪽이 더 크다. ${jo(na,'이','가')} 고마움을 표현해 주거라.`:G.cb>.25?`${jo(na,'이','가')} ${nb}에게 약이 되는 쪽이 더 크다. ${jo(nb,'이','가')} 고마움을 표현해 주거라.`:'서로 채워 주는 기운은 적은 편이다. 부족한 건 둘이 같이 생활 속에서 채워 가면 된다.']);
+  // 싸움의 씨앗
+  const seeds=[];if(G.sr&&G.sr[0]==='충')seeds.push('생각의 방향');if(dr.includes('충')||dr.includes('원진'))seeds.push('집안 생활 습관');if(G.yr.includes('충')||G.yr.includes('원진'))seeds.push('집안 어른들 문제');
+  if(['상관','겁재','편관'].includes(G.tAB)||['상관','겁재','편관'].includes(G.tBA))seeds.push('말투와 주도권');
+  if(A.strength.includes('강')&&B.strength.includes('강'))seeds.push('둘 다 센 고집');
+  add('싸움의 씨앗',{sea,el:1,fx:'ember'},
+   [seeds.length?`둘이 싸운다면 씨앗은 <b>${seeds.join(', ')}</b> 쪽이다.`:'눈에 띄는 싸움 씨앗은 없다. 그래도 사람 사는 일이라 서운한 날은 온다.',
+    '싸울 땐 이것만 지키거라. 그날 일은 그날 풀고, 지난 얘기는 꺼내지 마라. 그리고 이긴 사람이 먼저 밥 사거라.']);
+  // 연애운 타이밍
+  const y0=new Date().getFullYear();
+  add('함께 보는 연애운',{sea,el:GAN_EL[a],fx:'petal'},
+   [`올해부터 세 해를 둘이 같이 짚어 보자.`,`<b>${na}</b>`,...[0,1,2].map(k=>loveYearText(A,loveYear(A,y0+k)))]);
+  add('함께 보는 연애운',{sea,el:GAN_EL[b],fx:'petal'},
+   [`<b>${nb}</b>`,...[0,1,2].map(k=>loveYearText(B,loveYear(B,y0+k))),bothGoodYear(A,B,y0)]);
+  // 점수
+  add('궁합 점수',{sea,el:GAN_EL[a],interact:'stamp',stamp:G.total>=76?'天生':G.total>=64?'因緣':'努力',hint:'도장을 눌러 봐라'},
+   [`다 합쳐 보니 두 사람 궁합은 <b>${G.total}점</b>, <b>${G.grade}</b>${P_(G.grade,'이다','다')}.`,
+    `일간 ${G.P.stem}/20 · 배우자 자리 ${G.P.ji}/20 · 띠 ${G.P.tti}/15 · 오행 보완 ${G.P.el}/30 · 서로 보는 눈 ${G.P.mate}/15`,
+    '점수는 할애비가 옛 법을 숫자로 바꿔 본 거라 재미로만 보거라. 궁합이 나쁘다고 못 사는 거 아니고, 좋다고 저절로 잘 사는 것도 아니다.']);
+  add('할애비의 당부',{sea,el:GAN_EL[b],house:true,fx:'petal',interact:'stamp',stamp:'百年',hint:'도장 찍고 마무리하자'},
+   [G.total>=76?'좋은 궁합일수록 방심하기 쉽다. 잘 맞는다고 말 안 해도 알겠지 하지 말고, 고맙다는 말을 아끼지 마라.':G.total>=60?'맞춰 가면 좋은 궁합이다. 다른 점을 틀린 점으로 보지만 않으면 된다.':'쉬운 궁합은 아니다. 그래도 궁합보다 무서운 게 서로를 대하는 태도니라. 하나씩 맞춰 가거라.',
+    `${pname(A)}, ${pname(B)}, 할애비는 둘 다 응원하마.`]);
+  pages.forEach((p,i)=>p.n=i);return pages}
+function nm2(S){const n=(S.inp.name||'').trim();if(!n)return S.inp.gender==='M'?'총각':'아가씨';const g=n.length>=3?n.slice(-2):n;const c=g.charCodeAt(g.length-1);return g+((c>=0xAC00&&c<=0xD7A3&&(c-0xAC00)%28)?'이':'')}
+function mateNote(A,B,G){const m=A.inp.gender==='M'?A:B,f=m===A?B:A;const tm=tenGod(m.dm,f.dm),tf=tenGod(f.dm,m.dm);
+  const good=['정재','편재'].includes(tm)&&['정관','편관'].includes(tf);
+  return good?'『연해자평』의 육친법으로 보면 남자에게 여자가 재성, 여자에게 남자가 관성으로 서로의 배우자 별 자리에 딱 맞게 앉았다. 옛 책이 말하는 정배(正配)니라.':
+    ['정재','편재'].includes(tm)?'남자 쪽에서 보면 여자가 아내 별(재성) 자리에 앉아 있으니 인연의 끈이 분명하다.':['정관','편관'].includes(tf)?'여자 쪽에서 보면 남자가 남편 별(관성) 자리에 앉아 있으니 인연의 끈이 분명하다.':'옛 육친법의 배우자 별 자리와는 비켜 있다. 그만큼 틀에 박히지 않은, 친구 같은 부부가 되기 쉽다.'}
+function bothGoodYear(A,B,y0){let best=null;for(let k=0;k<6;k++){const a=loveYear(A,y0+k),b=loveYear(B,y0+k);const v=a.v+b.v;if(!best||v>best.v)best={y:y0+k,v}}
+  return `여섯 해 안에서 둘 다 연애 기운이 가장 짙은 해는 <b>${best.y}년</b>이다. 큰 약속은 그 해를 눈여겨보거라.`}
 
 /* ================= 화면 ================= */
 if(typeof document!=='undefined'){
@@ -1318,7 +1474,7 @@ function drawGlance(S){const dk=deukCheck(S);const pct=Math.round(S.ratio*100);
   order.forEach(e=>h+=`<div class="hbar"><span>${ELH[e]} ${ELK[e]}</span><div class="tr"><i style="width:${ep[e]}%;background:var(--${ELC[e]});${e===3?'box-shadow:inset 0 0 0 1px #2a2420':''}"></i></div><span>${Math.round(ep[e])}%</span></div>`);
   h+=`<p style="font-size:14px;margin:6px 0">가장 센 기운은 <b>${ELH[order[0]]}(${ELK[order[0]]})</b>, 십성으로는 <b>${GROUP[gorder[0]]}</b>(${Math.round(gp[gorder[0]])}%)이 판을 쥐고 있다. 가장 약한 건 ${ELH[order[4]]}(${ELK[order[4]]}).</p>`;
   h+=`<div class="glk">용신 — 억부 기준</div><div class="roles">${['용신','희신','한신','구신','기신'].map(r=>{const e=+Object.keys(S.yong.role).find(k=>S.yong.role[k]===r);return `<div>${r}<b>${ELH[e]}</b>${ELK[e]}</div>`}).join('')}</div>`;
-  h+=`<p style="font-size:14px;margin:8px 0 0">조후(『궁통보감』): ${GAN[S.dm]}일간 ${JI[S.M.b]}월생은 <b>${S.johu.map(s=>GAN[s]).join('·')}</b> — 으뜸 ${GAN[S.johu[0]]}은 원국에 ${S.johuState[0]==='투출'?'천간에 떠 있음':S.johuState[0]==='암장'?'지장간에 숨어 있음':'없음'}</p>`;
+  h+=`<p style="font-size:14px;margin:8px 0 0">조후(『궁통보감』): ${GAN[S.dm]}일간 ${JI[S.M.b]}월생은 <b>${S.johu.map(s=>GAN[s]).join('·')}</b> — 으뜸 ${GAN[S.johu[0]]}${P_(GAN[S.johu[0]],'은','는')} 원국에 ${S.johuState[0]==='투출'?'천간에 떠 있음':S.johuState[0]==='암장'?'지장간에 숨어 있음':'없음'}</p>`;
   $('glance').innerHTML=h}
 function drawToday(){const n=new Date();const kst=new Date(n.getTime()+9*36e5);
   const T=compute({gender:'M',cal:'solar',y:kst.getUTCFullYear(),m:kst.getUTCMonth()+1,d:kst.getUTCDate(),h:kst.getUTCHours(),mi:kst.getUTCMinutes(),corr:'127.5',ja:'yaja'});
@@ -1509,7 +1665,7 @@ function typePage(page){const box=stEl('stText');box.innerHTML='';box.scrollTop=
     if(!T.cur){T.cur=document.createElement(sg.b?'b':'span');P.p.appendChild(T.cur)}
     T.cur.textContent=sg.txt.slice(0,++T.ci);if(T.ci>=sg.txt.length){T.si++;T.ci=0;T.cur=null}
     box.scrollTop=box.scrollHeight;const ch=sg.txt[T.ci-1]||'';T.t=setTimeout(step,/[.!?]/.test(ch)?180:/[,]/.test(ch)?90:22)};
-  const finish=()=>{T.done=true;clearTimeout(T.t);box.innerHTML=page.paras.map(h=>`<p>${h}</p>`).join('');if(page.grid)showGrid(page.grid);if(page.form){const F=stEl('stForm');F.classList.remove('hidden');requestAnimationFrame(()=>F.classList.add('on'))}stEl('stNext').classList.add('ready')};
+  const finish=()=>{T.done=true;clearTimeout(T.t);box.innerHTML=page.paras.map(h=>`<p>${h}</p>`).join('');if(page.grid)showGrid(page.grid);if(page.form){const F=stEl(page.form==='gh'?'stFormGH':'stForm');F.classList.remove('hidden');requestAnimationFrame(()=>F.classList.add('on'))}stEl('stNext').classList.add('ready')};
   T.finish=finish;stEl('stNext').classList.remove('ready');step()}
 function showGrid(gr){const S=ST.S,grid=stEl('stGrid');const hl=new Set((gr.hl||[]).map(x=>x.join(',')));
   let h='';[0,1].forEach(r=>{[0,1,2,3].forEach(c=>{const p=S.P[c];const ch=p?(r?JI[p.b]:GAN[p.s]):'?';const on=hl.has(r+','+c);const e=p?(r?JI_EL[p.b]:GAN_EL[p.s]):null;
@@ -1529,14 +1685,14 @@ function showPage(i){const pg=ST.pages[i];if(!pg)return;ST.i=i;const sc=pg.scene
   const fx=stEl('stFx');fitCanvas(fx);setupCover(sc.interact==='brush');
   const hint=stEl('stHint');hint.textContent=sc.hint||'';hint.classList.toggle('on',!!sc.hint&&!!sc.interact);
   stEl('story').classList.toggle('intro',!!pg.form);if(pg.form)ST.lastKey='';
-  const F=stEl('stForm');F.classList.add('hidden');F.classList.remove('on');stEl('stText').style.flex=pg.form?'0 0 auto':'';
+  ['stForm','stFormGH'].forEach(id=>{const F=stEl(id);F.classList.add('hidden');F.classList.remove('on')});stEl('stText').style.flex=pg.form?'0 0 auto':'';
   setBig(pg);setGraph(pg);typePage(pg);startFx();
   stEl('stChart').style.display=pg.form?'none':'';
-  stEl('stPrev').disabled=i===0;stEl('stNext').textContent=pg.form?'사주 펼쳐 보기':i===ST.pages.length-1?'만세력 표 보기':'다음';stEl('stPrev').style.visibility=pg.form?'hidden':'';}
-function openStory(S){ST.S=S;ST.pages=storyPages(S);ST.lastKey='';const o=stEl('story');o.classList.remove('hidden');document.body.style.overflow='hidden';
+  stEl('stPrev').disabled=i===0;stEl('stNext').textContent=pg.form==='gh'?'궁합 펼쳐 보기':pg.form?'사주 펼쳐 보기':i===ST.pages.length-1?(ST.mode==='gh'?'처음으로':'만세력 표 보기'):'다음';stEl('stPrev').style.visibility=pg.form?'hidden':'';}
+function openStory(S){ST.mode='solo';ST.S=S;ST.pages=storyPages(S);ST.lastKey='';const o=stEl('story');o.classList.remove('hidden');document.body.style.overflow='hidden';
   requestAnimationFrame(()=>showPage(0))}
 function closeStory(){stEl('story').classList.add('hidden');document.body.style.overflow='';if(ST.typing)ST.typing.done=true}
-function nextPage(){const T=ST.typing;if(T&&!T.done){T.finish();return}if(ST.pages[ST.i]&&ST.pages[ST.i].form){submitIntro();return}if(ST.i>=ST.pages.length-1){closeStory();return}showPage(ST.i+1)}
+function nextPage(){const T=ST.typing;if(T&&!T.done){T.finish();return}if(ST.pages[ST.i]&&ST.pages[ST.i].form){ST.pages[ST.i].form==='gh'?submitGH():submitIntro();return}if(ST.mode==='gh'&&ST.i>=ST.pages.length-1){openIntro();return}if(ST.i>=ST.pages.length-1){closeStory();return}showPage(ST.i+1)}
 function prevPage(){if(ST.i>0)showPage(ST.i-1)}
 function sceneTap(e){const cv=stEl('stFx');const r=cv.getBoundingClientRect();const x=(e.clientX-r.left)/r.width*cv.width,y=(e.clientY-r.top)/r.height*cv.height;
   if(ST.interact==='brush')return;stEl('stHint').classList.remove('on');
@@ -1561,7 +1717,7 @@ function submitIntro(){const i=introRead();const E=stEl('i-err');E.textContent='
 function introPage(){const m=new Date().getMonth()+1;const b=m%12;const sea=SEASON_OF(b);
   return {chap:'할배 만세력',form:true,scene:{sea,el:[0,1,3,4][sea],house:true,fx:['petal','ember','leaf','snow'][sea]},
     paras:['허허, 왔구나. 이 할애비가 니 사주 좀 봐 주마.','<b>언제, 몇 시에</b> 태어났는지 적어 보거라. 시를 모르면 「시간 모름」에 체크하면 된다. 다 적었으면 아래 단추를 누르거라.']}}
-function openIntro(){ST.S=null;ST.pages=[introPage()];ST.lastKey='';const o=stEl('story');o.classList.remove('hidden');document.body.style.overflow='hidden';
+function openIntro(){ST.mode='solo';ST.S=null;ST.pages=[introPage()];ST.lastKey='';const o=stEl('story');o.classList.remove('hidden');document.body.style.overflow='hidden';
   const sv=loadSaved();stEl('i-saved').innerHTML=sv.length?sv.slice(0,6).map((x,k)=>`<span data-k="${k}">${esc(x.name||'이름 없음')} · ${x.y}.${x.m}.${x.d}</span>`).join(''):'';
   stEl('i-saved').querySelectorAll('span').forEach(el=>el.onclick=()=>{introFill(loadSaved()[+el.dataset.k]);submitIntro()});
   requestAnimationFrame(()=>showPage(0))}
@@ -1571,6 +1727,32 @@ function initIntro(){stEl('i-corr').innerHTML=document.getElementById('f-corr').
   ['i-y','i-m','i-d','i-h','i-mi'].forEach(id=>stEl(id).addEventListener('keydown',e=>{if(e.key==='Enter')submitIntro()}));
   stEl('stForm').addEventListener('pointerdown',e=>e.stopPropagation());
   const hb=document.createElement('button');hb.className='btn sub wide';hb.style.marginTop='8px';hb.textContent='할배한테 이야기로 입력하기';hb.onclick=openIntro;document.getElementById('go').parentNode.after(hb)}
+
+const GS={ga:{gender:'M',cal:'solar'},gb:{gender:'F',cal:'solar'}};
+function gseg(p){['gender','cal'].forEach(k=>{const box=stEl(p+'-'+k);box.querySelectorAll('button').forEach(b=>b.onclick=()=>{box.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));GS[p][k]=b.dataset.v;if(k==='cal')stEl(p+'-leapWrap').classList.toggle('hidden',GS[p].cal!=='lunar')})});
+  stEl(p+'-unk').onchange=()=>{stEl(p+'-h').disabled=stEl(p+'-mi').disabled=stEl(p+'-unk').checked}}
+function gfill(p,i){if(!i)return;stEl(p+'-name').value=i.name||'';['gender','cal'].forEach(k=>{const v=i[k]||(k==='gender'?'M':'solar');GS[p][k]=v;stEl(p+'-'+k).querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.v===v))});
+  stEl(p+'-leapWrap').classList.toggle('hidden',GS[p].cal!=='lunar');stEl(p+'-leap').checked=!!i.leap;['y','m','d'].forEach(k=>stEl(p+'-'+k).value=i[k]||'');
+  stEl(p+'-unk').checked=!!i.unk;stEl(p+'-h').value=i.unk?'':(i.h??'');stEl(p+'-mi').value=i.unk?'':(i.mi??'');stEl(p+'-h').disabled=stEl(p+'-mi').disabled=!!i.unk}
+function gread(p){return {name:stEl(p+'-name').value.trim(),gender:GS[p].gender,cal:GS[p].cal,leap:stEl(p+'-leap').checked,y:stEl(p+'-y').value,m:stEl(p+'-m').value,d:stEl(p+'-d').value,
+  h:stEl(p+'-h').value||0,mi:stEl(p+'-mi').value||0,unk:stEl(p+'-unk').checked,corr:stEl('i-corr').value||'127.5',ja:stEl('i-ja').value||'yaja'}}
+function ghIntroPage(){const m=new Date().getMonth()+1;const sea=SEASON_OF(m%12);
+  return {chap:'궁합 보기',form:'gh',scene:{sea,el:1,house:true,fx:'petal'},paras:['허허, 둘이 왔으면 궁합을 봐야지.','두 사람 생년월일시를 차례로 적어 보거라. 겉궁합인 띠부터 속궁합인 일간·일지·오행까지 다 맞춰 보마.']}}
+function openGH(pre){ST.mode='gh-form';ST.S=null;ST.pages=[ghIntroPage()];ST.lastKey='';stEl('story').classList.remove('hidden');document.body.style.overflow='hidden';
+  if(pre)gfill('ga',pre);requestAnimationFrame(()=>showPage(0))}
+function submitGH(){const E=stEl('gh-err');E.textContent='';const ia=gread('ga'),ib=gread('gb');
+  for(const [i,who] of [[ia,'첫 번째 사람'],[ib,'두 번째 사람']]){if(!i.y||!i.m||!i.d){E.textContent=`${who} 생년월일을 적어 주거라.`;return}
+    if(!i.unk&&stEl((i===ia?'ga':'gb')+'-h').value===''){E.textContent=`${who}의 태어난 시를 적거나 「시간 모름」에 체크하거라.`;return}}
+  let A,B;try{A=compute(ia)}catch(e){E.textContent='첫 번째 사람: '+(e.message||e);return}try{B=compute(ib)}catch(e){E.textContent='두 번째 사람: '+(e.message||e);return}
+  startGH(A,B)}
+function startGH(A,B){fillForm(A.inp);run(A.inp,false);
+  const p=new URLSearchParams();p.set('mode','gh');[['a',A.inp],['b',B.inp]].forEach(([k,i])=>Object.entries(i).forEach(([f,v])=>p.set(k+'_'+f,typeof v==='boolean'?(v?1:0):v)));history.replaceState(null,'','#'+p.toString());
+  ST.mode='gh';ST.S=A;ST.pages=gunghapPages(A,B);ST.lastKey='';stEl('story').classList.remove('hidden');document.body.style.overflow='hidden';showPage(0)}
+function decodeGH(){const p=new URLSearchParams(location.hash.slice(1));if(p.get('mode')!=='gh')return null;
+  const g=k=>({name:p.get(k+'_name')||'',gender:p.get(k+'_gender')||'M',cal:p.get(k+'_cal')||'solar',leap:p.get(k+'_leap')==='1',y:p.get(k+'_y'),m:p.get(k+'_m'),d:p.get(k+'_d'),h:p.get(k+'_h')||0,mi:p.get(k+'_mi')||0,unk:p.get(k+'_unk')==='1',corr:p.get(k+'_corr')||'127.5',ja:p.get(k+'_ja')||'yaja'});
+  return [g('a'),g('b')]}
+function initGH(){gseg('ga');gseg('gb');stEl('toGH').onclick=()=>openGH(introRead().y?introRead():null);stEl('toSolo').onclick=openIntro;stEl('stFormGH').addEventListener('pointerdown',e=>e.stopPropagation());
+  const gb=document.createElement('button');gb.className='btn sub';gb.id='bGH';gb.textContent='궁합 보기';gb.onclick=()=>openGH(CUR?CUR.inp:null);document.getElementById('bPrompt').after(gb)}
 function initStory(){
   stEl('stNext').onclick=nextPage;stEl('stPrev').onclick=prevPage;stEl('stX').onclick=closeStory;
   stEl('stText').onclick=()=>{const T=ST.typing;if(T&&!T.done)T.finish()};
@@ -1583,8 +1765,8 @@ function initStory(){
 }
 
 initStory();window.__story={ST,showPage};
-initIntro();
-drawSaved();try{drawToday()}catch(e){}const fromHash=decodeHash();if(fromHash){fillForm(fromHash);introFill(fromHash);run(fromHash,false);if(CUR)openStory(CUR);else openIntro()}else openIntro()
+initIntro();initGH();
+drawSaved();try{drawToday()}catch(e){}const ghH=decodeGH();if(ghH){try{const A=compute(ghH[0]),B=compute(ghH[1]);gfill('ga',ghH[0]);gfill('gb',ghH[1]);startGH(A,B)}catch(e){openIntro()}}else{const fromHash=decodeHash();if(fromHash){fillForm(fromHash);introFill(fromHash);run(fromHash,false);if(CUR)openStory(CUR);else openIntro()}else openIntro()}
 }
 </script>
 </body>
