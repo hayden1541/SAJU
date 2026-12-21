@@ -198,6 +198,28 @@ footer b{color:var(--ink)}
 #stPrev:disabled{opacity:.35}
 #stNext{flex:1;background:#8c7442;color:#1c1613;font-weight:700;transition:background .3s}
 #stNext.ready{background:#c9a050}
+
+.st-chartbtn{font-size:12px!important;border:1px solid rgba(201,160,80,.5)!important;border-radius:999px;padding:2px 9px!important;color:#e0c483!important}
+.st-form{flex:0 0 auto;overflow-y:auto;max-height:100%;opacity:0;transform:translateY(8px);transition:all .45s;padding-bottom:6px}
+.st-form.on{opacity:1;transform:none}
+.st-form input[type=text],.st-form input[type=number],.st-form select{font-family:inherit;font-size:16px;background:#221b17;color:#f0e6d2;border:1px solid #4a3d33;border-radius:9px;padding:10px 10px;width:100%;min-width:0}
+.st-form input::placeholder{color:#857766}
+.i-row{display:flex;gap:6px;align-items:center;margin-top:7px}
+.i-row input[type=number]{flex:1 1 0}
+.i-row input.w4{flex:1.4 1 0}
+.i-seg{display:inline-flex;border:1px solid #4a3d33;border-radius:9px;overflow:hidden}
+.i-seg button{font-family:inherit;font-size:15px;border:0;background:#221b17;color:#a99a83;padding:8px 14px;cursor:pointer}
+.i-seg button.on{background:#c9a050;color:#1c1613;font-weight:700}
+.i-chk{display:inline-flex;align-items:center;gap:5px;font-size:14px;color:#cdbf9f;white-space:nowrap}
+.i-opt summary{font-size:12.5px;color:#9b8c74;margin-top:8px;cursor:pointer}
+.i-saved{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.i-saved span{font-size:13px;border:1px solid #4a3d33;border-radius:999px;padding:4px 10px;color:#d8c9a8;cursor:pointer}
+.i-err{color:#f08a7a;font-size:14px;margin-top:6px;min-height:1em}
+
+.story.intro .st-scene{height:min(26vh,210px)}
+.story.intro .st-body{overflow-y:auto}
+.story.intro .st-text{overflow:visible;padding-bottom:0}
+.story.intro #stCount{visibility:hidden}
 .hidden{display:none!important}
 @media (max-width:380px){ .chart{font-size:12.5px} .chart{grid-template-columns:36px repeat(4,1fr)} }
 </style>
@@ -323,7 +345,7 @@ footer b{color:var(--ink)}
   </footer>
 </div>
 <div id="story" class="story hidden" role="dialog" aria-label="사주 이야기">
-  <div class="st-top"><div class="st-bar"><i id="stProg"></i></div><div class="st-head"><span id="stChap"></span><span id="stCount"></span><button id="stX" aria-label="닫기">✕</button></div></div>
+  <div class="st-top"><div class="st-bar"><i id="stProg"></i></div><div class="st-head"><span id="stChap"></span><span id="stCount"></span><button id="stChart" class="st-chartbtn">만세력 표</button><button id="stX" aria-label="닫기">✕</button></div></div>
   <div class="st-scene" id="stScene">
     <canvas id="stBgA" class="bg"></canvas><canvas id="stBgB" class="bg"></canvas>
     <div id="stGraph" class="st-graph"></div>
@@ -331,7 +353,17 @@ footer b{color:var(--ink)}
     <canvas id="stFx"></canvas><canvas id="stCover"></canvas>
     <div class="st-fade"></div><div class="st-hint" id="stHint"></div>
   </div>
-  <div class="st-body"><div class="st-text" id="stText"></div><div class="st-grid" id="stGrid"></div></div>
+  <div class="st-body"><div class="st-text" id="stText"></div><div class="st-form hidden" id="stForm">
+      <input type="text" id="i-name" placeholder="이름 (부를 이름)" maxlength="20">
+      <div class="i-row"><div class="i-seg" id="i-gender"><button type="button" data-v="M" class="on">남</button><button type="button" data-v="F">여</button></div>
+        <div class="i-seg" id="i-cal"><button type="button" data-v="solar" class="on">양력</button><button type="button" data-v="lunar">음력</button></div>
+        <label class="i-chk hidden" id="i-leapWrap"><input type="checkbox" id="i-leap"> 윤달</label></div>
+      <div class="i-row"><input type="number" id="i-y" placeholder="년" inputmode="numeric" class="w4"><input type="number" id="i-m" placeholder="월" inputmode="numeric"><input type="number" id="i-d" placeholder="일" inputmode="numeric"></div>
+      <div class="i-row"><input type="number" id="i-h" placeholder="시" inputmode="numeric"><input type="number" id="i-mi" placeholder="분" inputmode="numeric"><label class="i-chk"><input type="checkbox" id="i-unk"> 시간 모름</label></div>
+      <details class="i-opt"><summary>시간 보정 · 자시 설정</summary><div class="i-row"><select id="i-corr"></select></div><div class="i-row"><select id="i-ja"><option value="yaja">야자시 (0시에 날짜 바뀜)</option><option value="tong">통자시 (23시부터 다음 날)</option></select></div></details>
+      <div class="i-saved" id="i-saved"></div>
+      <div class="i-err" id="i-err"></div>
+    </div><div class="st-grid" id="stGrid"></div></div>
   <div class="st-nav"><button id="stPrev">이전</button><button id="stNext">다음</button></div>
 </div>
 <div class="toast" id="toast"></div>
@@ -1477,7 +1509,7 @@ function typePage(page){const box=stEl('stText');box.innerHTML='';box.scrollTop=
     if(!T.cur){T.cur=document.createElement(sg.b?'b':'span');P.p.appendChild(T.cur)}
     T.cur.textContent=sg.txt.slice(0,++T.ci);if(T.ci>=sg.txt.length){T.si++;T.ci=0;T.cur=null}
     box.scrollTop=box.scrollHeight;const ch=sg.txt[T.ci-1]||'';T.t=setTimeout(step,/[.!?]/.test(ch)?180:/[,]/.test(ch)?90:22)};
-  const finish=()=>{T.done=true;clearTimeout(T.t);box.innerHTML=page.paras.map(h=>`<p>${h}</p>`).join('');if(page.grid)showGrid(page.grid);stEl('stNext').classList.add('ready')};
+  const finish=()=>{T.done=true;clearTimeout(T.t);box.innerHTML=page.paras.map(h=>`<p>${h}</p>`).join('');if(page.grid)showGrid(page.grid);if(page.form){const F=stEl('stForm');F.classList.remove('hidden');requestAnimationFrame(()=>F.classList.add('on'))}stEl('stNext').classList.add('ready')};
   T.finish=finish;stEl('stNext').classList.remove('ready');step()}
 function showGrid(gr){const S=ST.S,grid=stEl('stGrid');const hl=new Set((gr.hl||[]).map(x=>x.join(',')));
   let h='';[0,1].forEach(r=>{[0,1,2,3].forEach(c=>{const p=S.P[c];const ch=p?(r?JI[p.b]:GAN[p.s]):'?';const on=hl.has(r+','+c);const e=p?(r?JI_EL[p.b]:GAN_EL[p.s]):null;
@@ -1496,12 +1528,15 @@ function showPage(i){const pg=ST.pages[i];if(!pg)return;ST.i=i;const sc=pg.scene
   if(sc.fx==='coin')ST.fx='coin';
   const fx=stEl('stFx');fitCanvas(fx);setupCover(sc.interact==='brush');
   const hint=stEl('stHint');hint.textContent=sc.hint||'';hint.classList.toggle('on',!!sc.hint&&!!sc.interact);
+  stEl('story').classList.toggle('intro',!!pg.form);if(pg.form)ST.lastKey='';
+  const F=stEl('stForm');F.classList.add('hidden');F.classList.remove('on');stEl('stText').style.flex=pg.form?'0 0 auto':'';
   setBig(pg);setGraph(pg);typePage(pg);startFx();
-  stEl('stPrev').disabled=i===0;stEl('stNext').textContent=i===ST.pages.length-1?'명식표로 돌아가기':'다음';}
+  stEl('stChart').style.display=pg.form?'none':'';
+  stEl('stPrev').disabled=i===0;stEl('stNext').textContent=pg.form?'사주 펼쳐 보기':i===ST.pages.length-1?'만세력 표 보기':'다음';stEl('stPrev').style.visibility=pg.form?'hidden':'';}
 function openStory(S){ST.S=S;ST.pages=storyPages(S);ST.lastKey='';const o=stEl('story');o.classList.remove('hidden');document.body.style.overflow='hidden';
   requestAnimationFrame(()=>showPage(0))}
 function closeStory(){stEl('story').classList.add('hidden');document.body.style.overflow='';if(ST.typing)ST.typing.done=true}
-function nextPage(){const T=ST.typing;if(T&&!T.done){T.finish();return}if(ST.i>=ST.pages.length-1){closeStory();return}showPage(ST.i+1)}
+function nextPage(){const T=ST.typing;if(T&&!T.done){T.finish();return}if(ST.pages[ST.i]&&ST.pages[ST.i].form){submitIntro();return}if(ST.i>=ST.pages.length-1){closeStory();return}showPage(ST.i+1)}
 function prevPage(){if(ST.i>0)showPage(ST.i-1)}
 function sceneTap(e){const cv=stEl('stFx');const r=cv.getBoundingClientRect();const x=(e.clientX-r.left)/r.width*cv.width,y=(e.clientY-r.top)/r.height*cv.height;
   if(ST.interact==='brush')return;stEl('stHint').classList.remove('on');
@@ -1509,19 +1544,47 @@ function sceneTap(e){const cv=stEl('stFx');const r=cv.getBoundingClientRect();co
   if(ST.fx==='coin'){for(let k=0;k<6;k++)ST.coins.push({x:x+(Math.random()-.5)*40,y:y-10,vx:(Math.random()-.5)*4,vy:-Math.random()*6,a:Math.random()*6,va:(Math.random()-.5)*.3,r:cv.width*.025,d:Math.min(2,window.devicePixelRatio||1)});return}
   const cols=['#c8362b','#c8362b','#2a2420','#b8862b'];const n=3+Math.floor(Math.random()*3);
   for(let k=0;k<n;k++)ST.blooms.push({x:x+(Math.random()-.5)*cv.width*.12*(k?1:0),y:y+(Math.random()-.5)*cv.height*.12*(k?1:0),R:cv.width*(k?.03+Math.random()*.05:.09),t:-k*.08,c:k?cols[Math.floor(Math.random()*4)]:'#c8362b'})}
+
+const IS={gender:'M',cal:'solar'};
+function iseg(id,key){stEl(id).querySelectorAll('button').forEach(b=>b.onclick=()=>{stEl(id).querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));IS[key]=b.dataset.v;if(key==='cal')stEl('i-leapWrap').classList.toggle('hidden',IS.cal!=='lunar')})}
+function isetSeg(id,key,v){IS[key]=v;stEl(id).querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.v===v))}
+function introFill(i){stEl('i-name').value=i.name||'';isetSeg('i-gender','gender',i.gender||'M');isetSeg('i-cal','cal',i.cal||'solar');stEl('i-leapWrap').classList.toggle('hidden',IS.cal!=='lunar');
+  stEl('i-leap').checked=!!i.leap;stEl('i-y').value=i.y||'';stEl('i-m').value=i.m||'';stEl('i-d').value=i.d||'';stEl('i-unk').checked=!!i.unk;stEl('i-h').value=i.unk?'':(i.h??'');stEl('i-mi').value=i.unk?'':(i.mi??'');
+  stEl('i-corr').value=i.corr||'127.5';stEl('i-ja').value=i.ja||'yaja';stEl('i-h').disabled=stEl('i-mi').disabled=!!i.unk}
+function introRead(){return {name:stEl('i-name').value.trim(),gender:IS.gender,cal:IS.cal,leap:stEl('i-leap').checked,y:stEl('i-y').value,m:stEl('i-m').value,d:stEl('i-d').value,
+  h:stEl('i-h').value||0,mi:stEl('i-mi').value||0,unk:stEl('i-unk').checked,corr:stEl('i-corr').value,ja:stEl('i-ja').value}}
+function submitIntro(){const i=introRead();const E=stEl('i-err');E.textContent='';
+  if(!i.y||!i.m||!i.d){E.textContent='생년월일을 적어 주거라.';return}
+  if(!i.unk&&stEl('i-h').value===''){E.textContent='태어난 시를 적거나 「시간 모름」에 체크하거라.';return}
+  let S;try{S=compute(i)}catch(e){E.textContent=e.message||String(e);return}
+  fillForm(i);run(i,false);if(CUR)openStory(CUR)}
+function introPage(){const m=new Date().getMonth()+1;const b=m%12;const sea=SEASON_OF(b);
+  return {chap:'할배 만세력',form:true,scene:{sea,el:[0,1,3,4][sea],house:true,fx:['petal','ember','leaf','snow'][sea]},
+    paras:['허허, 왔구나. 이 할애비가 니 사주 좀 봐 주마.','<b>언제, 몇 시에</b> 태어났는지 적어 보거라. 시를 모르면 「시간 모름」에 체크하면 된다. 다 적었으면 아래 단추를 누르거라.']}}
+function openIntro(){ST.S=null;ST.pages=[introPage()];ST.lastKey='';const o=stEl('story');o.classList.remove('hidden');document.body.style.overflow='hidden';
+  const sv=loadSaved();stEl('i-saved').innerHTML=sv.length?sv.slice(0,6).map((x,k)=>`<span data-k="${k}">${esc(x.name||'이름 없음')} · ${x.y}.${x.m}.${x.d}</span>`).join(''):'';
+  stEl('i-saved').querySelectorAll('span').forEach(el=>el.onclick=()=>{introFill(loadSaved()[+el.dataset.k]);submitIntro()});
+  requestAnimationFrame(()=>showPage(0))}
+function initIntro(){stEl('i-corr').innerHTML=document.getElementById('f-corr').innerHTML;stEl('i-corr').value='127.5';
+  iseg('i-gender','gender');iseg('i-cal','cal');stEl('i-unk').onchange=()=>{stEl('i-h').disabled=stEl('i-mi').disabled=stEl('i-unk').checked};
+  stEl('stChart').onclick=closeStory;
+  ['i-y','i-m','i-d','i-h','i-mi'].forEach(id=>stEl(id).addEventListener('keydown',e=>{if(e.key==='Enter')submitIntro()}));
+  stEl('stForm').addEventListener('pointerdown',e=>e.stopPropagation());
+  const hb=document.createElement('button');hb.className='btn sub wide';hb.style.marginTop='8px';hb.textContent='할배한테 이야기로 입력하기';hb.onclick=openIntro;document.getElementById('go').parentNode.after(hb)}
 function initStory(){
   stEl('stNext').onclick=nextPage;stEl('stPrev').onclick=prevPage;stEl('stX').onclick=closeStory;
   stEl('stText').onclick=()=>{const T=ST.typing;if(T&&!T.done)T.finish()};
   const sc=stEl('stScene');let down=false;
   sc.addEventListener('pointerdown',e=>{down=true;if(ST.brushOn){brushAt(e);stEl('stHint').classList.remove('on')}else sceneTap(e)});
   sc.addEventListener('pointermove',e=>{if(down)brushAt(e)});window.addEventListener('pointerup',()=>down=false);
-  document.addEventListener('keydown',e=>{if(stEl('story').classList.contains('hidden'))return;if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();nextPage()}else if(e.key==='ArrowLeft')prevPage();else if(e.key==='Escape')closeStory()});
+  document.addEventListener('keydown',e=>{if(stEl('story').classList.contains('hidden'))return;if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();nextPage()}else if(e.key==='ArrowLeft')prevPage();else if(e.key==='Escape')closeStory()});
   window.addEventListener('resize',()=>{if(!stEl('story').classList.contains('hidden')){ST.lastKey='';showPage(ST.i)}});
   stEl('bStory').onclick=()=>{if(CUR)openStory(CUR)};
 }
 
 initStory();window.__story={ST,showPage};
-drawSaved();try{drawToday()}catch(e){}const fromHash=decodeHash();if(fromHash){fillForm(fromHash);run(fromHash,false)}
+initIntro();
+drawSaved();try{drawToday()}catch(e){}const fromHash=decodeHash();if(fromHash){fillForm(fromHash);introFill(fromHash);run(fromHash,false);if(CUR)openStory(CUR);else openIntro()}else openIntro()
 }
 </script>
 </body>
