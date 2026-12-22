@@ -576,11 +576,12 @@ html,body{background:#121110}
       <div class="row">
         <label>자시 처리</label>
         <select id="f-ja">
-          <option value="yaja" selected>야자시 (보정한 시각 0시에 날짜 바뀜)</option>
-          <option value="tong">통자시 (보정한 시각 23시부터 다음 날)</option>
+          <option value="yaja" selected>자정에 날짜 바뀜 (야자시, 가장 흔함)</option>
+          <option value="tong">자시부터 다음 날 (통자시)</option>
+          <option value="sun">해의 자정에 날짜 바뀜 (30분 보정까지)</option>
         </select>
       </div>
-      <p class="legend">서머타임(1948~51, 1955~60, 1987~88)과 1954~61년 표준시(UTC+8:30)는 자동으로 반영합니다. 날은 보정한 시각의 자정에 바뀝니다. 『삼명통회』 권2 「논시각」이 자시의 앞 절반을 어제, 뒤 절반을 오늘로 가른 걸 따랐습니다. 자시가 들면 바로 다음 날로 치는 쪽은 통자시를 고르세요.</p>
+      <p class="legend">서머타임(1948~51, 1955~60, 1987~88)과 1954~61년 표준시(UTC+8:30)는 자동으로 반영합니다. 날은 시계 자정에 바뀝니다. 공개된 만세력 라이브러리 아홉 개가 자정 직후 출생을 모두 새 날로 쳐서 그걸 따랐습니다. 자시가 들면 바로 다음 날로 치는 쪽은 통자시를, 30분 보정까지 따지는 쪽은 해의 자정을 고르세요.</p>
     </details>
     <div class="row" style="margin-top:12px">
       <button class="btn wide" id="go">사주 펼쳐보기</button>
@@ -661,12 +662,12 @@ html,body{background:#121110}
       <div class="i-row"><input type="number" id="i-h" placeholder="시" inputmode="numeric"><input type="number" id="i-mi" placeholder="분" inputmode="numeric"><label class="i-chk"><input type="checkbox" id="i-unk"> 시간 모름</label></div>
       <div class="i-row i-viewrow"><span class="i-vlab">보는 법</span><div class="i-seg" id="i-view"><button type="button" data-v="saju" class="on">사주</button><button type="button" data-v="zw">자미두수</button><button type="button" data-v="both">둘 다</button></div></div><p class="i-cap" id="i-viewC"></p>
       <div class="i-row i-viewrow"><span class="i-vlab">보기</span><div class="i-seg" id="i-len"><button type="button" data-v="easy" class="on">쉽게</button><button type="button" data-v="core">핵심만</button><button type="button" data-v="all">전체</button></div></div><p class="i-cap" id="i-lenC"></p>
-      <details class="i-opt"><summary>태어난 곳 · 시간 설정 (해외 출생은 여기)</summary><div class="i-row"><select id="i-corr"></select></div><div class="i-row"><select id="i-ja"><option value="yaja">야자시 (보정한 시각 0시에 날짜 바뀜)</option><option value="tong">통자시 (보정한 시각 23시부터 다음 날)</option></select></div></details>
+      <details class="i-opt"><summary>태어난 곳 · 시간 설정 (해외 출생은 여기)</summary><div class="i-row"><select id="i-corr"></select></div><div class="i-row"><select id="i-ja"><option value="yaja">자정에 날짜 바뀜 (야자시, 가장 흔함)</option><option value="tong">자시부터 다음 날 (통자시)</option><option value="sun">해의 자정에 날짜 바뀜 (30분 보정까지)</option></select></div></details>
       <div class="i-saved" id="i-saved"></div>
       <div class="i-err" id="i-err"></div>
       <p class="i-cap">맞는다고 증명된 적 없는 옛날 방식이니 재미로 보거라. 적은 이름과 생일은 이 기기 안에서만 셈하고 밖으로 안 보낸다. 다만 링크를 남에게 주면 이름과 생년월일시도 같이 간다.</p>
       <button type="button" class="i-link" id="toGH">둘이 궁합 보기 →</button>
-      <details class="i-opt i-about"><summary>계산 기준과 풀이 근거</summary><p>절기 시각은 1900~2100년을 천문 계산으로 미리 구해 넣었고, 음력은 한국천문연구원 기준(1900~2049)입니다. 월주·년주는 절입 시각, 대운수는 절입까지 날수 ÷ 3(반올림)입니다. 해외 출생은 도시의 경도와 기기에 든 시간대 자료로 셈합니다. 셈은 공개 라이브러리와 대조했습니다. 사주는 lunar(6tail, MIT)와 2만 명, 자미두수는 iztro(SylarLong, MIT)와 8천 명을 칸마다 맞춰 어긋남이 없었습니다. 지장간의 여기(餘氣)와 한국·중국 음력이 다른 날은 한국식을 따랐습니다. 태어난 시각이 두 시간 다르면 사주는 열에 서넛, 자미두수는 열에 다섯이 등급이 둘 이상 바뀝니다(3천 명 시험). 시각을 모르거나 어림잡아 넣었다면 그만큼 덜 믿으세요. 격국은 『자평진전』, 강약·억부는 『적천수』, 조후는 『궁통보감』, 병약은 『명리정종』, 육친·십성은 『연해자평』, 십이운성·신살은 『삼명통회』, 납음은 해를 바탕으로 보던 옛 법을 따랐습니다. 궁성은 『연해자평』 논월령, 뿌리와 합충은 『자평진전』, 기운의 흐름은 『적천수』, 옛 구절은 『계선편』에서 가져왔습니다. 삼형·천라지망은 『삼명통회』, 자미두수 배치 이름은 『자미두수전서』를 따랐고, 귀문은 후대에 많이 쓰는 살이라 가볍게 넣었습니다. 갈래마다 매긴 점수는 이 앱이 정한 것입니다. 용신은 요즘식(억부, 몸 힘이 고르면 조후)과 옛 사례식(『적천수천미』·『명리정종(신봉통고)』에 실린 사주의 저자 판정)을 반씩 섞어 고릅니다. 이 셈을 맞출 때 쓰지 않은 근현대 책(서락오·위천리 등)의 사례 432건으로 재 보니 저자와 용신이 같은 게 41%, 희신까지 치면 57%였습니다. 아무렇게나 찍으면 23%와 44%입니다. 같은 사주를 두 책이 다룬 28쌍에서 저자끼리 용신이 겹친 것도 46%였습니다. 운의 좋고 나쁨은 책의 기록과 정반대로 나온 게 다섯에 하나꼴이었습니다. 이 사례는 열에 여덟이 서락오 한 사람의 글이라 치우침이 있습니다. 점수와 그래프는 재미로 보세요.</p><p><b>개인정보와 저작권</b><br>· 이름과 생년월일시는 이 기기 안에서만 계산하고 서버로 보내지 않습니다. 저장 단추를 눌렀을 때만 이 브라우저에 남고, 첫 화면에서 지울 수 있습니다.<br>· 주소창과 「링크 복사」에는 이름·성별·생년월일시가 그대로 들어갑니다. 「AI 풀이용 복사」 글에도 들어갑니다.<br>· 글꼴을 받을 때 구글 글꼴 서버에 접속합니다. 글꼴은 Noto Serif KR, IBM Plex Sans KR이고 둘 다 SIL 오픈 폰트 라이선스입니다.<br>· 자미두수 별 밝기 표는 공개 라이브러리 iztro(MIT)의 기본값과 같습니다.</p><p><b>학파가 갈리는 대목에서 이 앱이 고른 쪽</b><br>· 십이운성: 음간은 거꾸로 돕니다. 무토는 병화, 기토는 정화와 같이 봅니다.<br>· 지장간 날수: 7·7·16, 9·3·18, 10·20일로 나눕니다. 『삼명통회』는 날수가 다르고, 못박는 데 반대했습니다.<br>· 양인은 양간만 봅니다. 괴강은 임술까지 다섯 날을 넣는 요즘 기준입니다. 고란은 다섯 날만 봅니다. 백호는 『삼명통회』에 표가 없는 후대의 살입니다.<br>· 진술축미끼리의 충은 창고가 열린다고 봅니다. 『삼명통회』는 그렇게 적었지만 『자평진전』은 믿지 않았습니다.<br>· 조후는 『궁통보감』을 후대에 추린 표를 씁니다. 갑목 가을달처럼 본문과 으뜸 글자가 다른 칸이 몇 있습니다.<br>· 남자의 자식은 글에선 『연해자평』대로 관성으로 풀고, 등급은 식상으로 보는 임철초 설을 반 섞었습니다.<br>· 병은 가장 넘치는 기운으로 봅니다. 장남은 원국에서 해가 되는 글자를 넓게 병이라 했습니다.</p></details>
+      <details class="i-opt i-about"><summary>계산 기준과 풀이 근거</summary><p>절기 시각은 1900~2100년을 천문 계산으로 미리 구해 넣었고, 음력은 한국천문연구원 기준(1900~2049)입니다. 월주·년주는 절입 시각, 대운수는 절입까지 날수 ÷ 3(반올림)입니다. 해외 출생은 도시의 경도와 기기에 든 시간대 자료로 셈합니다. 셈은 공개 라이브러리와 대조했습니다. 사주는 lunar(6tail, MIT)와 2만 명, 자미두수는 iztro(SylarLong, MIT)와 8천 명을 칸마다 맞춰 어긋남이 없었습니다. 음력은 1900~2049년 5만 4,756일을 하루도 빠짐없이, 절기 시각은 1,812개를 한국 라이브러리들(manseryeok, @fullstackfamily/manseryeok, saju-kr)과 맞췄고 절기는 모두 1분 안입니다. 합충형파해와 신살은 @orrery/core와, 별 밝기는 @iching/ziwei의 『자미두수전서』 표와 같습니다. 날은 시계 자정에 바뀌는 것으로 칩니다. 지장간의 여기(餘氣)와 한국·중국 음력이 다른 날은 한국식을 따랐습니다. 태어난 시각이 두 시간 다르면 사주는 열에 서넛, 자미두수는 열에 다섯이 등급이 둘 이상 바뀝니다(3천 명 시험). 시각을 모르거나 어림잡아 넣었다면 그만큼 덜 믿으세요. 격국은 『자평진전』, 강약·억부는 『적천수』, 조후는 『궁통보감』, 병약은 『명리정종』, 육친·십성은 『연해자평』, 십이운성·신살은 『삼명통회』, 납음은 해를 바탕으로 보던 옛 법을 따랐습니다. 궁성은 『연해자평』 논월령, 뿌리와 합충은 『자평진전』, 기운의 흐름은 『적천수』, 옛 구절은 『계선편』에서 가져왔습니다. 삼형·천라지망은 『삼명통회』, 자미두수 배치 이름은 『자미두수전서』를 따랐고, 귀문은 후대에 많이 쓰는 살이라 가볍게 넣었습니다. 갈래마다 매긴 점수는 이 앱이 정한 것입니다. 용신은 요즘식(억부, 몸 힘이 고르면 조후)과 옛 사례식(『적천수천미』·『명리정종(신봉통고)』에 실린 사주의 저자 판정)을 반씩 섞어 고릅니다. 이 셈을 맞출 때 쓰지 않은 근현대 책(서락오·위천리 등)의 사례 432건으로 재 보니 저자와 용신이 같은 게 41%, 희신까지 치면 57%였습니다. 아무렇게나 찍으면 23%와 44%입니다. 같은 사주를 두 책이 다룬 28쌍에서 저자끼리 용신이 겹친 것도 46%였습니다. 운의 좋고 나쁨은 책의 기록과 정반대로 나온 게 다섯에 하나꼴이었습니다. 이 사례는 열에 여덟이 서락오 한 사람의 글이라 치우침이 있습니다. 점수와 그래프는 재미로 보세요.</p><p><b>개인정보와 저작권</b><br>· 이름과 생년월일시는 이 기기 안에서만 계산하고 서버로 보내지 않습니다. 저장 단추를 눌렀을 때만 이 브라우저에 남고, 첫 화면에서 지울 수 있습니다.<br>· 주소창과 「링크 복사」에는 이름·성별·생년월일시가 그대로 들어갑니다. 「AI 풀이용 복사」 글에도 들어갑니다.<br>· 글꼴을 받을 때 구글 글꼴 서버에 접속합니다. 글꼴은 Noto Serif KR, IBM Plex Sans KR이고 둘 다 SIL 오픈 폰트 라이선스입니다.<br>· 자미두수 별 밝기 표는 공개 라이브러리 iztro(MIT)의 기본값과 같습니다.</p><p><b>학파가 갈리는 대목에서 이 앱이 고른 쪽</b><br>· 십이운성: 음간은 거꾸로 돕니다. 무토는 병화, 기토는 정화와 같이 봅니다.<br>· 지장간 날수: 7·7·16, 9·3·18, 10·20일로 나눕니다. 『삼명통회』는 날수가 다르고, 못박는 데 반대했습니다.<br>· 양인은 양간만 봅니다. 괴강은 임술까지 다섯 날을 넣는 요즘 기준입니다. 고란은 다섯 날만 봅니다. 백호는 『삼명통회』에 표가 없는 후대의 살입니다.<br>· 진술축미끼리의 충은 창고가 열린다고 봅니다. 『삼명통회』는 그렇게 적었지만 『자평진전』은 믿지 않았습니다.<br>· 조후는 『궁통보감』을 후대에 추린 표를 씁니다. 갑목 가을달처럼 본문과 으뜸 글자가 다른 칸이 몇 있습니다.<br>· 남자의 자식은 글에선 『연해자평』대로 관성으로 풀고, 등급은 식상으로 보는 임철초 설을 반 섞었습니다.<br>· 병은 가장 넘치는 기운으로 봅니다. 장남은 원국에서 해가 되는 글자를 넓게 병이라 했습니다.</p></details>
     </div><div class="st-form hidden" id="stFormGH"><div class="gh-p"><div class="gh-t">첫 번째 사람</div><input type="text" id="ga-name" placeholder="이름" maxlength="20">
       <div class="i-row"><div class="i-seg" id="ga-gender"><button type="button" data-v="M" class="on">남</button><button type="button" data-v="F">여</button></div>
         <div class="i-seg" id="ga-cal"><button type="button" data-v="solar" class="on">양력</button><button type="button" data-v="lunar">음력</button></div>
@@ -843,7 +844,7 @@ function specials(dm,mb,pillars){ // pillars: array {s,b} or null, index 0시 1�
 
 function compute(inp0){
   const inp={...inp0};inp.name=String(inp.name||'').replace(/[<>&"'`\\]/g,'').replace(/\s+/g,' ').trim().slice(0,20);
-  inp.gender=inp.gender==='F'?'F':'M';inp.cal=inp.cal==='lunar'?'lunar':'solar';inp.ja=inp.ja==='tong'?'tong':'yaja';
+  inp.gender=inp.gender==='F'?'F':'M';inp.cal=inp.cal==='lunar'?'lunar':'solar';inp.ja=['tong','sun'].includes(inp.ja)?inp.ja:'yaja';
   const cv=parseFloat(inp.corr);inp.corr=inp.corr==='std'||cityOf(inp.corr)?inp.corr:(isFinite(cv)&&cv>=110&&cv<=145?String(cv):'127.5');
   inp.unk=!!inp.unk&&inp.unk!=='0';inp.leap=!!inp.leap&&inp.leap!=='0';inp.v=['zw','both'].includes(inp.v)?inp.v:'saju';
   if(inp.h!==''&&inp.h!=null)inp.h=Math.floor(+inp.h);if(inp.mi!==''&&inp.mi!=null)inp.mi=Math.floor(+inp.mi);
@@ -870,11 +871,12 @@ function compute(inp0){
   const mb=(ji+1)%12;const M={s:((Y.s%5)*2+2+mod(mb-2,12))%10,b:mb};
   const shift=city?city[2]/15*36e5:inp.corr==='std'?std*6e4:(+inp.corr)/15*36e5;
   const L=new Date(utc+shift);const LH=L.getUTCHours(),LM=L.getUTCMinutes();
-  let dn=Math.floor((utc+shift)/864e5)-EPOCH_DAY;
-  if(known&&inp.ja==='tong'&&LH>=23)dn++;
+  /* 날이 바뀌는 때. yaja: 시계(표준시) 자정, sun: 해의 자정, tong: 자시가 들 때. dZ는 그 자시가 여는 날이라 시간(時干)은 늘 이걸로 뽑는다 */
+  const dS=Math.floor((utc+shift)/864e5)-EPOCH_DAY,dC=Math.floor((utc+std*6e4)/864e5)-EPOCH_DAY,dZ=dS+(LH>=23?1:0),isJa=LH>=23||LH===0;
+  const dn=known&&isJa?(inp.ja==='tong'?dZ:inp.ja==='sun'?dS:dC):dS;
   const di=mod(10+dn,60);const D={s:di%10,b:di%12};
   let H=null;
-  if(known){const hb=Math.floor((LH+1)/2)%12;const base=(inp.ja!=='tong'&&LH>=23)?(D.s+1)%10:D.s;H={s:((base%5)*2+hb)%10,b:hb}}
+  if(known){const hb=Math.floor((LH+1)/2)%12;const base=mod(10+dZ,10);H={s:((base%5)*2+hb)%10,b:hb}}
   const P=[H,D,M,Y];const dm=D.s;
   // 대운
   const male=inp.gender==='M';const fwd=((Y.s%2===0)===male);
@@ -887,12 +889,12 @@ function compute(inp0){
   for(const [s,dd] of JJG[mb]){acc+=dd;if(daysIn<acc){saryeong=s;break}}
   let jqAmbig=null;if(!known){const w0=wallOff(city,y,m,d,0,0),o0=w0.std+w0.dst,d0=(Date.UTC(y,m-1,d,0,0)-o0*6e4-EPOCH_MS)/6e4;
     for(let q=Math.max(0,k-1);q<=Math.min(JQ.length-1,k+1);q++){if(JQ[q]>=d0&&JQ[q]<d0+1440){const lt=new Date(EPOCH_MS+JQ[q]*6e4+o0*6e4);jqAmbig={name:JQ_NAME[q%12],h:lt.getUTCHours(),mi:lt.getUTCMinutes(),after:JQ[q]>tmin}}}}
-  let ezn='',bdr={};const tnote=[],south=' 남쪽 나라는 철이 거꾸로라 달을 뒤집어 보자는 쪽도 있는데, 여기선 뒤집지 않았다.';if(city)tnote.push(`니는 ${city[0]}에서 났다 하니, 그곳 시계와 그곳 해를 따져 셈했다. 한국에서 난 걸로 넣은 풀이와는 다르다.${city[3]?south:''}`);if(known){if(dst)tnote.push('니가 난 때는 나라에서 시계를 한 시간 앞당겨 쓰던 서머타임이었다. 그걸 되돌려 셈했으니, 이걸 안 챙긴 만세력과는 시주가 다를 수 있다.');if(!city&&std!==540&&y>=1954&&inp.corr!=='std')tnote.push('그때 우리 시계는 지금보다 삼십 분 늦었다. 그걸 따져서 셈했다.');const bk=(q,w)=>Math.floor((q*60+w+60)/120)%12,b0=bk(((h*60+mi-(dst?60:0)+1440)%1440)/60|0,((h*60+mi-(dst?60:0)+1440)%1440)%60),b1=bk(LH,LM),night=LH===23,dDay=Math.floor((utc+shift)/864e5)-Date.UTC(y,m-1,d)/864e5,cross=night&&dDay<0,tong=inp.ja==='tong';bdr={night,tong,hb:b0!==b1};
-    if(dDay>0)tnote.push('해의 시각으로 고치면 벌써 자정을 넘겼다. 그래서 일주를 다음 날로 세웠다.');
-    if(cross)tnote.push(tong?'니는 밤 열두 시 언저리에 났다. 하늘 시각으로 되돌리면 아직 전날 밤인데, 통자시로 골랐으니 다음 날로 쳤다.':'니는 밤 열두 시 언저리에 났다. 하늘 시각으로 되돌리면 아직 전날 밤이라, 일주를 전날로 세웠다. 『삼명통회』 권2에 자시의 앞 절반은 어제, 뒤 절반은 오늘이라고 적혀 있어 그걸 따랐다. 시계 자정에 날을 바꾸거나 자시가 들면 바로 다음 날로 치는 만세력에선 일주가 하루 뒤로 나온다. 그렇게 보는 이도 많으니, 첫 화면의 「태어난 곳 · 시간 설정」에서 통자시로 바꿔 두 쪽을 다 보거라.');
-    else if(night)tnote.push(tong?'니는 자정 전 자시에 났다. 통자시로 골랐으니 일주를 다음 날로 세웠다.':'니는 자정 전 자시에 났다. 날은 자정에 바뀐다고 보고 일주를 그날로 세웠다. 이걸 야자시라 한다. 『삼명통회』 권2에 자시의 앞 절반은 어제, 뒤 절반은 오늘이라고 적혀 있어 그걸 따랐다. 자시가 들면 바로 다음 날로 치는 만세력에선 일주가 하루 뒤로 나온다. 그렇게 보는 이도 많으니, 첫 화면의 「태어난 곳 · 시간 설정」에서 통자시로 바꿔 두 쪽을 다 보거라.');
+  let ezn='',bdr={};const tnote=[],south=' 남쪽 나라는 철이 거꾸로라 달을 뒤집어 보자는 쪽도 있는데, 여기선 뒤집지 않았다.';if(city)tnote.push(`니는 ${city[0]}에서 났다 하니, 그곳 시계와 그곳 해를 따져 셈했다. 한국에서 난 걸로 넣은 풀이와는 다르다.${city[3]?south:''}`);if(known){if(dst)tnote.push('니가 난 때는 나라에서 시계를 한 시간 앞당겨 쓰던 서머타임이었다. 그걸 되돌려 셈했으니, 이걸 안 챙긴 만세력과는 시주가 다를 수 있다.');if(!city&&std!==540&&y>=1954&&inp.corr!=='std')tnote.push('그때 우리 시계는 지금보다 삼십 분 늦었다. 그걸 따져서 셈했다.');const bk=(q,w)=>Math.floor((q*60+w+60)/120)%12,b0=bk(((h*60+mi-(dst?60:0)+1440)%1440)/60|0,((h*60+mi-(dst?60:0)+1440)%1440)%60),b1=bk(LH,LM),night=isJa&&dC<dZ,past=isJa&&dC===dZ&&dS<dZ,tong=inp.ja==='tong',sun=inp.ja==='sun';bdr={ja:isJa,night,past,hb:b0!==b1};
+    const sw='첫 화면의 「태어난 곳 · 시간 설정」에서 바꿔 볼 수 있다.';
+    if(past)tnote.push(sun?`니는 자정을 막 넘겨 났다. 해의 자정으로 골랐으니, 해의 시각으로는 아직 전날 밤이라 일주를 전날로 세웠다. 요즘 만세력은 대부분 새 날로 친다. ${sw}`:tong?'니는 자정을 막 넘겨 났다. 자시가 들면 다음 날로 치니 새 날의 일주로 세웠다.':`니는 자정을 막 넘겨 났다. 시계로 자정이 지났으니 새 날의 일주로 세웠다. 요즘 만세력이 대부분 이렇게 한다. 해의 시각으로 삼십 분을 되돌려 아직 전날 밤으로 치는 쪽도 있는데, 거기선 일주가 하루 앞이 된다. ${sw}`);
+    else if(night)tnote.push(tong?'니는 자정 전 자시에 났다. 통자시로 골랐으니 일주를 다음 날로 세웠다.':`니는 자정 전 자시에 났다. 아직 자정이 안 지났으니 일주는 그날로 세우고, 시주는 다음 날 자시로 뽑았다. 이걸 야자시라 한다. 『삼명통회』 권2도 자시의 앞 절반은 어제, 뒤 절반은 오늘이라 했다. 자시가 들면 바로 다음 날로 치는 만세력에선 일주가 하루 뒤로 나온다. ${sw}`);
     if(b0!==b1)tnote.push(`해의 움직임에 맞춰 시각을 고쳤더니 시지가 ${JI[b0]}에서 ${JI[b1]}${JIK[b1]==='술'?'로':P_(JIK[b1],'으로','로')} 넘어갔다. 시각을 고치지 않는 만세력과는 시주가 다르게 나온다.`);
-    if(night&&!tong)ezn='니는 밤 열두 시 언저리에 났다. 할애비는 옛 책 『삼명통회』를 따라 한밤중을 지나야 다음 날로 친다. 다르게 치는 앱에선 여덟 글자 가운데 둘이 달라진다. 첫 화면 「태어난 곳 · 시간 설정」에서 통자시로 바꾸면 그쪽 풀이도 볼 수 있다.';
+    if(night&&!tong)ezn='니는 자정 조금 전에 났다. 할애비는 자정이 지나야 다음 날로 친다. 밤 열한 시 반부터 다음 날로 치는 앱에선 여덟 글자 가운데 둘이 달라진다. 첫 화면 「태어난 곳 · 시간 설정」에서 통자시로 바꾸면 그쪽 풀이도 볼 수 있다.';
     else if(dst&&bk(h,mi)!==b1)ezn='니가 난 때는 여름에 시계를 한 시간 당겨 쓰던 해다. 그걸 되돌리고 봤다. 안 되돌리는 앱에선 여덟 글자 가운데 둘이 다르게 나올 수 있다.';
     else if(b0!==b1)ezn=`할애비는 해가 뜨고 지는 때에 맞춰 태어난 시각을 ${city?'고쳐':'삼십 분쯤 되돌려'} 본다. 안 ${city?'고치는':'되돌리는'} 앱에선 여덟 글자 가운데 둘이 다르게 나올 수 있다.`;
     const near=[k,k+1].filter(q=>q<JQ.length).map(q=>({q,g:Math.round(Math.abs(JQ[q]-tmin))})).sort((a,b)=>a.g-b.g)[0];
@@ -2548,7 +2550,7 @@ function zwPages0(S,sea){const Z=zwOf(S);const out=[];const add=(chap,scene,para
   // 1장 태어난 날
   add('자미두수 · 니가 태어난 날',{sea,el:4,night,house:true,fx,interact:'brush',hint:'손가락으로 쓸어 봐라. 안개가 걷힌다'},[
     `허허, ${who}. 이번엔 별로 니 팔자를 보자. <b>자미두수(紫微斗數)</b>라는 법이니라.`,
-    `니는 음력으로 ${L.y}년 ${L.leap?'윤':''}${L.m}월 ${L.d}일, <b>${HOUR_DESC[S.H.b]}</b>인 ${HB}시(${JIK[S.H.b]}시)에 났다.`+(L.leap?(Z.leapAdj?' 윤달 보름 뒤에 나서 다음 달로 쳐서 판을 세웠다. 윤달을 통째로 본달로 치는 쪽도 있어, 그쪽 판은 다르다.':' 윤달 보름 안에 나서 본달로 쳐서 판을 세웠다. 윤달을 통째로 다음 달로 치는 쪽도 있어, 그쪽 판은 다르다.'):'')+(S.H.b===0&&S.localTime.h===23&&S.inp.ja!=='tong'?' 밤 열한 시가 넘어 난 사람은 날짜를 어느 쪽으로 칠지 학파가 갈린다. 여기선 자정에 날이 바뀌는 걸로 세웠는데, 삼합파는 대개 다음 날로 친다. 자시 설정을 통자시로 바꾸면 그쪽 판이 나온다.':''),
+    `니는 음력으로 ${L.y}년 ${L.leap?'윤':''}${L.m}월 ${L.d}일, <b>${HOUR_DESC[S.H.b]}</b>인 ${HB}시(${JIK[S.H.b]}시)에 났다.`+(L.leap?(Z.leapAdj?' 윤달 보름 뒤에 나서 다음 달로 쳐서 판을 세웠다. 윤달을 통째로 본달로 치는 쪽도 있어, 그쪽 판은 다르다.':' 윤달 보름 안에 나서 본달로 쳐서 판을 세웠다. 윤달을 통째로 다음 달로 치는 쪽도 있어, 그쪽 판은 다르다.'):'')+(S.bdr.night&&S.inp.ja!=='tong'?' 밤 열한 시가 넘어 난 사람은 날짜를 어느 쪽으로 칠지 학파가 갈린다. 여기선 자정에 날이 바뀌는 걸로 세웠는데, 삼합파는 대개 다음 날로 친다. 자시 설정을 통자시로 바꾸면 그쪽 판이 나온다.':''),
     '사주는 양력 절기로 달을 나누지만, 자미두수는 음력 날짜를 그대로 쓴다. 같은 사람을 두고도 두 법은 출발점부터 다르니라.']);
   add('한눈에 보기',{sea,el:el0},sumPages(S,'zw'),{block:'sum-zw'});
   add('자미두수 · 니가 태어난 날',{sea,el:4,big:'紫',bigMode:'stroke'},[
@@ -2929,7 +2931,7 @@ function calcRows(S){const z=S.tz,c=z.city,s=S.solar,r=[],zw=S.inp.v==='zw'&&zwO
   if(zw){r.push(['음력',`<b>${lt||'구하지 못함'}</b>`]);const Z=zwOf(S);if(Z.lunar&&(Z.leapAdj||Z.lunar.d!==L2?.d))r.push(['판에 쓴 음력',`${Z.lunar.y}년 ${Z.lunar.leap?'윤':''}${Z.lunar.m}월 ${Z.lunar.d}일`]);return r}
   const a=wallAt(c,EPOCH_MS+S.jqPrev.t*6e4),b=wallAt(c,EPOCH_MS+S.jqNext.t*6e4),w=c?`${c[0]} 시계`:'그때 시계';
   r.push(['지나온 절기',`${S.jqPrev.name}, ${md2(a)} ${hm2(a)}`],['다가올 절기',`${S.jqNext.name}, ${md2(b)} ${hm2(b)} (${w})`],['년주 · 월주',`두 절기 사이라 <b>${gjK(S.Y)}년 ${gjK(S.M)}월</b>`]);
-  r.push(['일주',S.known?`${S.inp.ja==='tong'?'자시가 들 때':'자정에'} 날이 바뀌는 걸로 쳐서 <b>${gjK(S.D)}일</b>`:`<b>${gjK(S.D)}일</b>`]);if(S.H)r.push(['시주',`일간 ${GANK[S.D.s]}에 ${JIK[S.H.b]}시를 얹어 <b>${gjK(S.H)}시</b>`]);
+  r.push(['일주',S.known?`${S.inp.ja==='tong'?'자시가 들 때':S.inp.ja==='sun'?'해의 자정에':'자정에'} 날이 바뀌는 걸로 쳐서 <b>${gjK(S.D)}일</b>`:`<b>${gjK(S.D)}일</b>`]);if(S.H)r.push(['시주',`일간 ${GANK[S.D.s]}에 ${JIK[S.H.b]}시를 얹어 <b>${gjK(S.H)}시</b>`]);
   {const x=sajuExtra(S);r.push(['<span class="nogl">태원 · 태식</span>',`${gjK(x.ty)} · ${gjK(x.tx)}`]);if(x.mg)r.push(['<span class="nogl">사주 명궁 · 신궁</span>',`<span class="nogl">${gjK(x.mg)} · ${gjK(x.sg)}</span>`])}
   const q=S.diffDays/3;r.push(['대운수',`${S.fwd?'다가올':'지나온'} 절기까지 ${S.diffDays<1?(S.diffDays<1/24?Math.round(S.diffDays*1440)+'분':Math.round(S.diffDays*24)+'시간'):S.diffDays<10?S.diffDays.toFixed(1)+'일':Math.round(S.diffDays)+'일'}. 사흘을 한 해로 쳐서 ${q.toFixed(1)} → <b>${S.dsu}</b>${q<.5?' (1보다 작으면 1로 친다)':''}, ${S.fwd?'순행':'역행'}`]);return r}
 const calcHTML=S=>`<div class="tl calc"><table>${calcRows(S).map(([k,v])=>`<tr><td>${k}</td><td>${v}</td></tr>`).join('')}</table></div>`;
@@ -2939,10 +2941,10 @@ function altsOf(S){if(S._alt)return S._alt;const zOn=S.known&&S.inp.v!=='saju'&&
   const put=(k,ek,X,t)=>{if(!X)return;rows.push({k,ek,t,S:X,d:df(X),g:bOn?gradeOf(X).g:null,z:zOn&&zwOf(X)?zwGradeOf(X).g:null})};
   if(S.known){const B=S.bdr;put('적은 대로','적은 대로',S,'me');put('두 시간 먼저 났다면','두 시간 먼저 났다면',at(-120),'n');put('두 시간 늦게 났다면','두 시간 늦게 났다면',at(120),'n');
     if(B.near){const n=B.near,q=n.g+1;put(`${q}분 ${n.be?'늦게':'먼저'} 났다면 <small>${n.nm} ${n.be?'든 뒤':'들기 전'}</small>`,`${q}분 ${n.be?'늦게':'먼저'} 났다면`,at(n.be?q:-q),'b')}
-    if(B.night)put(B.tong?'자정에 날을 바꾸면':'자시부터 다음 날로 치면',B.tong?'한밤중을 지나야 다음 날로 치면':'밤 열한 시쯤부터 다음 날로 치면',at(0,{ja:B.tong?'yaja':'tong'}),'b');
+    if(B.ja){const sg=X=>X.P.map(p=>gjK(p)).join(),sn=new Set([sg(S)]);for(const [j,k,ek] of [['yaja','시계 자정에 날을 바꾸면','자정이 지나야 다음 날로 치면'],['tong','자시가 들 때 날을 바꾸면','밤 열한 시쯤부터 다음 날로 치면'],['sun','해의 자정에 날을 바꾸면','해의 한밤중을 지나야 다음 날로 치면']]){if(j===S.inp.ja)continue;const X=at(0,{ja:j});if(!X||sn.has(sg(X)))continue;sn.add(sg(X));put(k,ek,X,'b')}}
     if(B.hb&&!S.tz.city&&S.inp.corr!=='std')put('시각을 안 고치면','시계 시각 그대로 보면',at(0,{corr:'std'}),'b')}
   else{const off=Math.round(S.tz.std+S.tz.dst-S.tz.shift),ck=q=>`${String(Math.floor(q/60)).padStart(2,'0')}:${String(q%60).padStart(2,'0')}`,bd=[-180,-60,0,60,180,300,420,540,660,780,900,1020,1140,1260,1380,1440,1500].map(x=>x+off).filter(x=>x>0&&x<1440),E=[0,...bd,1440];
-    for(let i=0;i<E.length-1;i++){const f=E[i],e=E[i+1];if(e-f<10)continue;const X=at(Math.floor((f+e)/2)-720);if(!X||!X.H)continue;const n=X.H.b===0?(X.localTime.h===23?'밤 자시':'새벽 자시'):JIK[X.H.b]+'시',lb=`${n} <small>${ck(f)}~${ck(e)}</small>`;put(lb,lb,X,'h');const r=rows.at(-1);r.nm=`${n}(${ck(f)}~${ck(e)})`;r.d=[gjK(X.H)+(gjK(X.D)!==gjK(S.D)?`, 일주 ${gjK(X.D)}`:'')]}}
+    for(let i=0;i<E.length-1;i++){const f=E[i],e=E[i+1];if(e-f<10)continue;const X=at(Math.floor((f+e)/2)-720);if(!X||!X.H)continue;const pv=rows.at(-1);if(pv&&pv.S.P.every((p,q)=>gjK(p)===gjK(X.P[q]))){pv.e=e;const w=pv.k.split(' <')[0];pv.k=pv.ek=`${w} <small>${ck(pv.f)}~${ck(e)}</small>`;pv.nm=`${w}(${ck(pv.f)}~${ck(e)})`;continue}const n=X.H.b===0?(f>=720?'밤 자시':'새벽 자시'):JIK[X.H.b]+'시',lb=`${n} <small>${ck(f)}~${ck(e)}</small>`;put(lb,lb,X,'h');const r=rows.at(-1);r.f=f;r.nm=`${n}(${ck(f)}~${ck(e)})`;r.d=[gjK(X.H)+(gjK(X.D)!==gjK(S.D)?`, 일주 ${gjK(X.D)}`:'')]}}
   return S._alt={rows,bOn,zOn}}
 function altText(S,easy){const A=altsOf(S),R=A.rows,out=[],rg=(f,nm)=>{const L=R.filter(r=>r.t==='me'||r.t==='n').map(f),lo=Math.min(...L),hi=Math.max(...L);return {w:hi-lo,t:lo===hi?`${nm} 등급은 ${lo}등급 그대로`:`${nm} 등급은 ${lo}에서 ${hi} 사이`}};
   if(S.known){out.push(easy?'태어난 시각이 틀리면 풀이도 달라진다. 얼마나 달라지는지 재 봤다.':'태어난 시각은 집안 기억과 증명서가 다를 때가 있다. 시각이 바뀌면 풀이가 어디까지 바뀌는지 재 봤다.');const Q=[A.bOn&&rg(r=>r.g,'사주'),A.zOn&&rg(r=>r.z,'자미두수')].filter(Boolean),big=A.bOn&&Q[0].w>=3||A.zOn&&Q.at(-1).w>=4,w=Math.max(...Q.map(q=>q.w));
