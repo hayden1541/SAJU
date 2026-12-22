@@ -123,7 +123,7 @@ details.opt summary{cursor:pointer;font-size:13px;color:var(--ink2);margin-top:6
 .pill{display:inline-block;padding:1px 7px;border-radius:6px;font-size:13px;color:#fff;margin:1px 2px}
 .pill.wood{background:var(--wood)}.pill.fire{background:var(--fire)}.pill.earth{background:var(--earth)}.pill.metal{background:#fff;color:#222;box-shadow:inset 0 0 0 1px #222}.pill.water{background:var(--water)}
 .actions{display:flex;gap:8px;flex-wrap:wrap}
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:9px 16px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9}
+.toast{position:fixed;left:50%;bottom:calc(100px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:#fff;padding:9px 16px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9}
 .toast.on{opacity:1}
 footer{font-size:12px;color:var(--ink2);padding:8px 4px 30px;line-height:1.6}
 footer b{color:var(--ink)}
@@ -261,8 +261,6 @@ footer b{color:var(--ink)}
 .i-seg button.on{background:#c9a050;color:#1c1613;font-weight:700}
 .i-chk{display:inline-flex;align-items:center;gap:5px;font-size:14px;color:#cdbf9f;white-space:nowrap}
 .i-opt summary{font-size:12.5px;color:#9b8c74;margin-top:8px;cursor:pointer}
-.i-saved{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
-.i-saved span{font-size:13px;border:1px solid #4a3d33;border-radius:999px;padding:4px 10px;color:#d8c9a8;cursor:pointer}
 .i-err{color:#f08a7a;font-size:14px;margin-top:6px;min-height:1em}
 
 .story.intro .st-scene{height:min(26vh,210px)}
@@ -394,7 +392,26 @@ html,body{background:#121110}
 .story .i-seg button.on{background:var(--btn);color:#121110;font-weight:500}
 .story .i-chk{color:var(--t2);font-family:var(--sans)}.story .i-chk input{accent-color:var(--ac)}
 .story .i-opt summary{font-family:var(--sans);color:var(--t2)}
-.story .i-saved span{border:0;box-shadow:inset 0 0 0 1px rgba(236,230,218,.14);color:var(--t2);font-family:var(--sans)}
+/* 저장한 사람 */
+.story .i-saved{margin-top:14px;font-family:var(--sans)}
+.story .i-saved .sl{font-size:12.5px;color:var(--t2);padding-bottom:6px;border-bottom:1px solid var(--ln)}
+.story .i-saved .sr{display:flex;align-items:stretch;min-height:52px;border-bottom:1px solid var(--ln)}
+.story .i-saved .sr.on{box-shadow:inset 2px 0 0 var(--ac)}.story .i-saved .sr.on .go{padding-left:10px}
+.story .i-saved button,.story .i-ed button{font-family:inherit;background:none;border:0;cursor:pointer;color:var(--t2);font-size:13.5px;-webkit-tap-highlight-color:transparent}
+.story .i-saved .go{flex:1;min-width:0;text-align:left;padding:7px 8px 7px 2px}
+.story .i-saved .go b{display:block;font-size:15px;font-weight:500;color:var(--tx);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.story .i-saved .go small{display:block;margin-top:2px;font-size:12px;color:var(--t2);font-variant-numeric:tabular-nums}
+.story .i-saved .ac{flex:0 0 auto;min-width:48px;padding:0 10px}
+.story .i-saved .ac.del{color:#e2907a}
+.story .i-saved .un{flex:1;min-width:0;text-align:left;align-self:center;font-size:13.5px;color:var(--t2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-left:2px}
+.story .i-saved .ac.undo{color:var(--tx);text-decoration:underline;text-underline-offset:4px}
+.story .i-saved .mr{width:100%;min-height:44px}
+.story .i-ed{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;padding-left:12px;margin-bottom:4px;font-family:var(--sans);font-size:14px;color:var(--tx);background:rgba(196,85,60,.12);border-radius:10px}
+.story .i-ed.hidden{display:none}
+.story .i-ed span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.story .i-ed button{flex:0 0 auto;min-height:44px;padding:0 14px}
+.story .i-saved button:focus-visible,.story .i-ed button:focus-visible{outline:2px solid var(--t2);outline-offset:-3px;border-radius:6px}
+@media (hover:hover){.story .i-saved button:hover,.story .i-ed button:hover{color:#eab49e}}
 .story .i-link{border:0;padding:8px 0;color:var(--t2);font-family:var(--sans);text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(236,230,218,.25)}
 .story .gh-p{border:0;border-top:1px solid var(--ln);border-radius:0;padding:12px 0}
 .story .gh-t{color:var(--t2);font-family:var(--sans);font-weight:500}
@@ -608,6 +625,7 @@ html,body{background:#121110}
     <div class="st-fade"></div><div class="st-hint" id="stHint"></div>
   </div>
   <div class="st-body"><div class="st-text" id="stText"></div><div class="st-form hidden" id="stForm">
+      <div class="i-ed hidden" id="i-ed"><span id="i-edT"></span><button type="button" id="i-edX">취소</button></div>
       <input type="text" id="i-name" placeholder="이름 (부를 이름)" maxlength="20">
       <div class="i-row"><div class="i-seg" id="i-gender"><button type="button" data-v="M" class="on">남</button><button type="button" data-v="F">여</button></div>
         <div class="i-seg" id="i-cal"><button type="button" data-v="solar" class="on">양력</button><button type="button" data-v="lunar">음력</button></div>
@@ -2802,7 +2820,8 @@ function womanSvg(){return `<svg viewBox="0 0 64 64" width="54" height="54"><pat
 // 저장·공유
 const KEY='halbae_saved_v1';
 function loadSaved(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return []}}
-function storeSaved(a){try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}}
+function storeSaved(a){try{localStorage.setItem(KEY,JSON.stringify(a));return true}catch(e){return false}}
+const samePerson=(a,b)=>!!a&&!!b&&(a.name||'')===(b.name||'')&&+a.y===+b.y&&+a.m===+b.m&&+a.d===+b.d;
 function drawSaved(){const a=loadSaved();$('savedWrap').classList.toggle('hidden',!a.length);
   $('saved').innerHTML=a.map((x,i)=>`<span class="chip" data-i="${i}"><b>${esc(x.name||'이름 없음')}</b> ${x.y}.${x.m}.${x.d}<button class="x" data-del="${i}" aria-label="삭제">✕</button></span>`).join('');
   $('saved').querySelectorAll('.chip').forEach(el=>el.onclick=e=>{if(e.target.dataset.del!=null){const a=loadSaved();a.splice(+e.target.dataset.del,1);storeSaved(a);drawSaved();return}
@@ -3159,22 +3178,46 @@ function introFill(i){stEl('i-name').value=i.name||'';isetSeg('i-gender','gender
   stEl('i-corr').value=i.corr||'127.5';stEl('i-ja').value=i.ja||'yaja';isetSeg('i-view','v',i.v||'saju');stEl('i-h').disabled=stEl('i-mi').disabled=!!i.unk}
 function introRead(){return {name:stEl('i-name').value.trim(),gender:IS.gender,cal:IS.cal,leap:stEl('i-leap').checked,y:stEl('i-y').value,m:stEl('i-m').value,d:stEl('i-d').value,
   h:stEl('i-h').value||0,mi:stEl('i-mi').value||0,unk:stEl('i-unk').checked,corr:stEl('i-corr').value,ja:stEl('i-ja').value,v:IS.v}}
-function submitIntro(){const i=introRead();const E=stEl('i-err');E.textContent='';
-  if(!i.y||!i.m||!i.d){E.textContent='생년월일을 적어 주거라.';return}
-  if(!i.unk&&stEl('i-h').value===''){E.textContent='태어난 시를 적거나 「시간 모름」에 체크하거라.';return}
-  if(i.v!=='saju'&&i.unk){E.textContent='자미두수는 태어난 시가 있어야 명반을 세울 수 있다. 시를 적거나 「사주」로 보거라.';return}
-  let S;try{S=compute(i)}catch(e){E.textContent=e.message||String(e);return}
-  if(i.v!=='saju'&&!zwOf(S)){E.textContent='자미두수는 음력 2049년까지만 명반을 세울 수 있다.';return}
-  fillForm(i);run(i,false);if(CUR)openStory(CUR)}
+function introCheck(i){const E=stEl('i-err');E.textContent='';const no=t=>{E.textContent=t;E.scrollIntoView({block:'nearest'});return null};
+  if(!i.y||!i.m||!i.d)return no('생년월일을 적어 주거라.');
+  if(!i.unk&&stEl('i-h').value==='')return no('태어난 시를 적거나 「시간 모름」에 체크하거라.');
+  if(i.v!=='saju'&&i.unk)return no('자미두수는 태어난 시가 있어야 명반을 세울 수 있다. 시를 적거나 「사주」로 보거라.');
+  let S;try{S=compute(i)}catch(e){return no(e.message||String(e))}
+  if(i.v!=='saju'&&!zwOf(S))return no('자미두수는 음력 2049년까지만 명반을 세울 수 있다.');
+  return S}
+function submitIntro(){if(IS.edit){saveEdit();return}const i=introRead();if(!introCheck(i))return;fillForm(i);run(i,false);if(CUR)openStory(CUR)}
+/* 저장한 사람: 누르면 바로 보기, 수정은 위 입력칸에서 고쳐 저장, 삭제는 바로 되돌릴 수 있다 */
+const savedKey=x=>JSON.stringify(x);
+function savedSub(x){const p=v=>String(v).padStart(2,'0');return [`${x.cal==='lunar'?'음력 ':''}${x.y}.${p(+x.m)}.${p(+x.d)}${x.cal==='lunar'&&x.leap?' 윤달':''}`,x.unk?'시 모름':`${p(+x.h||0)}:${p(+x.mi||0)}`,x.gender==='F'?'여':'남',{zw:'자미두수',both:'둘 다'}[x.v]||'사주'].join(' · ')}
+function drawIntroSaved(){const box=stEl('i-saved'),L=loadSaved(),U=IS.undo;const lim=IS.all?L.length:5;const nm=x=>esc(x.name||'이름 없음');
+  const rows=L.slice(0,lim).map((x,k)=>`<div class="sr${IS.edit===savedKey(x)?' on':''}"><button type="button" class="go" data-a="go" data-k="${k}"><b>${nm(x)}</b><small>${esc(savedSub(x))}</small></button><button type="button" class="ac" data-a="edit" data-k="${k}" aria-label="${nm(x)} 수정">수정</button><button type="button" class="ac del" data-a="del" data-k="${k}" aria-label="${nm(x)} 삭제">삭제</button></div>`);
+  if(U)rows.splice(Math.min(U.k,rows.length),0,`<div class="sr" role="status"><span class="un">${nm(U.x)} 지웠다</span><button type="button" class="ac undo" data-a="undo">되돌리기</button></div>`);
+  box.innerHTML=rows.length?`<div class="sl">저장한 사람</div>${rows.join('')}${L.length>lim?`<button type="button" class="mr" data-a="all">${L.length-lim}명 더 보기</button>`:''}`:''}
+function savedTap(e){const b=e.target.closest('button[data-a]');if(!b)return;const a=b.dataset.a,L=loadSaved(),k=+b.dataset.k,x=L[k];
+  if(a==='all'){IS.all=true;drawIntroSaved();return}
+  if(a==='undo'){const U=IS.undo;if(!U)return;L.splice(Math.min(U.k,L.length),0,U.x);if(storeSaved(L)){IS.undo=null;syncSaved()}else savedFail();return}
+  if(!x)return;
+  if(a==='go'){setEdit(null);introFill(x);submitIntro();return}
+  if(a==='edit'){IS.undo=null;if(!IS.edit)IS.before=introRead();introFill(x);setEdit(x);return}
+  if(a==='del'){L.splice(k,1);if(!storeSaved(L)){savedFail();return}if(IS.edit===savedKey(x))setEdit(null);IS.undo={x,k};dropHash(x);syncSaved()}}
+function savedFail(){stEl('i-err').textContent='이 브라우저가 저장 공간을 막아 놔서 바꾸지 못했다.'}
+function syncSaved(){drawIntroSaved();drawSaved()}
+// 지우거나 고친 사람이 주소에 남아 있으면 새로고침 때 옛 정보가 다시 열리므로 주소도 비운다
+function dropHash(x){if(samePerson(decodeHash(),x))history.replaceState(null,'',location.pathname+location.search)}
+function setEdit(x){IS.edit=x?savedKey(x):null;stEl('i-ed').classList.toggle('hidden',!x);stEl('i-err').textContent='';stEl('stNext').textContent=x?'고쳐서 저장':'사주 펼쳐 보기';
+  if(x){stEl('i-edT').textContent=`${x.name||'이름 없음'} 고치는 중`;stEl('i-ed').scrollIntoView({block:'start'})}drawIntroSaved()}
+function saveEdit(){const i=introRead(),S=introCheck(i);if(!S)return;const L=loadSaved(),k=L.findIndex(x=>savedKey(x)===IS.edit);const old=L[k];const N={...i,name:S.inp.name};
+  if(k<0)L.unshift(N);else L[k]=N;const out=L.filter(x=>x===N||!samePerson(x,N));if(!storeSaved(out)){savedFail();return}
+  if(old)dropHash(old);introFill(N);setEdit(null);syncSaved();toast('고쳤어요')}
 function introPage(){const m=new Date().getMonth()+1;const b=m%12;const sea=SEASON_OF(b);
   return {chap:'할배 만세력',form:true,scene:{sea,el:[0,1,3,4][sea],house:true,fx:['petal','ember','leaf','snow'][sea]},
     paras:[`허허, 왔구나. 오늘은 ${todayLine()}이니라. 이 할애비가 니 사주 좀 봐 주마.`,'<b>언제, 몇 시에</b> 태어났는지 적어 보거라. 시를 모르면 「시간 모름」에 체크하면 된다. 다 적었으면 아래 단추를 누르거라.']}}
 function openIntro(){ST.mode='solo';ST.S=null;ST.pages=[introPage()];ST.lastKey='';const o=stEl('story');o.classList.remove('hidden');document.body.style.overflow='hidden';
-  const sv=loadSaved();stEl('i-saved').innerHTML=sv.length?sv.slice(0,6).map((x,k)=>`<span data-k="${k}">${esc(x.name||'이름 없음')} · ${x.y}.${x.m}.${x.d}</span>`).join(''):'';
-  stEl('i-saved').querySelectorAll('span').forEach(el=>el.onclick=()=>{introFill(loadSaved()[+el.dataset.k]);submitIntro()});
+  IS.edit=IS.undo=null;IS.all=false;stEl('i-ed').classList.add('hidden');stEl('i-err').textContent='';drawIntroSaved();
   requestAnimationFrame(()=>showPage(0))}
 function initIntro(){stEl('i-corr').innerHTML=document.getElementById('f-corr').innerHTML;stEl('i-corr').value='127.5';
   iseg('i-gender','gender');iseg('i-cal','cal');iseg('i-view','v');stEl('i-unk').onchange=()=>{stEl('i-h').disabled=stEl('i-mi').disabled=stEl('i-unk').checked};
+  stEl('i-saved').onclick=savedTap;stEl('i-edX').onclick=()=>{if(IS.before)introFill(IS.before);setEdit(null)};
   stEl('stChart').onclick=closeStory;
   ['i-y','i-m','i-d','i-h','i-mi'].forEach(id=>stEl(id).addEventListener('keydown',e=>{if(e.key==='Enter')submitIntro()}));
   stEl('stForm').addEventListener('pointerdown',e=>e.stopPropagation());
