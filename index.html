@@ -495,7 +495,7 @@ html,body{background:#121110}
 }
 .tl{border:1px solid var(--line,#2c2824);border-radius:10px;overflow:hidden;margin-top:4px}.tl table{width:100%;border-collapse:collapse;font-family:var(--sans);font-size:12.5px}
 .tl th{font-weight:500;color:var(--t3);text-align:left;padding:7px 8px;border-bottom:1px solid #2c2824}.tl td{padding:7px 8px;border-top:1px solid #221f1c;color:var(--t2);vertical-align:top;line-height:1.4}
-.tl td:first-child{color:var(--t3);white-space:nowrap}.tl tr.now td{background:rgba(236,230,218,.05);color:var(--tx)}.tl em{font-style:normal;font-size:11px;margin-left:3px}.tl em.g{color:#8fc0a2}.tl em.b{color:#e2907a}.tl em.m{color:var(--t3)}
+.tl td:first-child{color:var(--t3);white-space:nowrap}.tl tr.now td{background:rgba(236,230,218,.05);color:var(--tx)}.tl td small{color:var(--t3);font-size:11px;margin-left:4px}.tl.alt td b{font-weight:600;color:var(--tx)}.tl.calc td b{font-weight:600;color:var(--tx)}.tl.alt td:nth-child(n+2){white-space:nowrap}.tl.alt td:first-child{white-space:normal;word-break:keep-all}.tl.alt small,.tl.alt th{white-space:nowrap}.tl em{font-style:normal;font-size:11px;margin-left:3px}.tl em.g{color:#8fc0a2}.tl em.b{color:#e2907a}.tl em.m{color:var(--t3)}
 .gd9{border:1px solid #2c2824;border-radius:12px;padding:16px 16px 13px;margin-top:6px;font-family:var(--sans)}.gd9+.gd9{margin-top:10px}
 .gd9 .gh{display:flex;align-items:baseline;gap:10px}.gd9 .gh span{color:var(--t2);font-size:13px;flex:1}.gd9 .gh b{font-family:"Noto Serif KR",serif;font-size:38px;line-height:1;font-weight:600;color:var(--tx)}.gd9 .gh small{font-size:16px;font-weight:500;margin-left:2px}.gd9 .gh em{font-family:"Noto Serif KR",serif;font-style:normal;color:var(--ac);font-size:20px;font-weight:600}
 .gd9 .gs{display:flex;gap:2px;margin:14px 0 13px}.gd9 .gs i{height:22px;background:#26221f;border-radius:2px;display:flex;align-items:center;justify-content:center;min-width:13px}.gd9 .gs u{text-decoration:none;font-style:normal;font-size:11px;color:#8b8378}.gd9 .gs i.on{background:var(--ac)}.gd9 .gs i.on u{color:#fff;font-weight:600}
@@ -555,12 +555,12 @@ html,body{background:#121110}
       <label class="chk"><input type="checkbox" id="f-unk"> 시간 모름</label>
     </div>
     <details class="opt">
-      <summary>시간 보정 · 자시 설정</summary>
+      <summary>태어난 곳 · 시간 설정</summary>
       <div class="row">
         <label>시간 보정</label>
         <select id="f-corr">
-          <option value="127.5" selected>동경 127.5° (−30분, 일반적)</option>
-          <option value="std">보정 안 함 (표준시 그대로)</option>
+          <option value="127.5" selected>한국 (동경 127.5°, −30분)</option>
+          <option value="std">한국 (보정 안 함, 시계 그대로)</option>
           <option value="126.98">서울 (−32분)</option>
           <option value="126.71">인천 (−33분)</option>
           <option value="127.38">대전 (−30분)</option>
@@ -661,23 +661,23 @@ html,body{background:#121110}
       <div class="i-row"><input type="number" id="i-h" placeholder="시" inputmode="numeric"><input type="number" id="i-mi" placeholder="분" inputmode="numeric"><label class="i-chk"><input type="checkbox" id="i-unk"> 시간 모름</label></div>
       <div class="i-row i-viewrow"><span class="i-vlab">보는 법</span><div class="i-seg" id="i-view"><button type="button" data-v="saju" class="on">사주</button><button type="button" data-v="zw">자미두수</button><button type="button" data-v="both">둘 다</button></div></div><p class="i-cap" id="i-viewC"></p>
       <div class="i-row i-viewrow"><span class="i-vlab">보기</span><div class="i-seg" id="i-len"><button type="button" data-v="easy" class="on">쉽게</button><button type="button" data-v="core">핵심만</button><button type="button" data-v="all">전체</button></div></div><p class="i-cap" id="i-lenC"></p>
-      <details class="i-opt"><summary>시간 보정 · 자시 설정</summary><div class="i-row"><select id="i-corr"></select></div><div class="i-row"><select id="i-ja"><option value="yaja">야자시 (보정한 시각 0시에 날짜 바뀜)</option><option value="tong">통자시 (보정한 시각 23시부터 다음 날)</option></select></div></details>
+      <details class="i-opt"><summary>태어난 곳 · 시간 설정 (해외 출생은 여기)</summary><div class="i-row"><select id="i-corr"></select></div><div class="i-row"><select id="i-ja"><option value="yaja">야자시 (보정한 시각 0시에 날짜 바뀜)</option><option value="tong">통자시 (보정한 시각 23시부터 다음 날)</option></select></div></details>
       <div class="i-saved" id="i-saved"></div>
       <div class="i-err" id="i-err"></div>
       <p class="i-cap">맞는다고 증명된 적 없는 옛날 방식이니 재미로 보거라. 적은 이름과 생일은 이 기기 안에서만 셈하고 밖으로 안 보낸다. 다만 링크를 남에게 주면 이름과 생년월일시도 같이 간다.</p>
       <button type="button" class="i-link" id="toGH">둘이 궁합 보기 →</button>
-      <details class="i-opt i-about"><summary>계산 기준과 풀이 근거</summary><p>절기 시각은 1900~2100년을 천문 계산으로 미리 구해 넣었고, 음력은 한국천문연구원 기준(1900~2049)입니다. 월주·년주는 절입 시각, 대운수는 절입까지 날수 ÷ 3(반올림)입니다. 격국은 『자평진전』, 강약·억부는 『적천수』, 조후는 『궁통보감』, 병약은 『명리정종』, 육친·십성은 『연해자평』, 십이운성·신살은 『삼명통회』, 납음은 해를 바탕으로 보던 옛 법을 따랐습니다. 궁성은 『연해자평』 논월령, 뿌리와 합충은 『자평진전』, 기운의 흐름은 『적천수』, 옛 구절은 『계선편』에서 가져왔습니다. 삼형·천라지망은 『삼명통회』, 자미두수 배치 이름은 『자미두수전서』를 따랐고, 귀문은 후대에 많이 쓰는 살이라 가볍게 넣었습니다. 갈래마다 매긴 점수는 이 앱이 정한 것입니다. 용신은 요즘식(억부, 몸 힘이 고르면 조후)과 옛 사례식(『적천수천미』·『명리정종(신봉통고)』에 실린 사주의 저자 판정)을 반씩 섞어 고릅니다. 이 셈을 맞출 때 쓰지 않은 근현대 책(서락오·위천리 등)의 사례 432건으로 재 보니 저자와 용신이 같은 게 41%, 희신까지 치면 57%였습니다. 아무렇게나 찍으면 23%와 44%입니다. 같은 사주를 두 책이 다룬 28쌍에서 저자끼리 용신이 겹친 것도 46%였습니다. 운의 좋고 나쁨은 책의 기록과 정반대로 나온 게 다섯에 하나꼴이었습니다. 이 사례는 열에 여덟이 서락오 한 사람의 글이라 치우침이 있습니다. 점수와 그래프는 재미로 보세요.</p><p><b>개인정보와 저작권</b><br>· 이름과 생년월일시는 이 기기 안에서만 계산하고 서버로 보내지 않습니다. 저장 단추를 눌렀을 때만 이 브라우저에 남고, 첫 화면에서 지울 수 있습니다.<br>· 주소창과 「링크 복사」에는 이름·성별·생년월일시가 그대로 들어갑니다. 「AI 풀이용 복사」 글에도 들어갑니다.<br>· 글꼴을 받을 때 구글 글꼴 서버에 접속합니다. 글꼴은 Noto Serif KR, IBM Plex Sans KR이고 둘 다 SIL 오픈 폰트 라이선스입니다.<br>· 자미두수 별 밝기 표는 공개 라이브러리 iztro(MIT)의 기본값과 같습니다.</p><p><b>학파가 갈리는 대목에서 이 앱이 고른 쪽</b><br>· 십이운성: 음간은 거꾸로 돕니다. 무토는 병화, 기토는 정화와 같이 봅니다.<br>· 지장간 날수: 7·7·16, 9·3·18, 10·20일로 나눕니다. 『삼명통회』는 날수가 다르고, 못박는 데 반대했습니다.<br>· 양인은 양간만 봅니다. 괴강은 임술까지 다섯 날을 넣는 요즘 기준입니다. 고란은 다섯 날만 봅니다. 백호는 『삼명통회』에 표가 없는 후대의 살입니다.<br>· 진술축미끼리의 충은 창고가 열린다고 봅니다. 『삼명통회』는 그렇게 적었지만 『자평진전』은 믿지 않았습니다.<br>· 조후는 『궁통보감』을 후대에 추린 표를 씁니다. 갑목 가을달처럼 본문과 으뜸 글자가 다른 칸이 몇 있습니다.<br>· 남자의 자식은 글에선 『연해자평』대로 관성으로 풀고, 등급은 식상으로 보는 임철초 설을 반 섞었습니다.<br>· 병은 가장 넘치는 기운으로 봅니다. 장남은 원국에서 해가 되는 글자를 넓게 병이라 했습니다.</p></details>
+      <details class="i-opt i-about"><summary>계산 기준과 풀이 근거</summary><p>절기 시각은 1900~2100년을 천문 계산으로 미리 구해 넣었고, 음력은 한국천문연구원 기준(1900~2049)입니다. 월주·년주는 절입 시각, 대운수는 절입까지 날수 ÷ 3(반올림)입니다. 해외 출생은 도시의 경도와 기기에 든 시간대 자료로 셈합니다. 태어난 시각이 두 시간 다르면 사주는 열에 서넛, 자미두수는 열에 다섯이 등급이 둘 이상 바뀝니다(3천 명 시험). 시각을 모르거나 어림잡아 넣었다면 그만큼 덜 믿으세요. 격국은 『자평진전』, 강약·억부는 『적천수』, 조후는 『궁통보감』, 병약은 『명리정종』, 육친·십성은 『연해자평』, 십이운성·신살은 『삼명통회』, 납음은 해를 바탕으로 보던 옛 법을 따랐습니다. 궁성은 『연해자평』 논월령, 뿌리와 합충은 『자평진전』, 기운의 흐름은 『적천수』, 옛 구절은 『계선편』에서 가져왔습니다. 삼형·천라지망은 『삼명통회』, 자미두수 배치 이름은 『자미두수전서』를 따랐고, 귀문은 후대에 많이 쓰는 살이라 가볍게 넣었습니다. 갈래마다 매긴 점수는 이 앱이 정한 것입니다. 용신은 요즘식(억부, 몸 힘이 고르면 조후)과 옛 사례식(『적천수천미』·『명리정종(신봉통고)』에 실린 사주의 저자 판정)을 반씩 섞어 고릅니다. 이 셈을 맞출 때 쓰지 않은 근현대 책(서락오·위천리 등)의 사례 432건으로 재 보니 저자와 용신이 같은 게 41%, 희신까지 치면 57%였습니다. 아무렇게나 찍으면 23%와 44%입니다. 같은 사주를 두 책이 다룬 28쌍에서 저자끼리 용신이 겹친 것도 46%였습니다. 운의 좋고 나쁨은 책의 기록과 정반대로 나온 게 다섯에 하나꼴이었습니다. 이 사례는 열에 여덟이 서락오 한 사람의 글이라 치우침이 있습니다. 점수와 그래프는 재미로 보세요.</p><p><b>개인정보와 저작권</b><br>· 이름과 생년월일시는 이 기기 안에서만 계산하고 서버로 보내지 않습니다. 저장 단추를 눌렀을 때만 이 브라우저에 남고, 첫 화면에서 지울 수 있습니다.<br>· 주소창과 「링크 복사」에는 이름·성별·생년월일시가 그대로 들어갑니다. 「AI 풀이용 복사」 글에도 들어갑니다.<br>· 글꼴을 받을 때 구글 글꼴 서버에 접속합니다. 글꼴은 Noto Serif KR, IBM Plex Sans KR이고 둘 다 SIL 오픈 폰트 라이선스입니다.<br>· 자미두수 별 밝기 표는 공개 라이브러리 iztro(MIT)의 기본값과 같습니다.</p><p><b>학파가 갈리는 대목에서 이 앱이 고른 쪽</b><br>· 십이운성: 음간은 거꾸로 돕니다. 무토는 병화, 기토는 정화와 같이 봅니다.<br>· 지장간 날수: 7·7·16, 9·3·18, 10·20일로 나눕니다. 『삼명통회』는 날수가 다르고, 못박는 데 반대했습니다.<br>· 양인은 양간만 봅니다. 괴강은 임술까지 다섯 날을 넣는 요즘 기준입니다. 고란은 다섯 날만 봅니다. 백호는 『삼명통회』에 표가 없는 후대의 살입니다.<br>· 진술축미끼리의 충은 창고가 열린다고 봅니다. 『삼명통회』는 그렇게 적었지만 『자평진전』은 믿지 않았습니다.<br>· 조후는 『궁통보감』을 후대에 추린 표를 씁니다. 갑목 가을달처럼 본문과 으뜸 글자가 다른 칸이 몇 있습니다.<br>· 남자의 자식은 글에선 『연해자평』대로 관성으로 풀고, 등급은 식상으로 보는 임철초 설을 반 섞었습니다.<br>· 병은 가장 넘치는 기운으로 봅니다. 장남은 원국에서 해가 되는 글자를 넓게 병이라 했습니다.</p></details>
     </div><div class="st-form hidden" id="stFormGH"><div class="gh-p"><div class="gh-t">첫 번째 사람</div><input type="text" id="ga-name" placeholder="이름" maxlength="20">
       <div class="i-row"><div class="i-seg" id="ga-gender"><button type="button" data-v="M" class="on">남</button><button type="button" data-v="F">여</button></div>
         <div class="i-seg" id="ga-cal"><button type="button" data-v="solar" class="on">양력</button><button type="button" data-v="lunar">음력</button></div>
         <label class="i-chk hidden" id="ga-leapWrap"><input type="checkbox" id="ga-leap"> 윤달</label></div>
       <div class="i-row"><input type="number" id="ga-y" placeholder="년" inputmode="numeric" class="w4"><input type="number" id="ga-m" placeholder="월" inputmode="numeric"><input type="number" id="ga-d" placeholder="일" inputmode="numeric"></div>
-      <div class="i-row"><input type="number" id="ga-h" placeholder="시" inputmode="numeric"><input type="number" id="ga-mi" placeholder="분" inputmode="numeric"><label class="i-chk"><input type="checkbox" id="ga-unk"> 시간 모름</label></div></div><div class="gh-p"><div class="gh-t">두 번째 사람</div><input type="text" id="gb-name" placeholder="이름" maxlength="20">
-      <div class="i-row"><div class="i-seg" id="gb-gender"><button type="button" data-v="M" class="on">남</button><button type="button" data-v="F">여</button></div>
+      <div class="i-row"><input type="number" id="ga-h" placeholder="시" inputmode="numeric"><input type="number" id="ga-mi" placeholder="분" inputmode="numeric"><label class="i-chk"><input type="checkbox" id="ga-unk"> 시간 모름</label></div><div class="i-row"><select id="ga-corr"></select></div></div><div class="gh-p"><div class="gh-t">두 번째 사람</div><input type="text" id="gb-name" placeholder="이름" maxlength="20">
+      <div class="i-row"><div class="i-seg" id="gb-gender"><button type="button" data-v="M">남</button><button type="button" data-v="F" class="on">여</button></div>
         <div class="i-seg" id="gb-cal"><button type="button" data-v="solar" class="on">양력</button><button type="button" data-v="lunar">음력</button></div>
         <label class="i-chk hidden" id="gb-leapWrap"><input type="checkbox" id="gb-leap"> 윤달</label></div>
       <div class="i-row"><input type="number" id="gb-y" placeholder="년" inputmode="numeric" class="w4"><input type="number" id="gb-m" placeholder="월" inputmode="numeric"><input type="number" id="gb-d" placeholder="일" inputmode="numeric"></div>
-      <div class="i-row"><input type="number" id="gb-h" placeholder="시" inputmode="numeric"><input type="number" id="gb-mi" placeholder="분" inputmode="numeric"><label class="i-chk"><input type="checkbox" id="gb-unk"> 시간 모름</label></div></div><div class="i-err" id="gh-err"></div><button type="button" class="i-link" id="toSolo">← 혼자 볼래요</button></div><div class="st-grid" id="stGrid"></div></div>
+      <div class="i-row"><input type="number" id="gb-h" placeholder="시" inputmode="numeric"><input type="number" id="gb-mi" placeholder="분" inputmode="numeric"><label class="i-chk"><input type="checkbox" id="gb-unk"> 시간 모름</label></div><div class="i-row"><select id="gb-corr"></select></div></div><div class="i-err" id="gh-err"></div><button type="button" class="i-link" id="toSolo">← 혼자 볼래요</button></div><div class="st-grid" id="stGrid"></div></div>
   <div class="st-modes hidden" id="stModes" role="menu"></div><div class="st-gl hidden" id="stGl" role="dialog" aria-live="polite"></div>
   <div class="st-nav"><button id="stPrev">이전</button><button id="stNext">다음</button></div>
 </div>
@@ -738,6 +738,23 @@ function dayToLunar(n){for(let i=LUNAR.length-1;i>=0;i--){const Y=LUNAR[i];if(n>
 const DST=[[194806010000,194809130000],[194904030000,194909110000],[195004010000,195009100000],[195105060000,195109090000],
   [195505050000,195509090000],[195605200000,195609300000],[195705050000,195709220000],[195805040000,195809210000],
   [195905030000,195909200000],[196005010000,196009180000],[198705100200,198710110300],[198805080200,198810090300]];
+/* 해외 출생: 도시 → [이름, 시간대, 경도, 남반구면 1]. 시계는 기기에 든 시간대 자료(Intl)로 되돌린다 */
+const CITY={TYO:['도쿄','Asia/Tokyo',139.69],OSA:['오사카','Asia/Tokyo',135.5],FUK:['후쿠오카','Asia/Tokyo',130.4],BJS:['베이징','Asia/Shanghai',116.41],SHA:['상하이','Asia/Shanghai',121.47],TAO:['칭다오','Asia/Shanghai',120.38],SHE:['선양','Asia/Shanghai',123.43],YNJ:['옌지','Asia/Shanghai',129.51],CAN:['광저우','Asia/Shanghai',113.26],HKG:['홍콩','Asia/Hong_Kong',114.17],TPE:['타이베이','Asia/Taipei',121.56],ULN:['울란바토르','Asia/Ulaanbaatar',106.92],FNJ:['평양','Asia/Pyongyang',125.75],
+  SIN:['싱가포르','Asia/Singapore',103.82],KUL:['쿠알라룸푸르','Asia/Kuala_Lumpur',101.69],BKK:['방콕','Asia/Bangkok',100.5],HAN:['하노이','Asia/Bangkok',105.85],SGN:['호치민','Asia/Ho_Chi_Minh',106.7],MNL:['마닐라','Asia/Manila',120.98],JKT:['자카르타','Asia/Jakarta',106.85,1],DEL:['델리','Asia/Kolkata',77.21],BOM:['뭄바이','Asia/Kolkata',72.88],MAA:['첸나이','Asia/Kolkata',80.27],KTM:['카트만두','Asia/Kathmandu',85.32],
+  DXB:['두바이','Asia/Dubai',55.27],RUH:['리야드','Asia/Riyadh',46.68],IST:['이스탄불','Europe/Istanbul',28.98],TAS:['타슈켄트','Asia/Tashkent',69.24],ALA:['알마티','Asia/Almaty',76.95],VVO:['블라디보스토크','Asia/Vladivostok',131.89],UUS:['유즈노사할린스크','Asia/Sakhalin',142.74],MOW:['모스크바','Europe/Moscow',37.62],
+  LON:['런던','Europe/London',-.13],PAR:['파리','Europe/Paris',2.35],FRA:['프랑크푸르트','Europe/Berlin',8.68],BER:['베를린','Europe/Berlin',13.4],MAD:['마드리드','Europe/Madrid',-3.7],ROM:['로마','Europe/Rome',12.5],AMS:['암스테르담','Europe/Amsterdam',4.9],VIE:['빈','Europe/Vienna',16.37],ZRH:['취리히','Europe/Zurich',8.54],
+  NYC:['뉴욕','America/New_York',-74.01],WAS:['워싱턴','America/New_York',-77.04],ATL:['애틀랜타','America/New_York',-84.39],CHI:['시카고','America/Chicago',-87.63],HOU:['휴스턴','America/Chicago',-95.37],DFW:['댈러스','America/Chicago',-96.8],DEN:['덴버','America/Denver',-104.99],SEA:['시애틀','America/Los_Angeles',-122.33],SFO:['샌프란시스코','America/Los_Angeles',-122.42],LAX:['로스앤젤레스','America/Los_Angeles',-118.24],HNL:['호놀룰루','Pacific/Honolulu',-157.86],YYZ:['토론토','America/Toronto',-79.38],YVR:['밴쿠버','America/Vancouver',-123.12],
+  MEX:['멕시코시티','America/Mexico_City',-99.13],SAO:['상파울루','America/Sao_Paulo',-46.63,1],BUE:['부에노스아이레스','America/Argentina/Buenos_Aires',-58.38,1],SCL:['산티아고','America/Santiago',-70.65,1],LIM:['리마','America/Lima',-77.04,1],CAI:['카이로','Africa/Cairo',31.24],NBO:['나이로비','Africa/Nairobi',36.82,1],JNB:['요하네스버그','Africa/Johannesburg',28.05,1],SYD:['시드니','Australia/Sydney',151.21,1],MEL:['멜버른','Australia/Melbourne',144.96,1],BNE:['브리즈번','Australia/Brisbane',153.03,1],AKL:['오클랜드','Pacific/Auckland',174.76,1]};
+const CITY_G=[['해외 · 일본·중국·몽골',['TYO','OSA','FUK','BJS','SHA','TAO','SHE','YNJ','CAN','HKG','TPE','ULN','FNJ']],['해외 · 동남아·인도',['SIN','KUL','BKK','HAN','SGN','MNL','JKT','DEL','BOM','MAA','KTM']],['해외 · 중동·중앙아시아·러시아',['DXB','RUH','IST','TAS','ALA','VVO','UUS','MOW']],['해외 · 유럽',['LON','PAR','FRA','BER','MAD','ROM','AMS','VIE','ZRH']],['해외 · 미국·캐나다',['NYC','WAS','ATL','CHI','HOU','DFW','DEN','SEA','SFO','LAX','HNL','YYZ','YVR']],['해외 · 중남미·아프리카·오세아니아',['MEX','SAO','BUE','SCL','LIM','CAI','NBO','JNB','SYD','MEL','BNE','AKL']]];
+const cityOf=c=>typeof c==='string'&&c.startsWith('x:')&&Object.prototype.hasOwnProperty.call(CITY,c.slice(2))?CITY[c.slice(2)]:null;
+const cityOpts=()=>CITY_G.map(([g,L])=>`<optgroup label="${g}">${L.map(c=>`<option value="x:${c}">${CITY[c][0]}</option>`).join('')}</optgroup>`).join('');
+const TZF={},TZN={};
+function tzOff(z,ms){let f=TZF[z];if(!f){try{f=TZF[z]=new Intl.DateTimeFormat('en-US',{timeZone:z,hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',second:'numeric'})}catch(e){throw new Error('이 기기에는 그 도시의 시계 자료가 없어요. 태어난 시각을 한국 시각으로 바꿔서 넣어 주세요.')}}
+  const o={};f.formatToParts(new Date(ms)).forEach(p=>o[p.type]=+p.value);return Math.round((Date.UTC(o.year,o.month-1,o.day,o.hour%24,o.minute,o.second)-Math.floor(ms/1000)*1000)/6e4)}
+function tzDst(z,ms){const f=TZN[z]||(TZN[z]=new Intl.DateTimeFormat('en-US',{timeZone:z,timeZoneName:'long'}));const p=f.formatToParts(new Date(ms)).find(x=>x.type==='timeZoneName');return p&&/Daylight|Summer/.test(p.value)?60:0}
+/* 벽시계 시각이 세계시보다 몇 분 빠른가. 시계를 되돌리는 날 두 번 오는 시각은 앞의 것으로 본다 */
+function wallOff(city,y,m,d,h,mi){if(!city)return {std:krStd(y,m,d,h,mi),dst:krDst(y,m,d,h,mi)};const z=city[1],w=Date.UTC(y,m-1,d,h,mi),a=tzOff(z,w-864e5),b=tzOff(z,w+864e5),o=[a,b].find(x=>tzOff(z,w-x*6e4)===x)??a,ds=tzDst(z,w-o*6e4);return {std:o-ds,dst:ds}}
+function wallAt(city,ms){let o=city?tzOff(city[1],ms):540;if(!city)for(let i=0;i<3;i++){const t=new Date(ms+o*6e4),a=[t.getUTCFullYear(),t.getUTCMonth()+1,t.getUTCDate(),t.getUTCHours(),t.getUTCMinutes()];o=krStd(...a)+krDst(...a)}return new Date(ms+o*6e4)}
 function krStd(y,m,d,h,mi){const v=y*1e8+m*1e6+d*1e4+h*100+mi;
   if(v<190804010000)return 508; // 표준시가 없던 때: 서울 지방시(+8:28)
   if(v>=190804010000&&v<191201010000)return 510;if(v>=195403210000&&v<196108100000)return 510;return 540}
@@ -827,7 +844,7 @@ function specials(dm,mb,pillars){ // pillars: array {s,b} or null, index 0시 1�
 function compute(inp0){
   const inp={...inp0};inp.name=String(inp.name||'').replace(/[<>&"'`\\]/g,'').replace(/\s+/g,' ').trim().slice(0,20);
   inp.gender=inp.gender==='F'?'F':'M';inp.cal=inp.cal==='lunar'?'lunar':'solar';inp.ja=inp.ja==='tong'?'tong':'yaja';
-  const cv=parseFloat(inp.corr);inp.corr=inp.corr==='std'?'std':(isFinite(cv)&&cv>=110&&cv<=145?String(cv):'127.5');
+  const cv=parseFloat(inp.corr);inp.corr=inp.corr==='std'||cityOf(inp.corr)?inp.corr:(isFinite(cv)&&cv>=110&&cv<=145?String(cv):'127.5');
   inp.unk=!!inp.unk&&inp.unk!=='0';inp.leap=!!inp.leap&&inp.leap!=='0';inp.v=['zw','both'].includes(inp.v)?inp.v:'saju';
   if(inp.h!==''&&inp.h!=null)inp.h=Math.floor(+inp.h);if(inp.mi!==''&&inp.mi!=null)inp.mi=Math.floor(+inp.mi);
   let y=+inp.y,m=+inp.m,d=+inp.d;let lunar=null;
@@ -843,7 +860,7 @@ function compute(inp0){
   }
   const known=!inp.unk;const h=known?+inp.h:12,mi=known?+(inp.mi||0):0;
   if(known&&!(h>=0&&h<=23&&mi>=0&&mi<=59))throw new Error('시간을 확인해 주세요.');
-  const std=krStd(y,m,d,h,mi),dst=krDst(y,m,d,h,mi);
+  const city=cityOf(inp.corr),{std,dst}=wallOff(city,y,m,d,h,mi);
   const utc=Date.UTC(y,m-1,d,h,mi)-(std+dst)*6e4;
   const tmin=(utc-EPOCH_MS)/6e4;
   let lo=0,hi=JQ.length-1;while(lo<hi){const mid=(lo+hi+1)>>1;if(JQ[mid]<=tmin)lo=mid;else hi=mid-1}
@@ -851,7 +868,7 @@ function compute(inp0){
   const sajuYear=ji===0?jy-1:jy;
   const yi=mod(sajuYear-4,60);const Y={s:yi%10,b:yi%12};
   const mb=(ji+1)%12;const M={s:((Y.s%5)*2+2+mod(mb-2,12))%10,b:mb};
-  const shift=inp.corr==='std'?std*6e4:(+inp.corr)/15*36e5;
+  const shift=city?city[2]/15*36e5:inp.corr==='std'?std*6e4:(+inp.corr)/15*36e5;
   const L=new Date(utc+shift);const LH=L.getUTCHours(),LM=L.getUTCMinutes();
   let dn=Math.floor((utc+shift)/864e5)-EPOCH_DAY;
   if(known&&inp.ja==='tong'&&LH>=23)dn++;
@@ -868,20 +885,22 @@ function compute(inp0){
   // 월령(사령)
   const daysIn=(tmin-JQ[k])/1440;let acc=0,saryeong=JJG[mb][JJG[mb].length-1][0];
   for(const [s,dd] of JJG[mb]){acc+=dd;if(daysIn<acc){saryeong=s;break}}
-  let jqAmbig=null;if(!known){const d0=(Date.UTC(y,m-1,d,0,0)-(std+krDst(y,m,d,0,0))*6e4-EPOCH_MS)/6e4;
-    for(let q=Math.max(0,k-1);q<=Math.min(JQ.length-1,k+1);q++){if(JQ[q]>=d0&&JQ[q]<d0+1440){const lt=new Date(EPOCH_MS+JQ[q]*6e4+(std+krDst(y,m,d,0,0))*6e4);jqAmbig={name:JQ_NAME[q%12],h:lt.getUTCHours(),mi:lt.getUTCMinutes(),after:JQ[q]>tmin}}}}
-  let ezn='';const tnote=[];if(known){if(dst)tnote.push('니가 난 때는 나라에서 시계를 한 시간 앞당겨 쓰던 서머타임이었다. 그걸 되돌려 셈했으니, 이걸 안 챙긴 만세력과는 시주가 다를 수 있다.');if(std!==540&&y>=1954&&inp.corr!=='std')tnote.push('그때 우리 시계는 지금보다 삼십 분 늦었다. 그걸 따져서 셈했다.');const bk=(q,w)=>Math.floor((q*60+w+60)/120)%12,b0=bk(((h*60+mi-(dst?60:0)+1440)%1440)/60|0,((h*60+mi-(dst?60:0)+1440)%1440)%60),b1=bk(LH,LM),night=LH===23,cross=night&&h<3,tong=inp.ja==='tong';
-    if(cross)tnote.push(tong?'니는 밤 열두 시 언저리에 났다. 하늘 시각으로 되돌리면 아직 전날 밤인데, 통자시로 골랐으니 다음 날로 쳤다.':'니는 밤 열두 시 언저리에 났다. 하늘 시각으로 되돌리면 아직 전날 밤이라, 일주를 전날로 세웠다. 『삼명통회』 권2에 자시의 앞 절반은 어제, 뒤 절반은 오늘이라고 적혀 있어 그걸 따랐다. 시계 자정에 날을 바꾸거나 자시가 들면 바로 다음 날로 치는 만세력에선 일주가 하루 뒤로 나온다. 그렇게 보는 이도 많으니, 첫 화면의 「시간 보정 · 자시 설정」에서 통자시로 바꿔 두 쪽을 다 보거라.');
-    else if(night)tnote.push(tong?'니는 자정 전 자시에 났다. 통자시로 골랐으니 일주를 다음 날로 세웠다.':'니는 자정 전 자시에 났다. 날은 자정에 바뀐다고 보고 일주를 그날로 세웠다. 이걸 야자시라 한다. 『삼명통회』 권2에 자시의 앞 절반은 어제, 뒤 절반은 오늘이라고 적혀 있어 그걸 따랐다. 자시가 들면 바로 다음 날로 치는 만세력에선 일주가 하루 뒤로 나온다. 그렇게 보는 이도 많으니, 첫 화면의 「시간 보정 · 자시 설정」에서 통자시로 바꿔 두 쪽을 다 보거라.');
-    if(b0!==b1)tnote.push(`해의 움직임에 맞춰 시각을 되돌렸더니 시지가 ${JI[b0]}에서 ${JI[b1]}${JIK[b1]==='술'?'로':P_(JIK[b1],'으로','로')} 넘어갔다. 시각을 되돌리지 않는 만세력과는 시주가 다르게 나온다.`);
-    if(night&&!tong)ezn='니는 밤 열두 시 언저리에 났다. 할애비는 옛 책 『삼명통회』를 따라 한밤중을 지나야 다음 날로 친다. 다르게 치는 앱에선 여덟 글자 가운데 둘이 달라진다. 첫 화면 「시간 보정 · 자시 설정」에서 통자시로 바꾸면 그쪽 풀이도 볼 수 있다.';
+  let jqAmbig=null;if(!known){const w0=wallOff(city,y,m,d,0,0),o0=w0.std+w0.dst,d0=(Date.UTC(y,m-1,d,0,0)-o0*6e4-EPOCH_MS)/6e4;
+    for(let q=Math.max(0,k-1);q<=Math.min(JQ.length-1,k+1);q++){if(JQ[q]>=d0&&JQ[q]<d0+1440){const lt=new Date(EPOCH_MS+JQ[q]*6e4+o0*6e4);jqAmbig={name:JQ_NAME[q%12],h:lt.getUTCHours(),mi:lt.getUTCMinutes(),after:JQ[q]>tmin}}}}
+  let ezn='',bdr={};const tnote=[],south=' 남쪽 나라는 철이 거꾸로라 달을 뒤집어 보자는 쪽도 있는데, 여기선 뒤집지 않았다.';if(city)tnote.push(`니는 ${city[0]}에서 났다 하니, 그곳 시계와 그곳 해를 따져 셈했다. 한국에서 난 걸로 넣은 풀이와는 다르다.${city[3]?south:''}`);if(known){if(dst)tnote.push('니가 난 때는 나라에서 시계를 한 시간 앞당겨 쓰던 서머타임이었다. 그걸 되돌려 셈했으니, 이걸 안 챙긴 만세력과는 시주가 다를 수 있다.');if(!city&&std!==540&&y>=1954&&inp.corr!=='std')tnote.push('그때 우리 시계는 지금보다 삼십 분 늦었다. 그걸 따져서 셈했다.');const bk=(q,w)=>Math.floor((q*60+w+60)/120)%12,b0=bk(((h*60+mi-(dst?60:0)+1440)%1440)/60|0,((h*60+mi-(dst?60:0)+1440)%1440)%60),b1=bk(LH,LM),night=LH===23,dDay=Math.floor((utc+shift)/864e5)-Date.UTC(y,m-1,d)/864e5,cross=night&&dDay<0,tong=inp.ja==='tong';bdr={night,tong,hb:b0!==b1};
+    if(dDay>0)tnote.push('해의 시각으로 고치면 벌써 자정을 넘겼다. 그래서 일주를 다음 날로 세웠다.');
+    if(cross)tnote.push(tong?'니는 밤 열두 시 언저리에 났다. 하늘 시각으로 되돌리면 아직 전날 밤인데, 통자시로 골랐으니 다음 날로 쳤다.':'니는 밤 열두 시 언저리에 났다. 하늘 시각으로 되돌리면 아직 전날 밤이라, 일주를 전날로 세웠다. 『삼명통회』 권2에 자시의 앞 절반은 어제, 뒤 절반은 오늘이라고 적혀 있어 그걸 따랐다. 시계 자정에 날을 바꾸거나 자시가 들면 바로 다음 날로 치는 만세력에선 일주가 하루 뒤로 나온다. 그렇게 보는 이도 많으니, 첫 화면의 「태어난 곳 · 시간 설정」에서 통자시로 바꿔 두 쪽을 다 보거라.');
+    else if(night)tnote.push(tong?'니는 자정 전 자시에 났다. 통자시로 골랐으니 일주를 다음 날로 세웠다.':'니는 자정 전 자시에 났다. 날은 자정에 바뀐다고 보고 일주를 그날로 세웠다. 이걸 야자시라 한다. 『삼명통회』 권2에 자시의 앞 절반은 어제, 뒤 절반은 오늘이라고 적혀 있어 그걸 따랐다. 자시가 들면 바로 다음 날로 치는 만세력에선 일주가 하루 뒤로 나온다. 그렇게 보는 이도 많으니, 첫 화면의 「태어난 곳 · 시간 설정」에서 통자시로 바꿔 두 쪽을 다 보거라.');
+    if(b0!==b1)tnote.push(`해의 움직임에 맞춰 시각을 고쳤더니 시지가 ${JI[b0]}에서 ${JI[b1]}${JIK[b1]==='술'?'로':P_(JIK[b1],'으로','로')} 넘어갔다. 시각을 고치지 않는 만세력과는 시주가 다르게 나온다.`);
+    if(night&&!tong)ezn='니는 밤 열두 시 언저리에 났다. 할애비는 옛 책 『삼명통회』를 따라 한밤중을 지나야 다음 날로 친다. 다르게 치는 앱에선 여덟 글자 가운데 둘이 달라진다. 첫 화면 「태어난 곳 · 시간 설정」에서 통자시로 바꾸면 그쪽 풀이도 볼 수 있다.';
     else if(dst&&bk(h,mi)!==b1)ezn='니가 난 때는 여름에 시계를 한 시간 당겨 쓰던 해다. 그걸 되돌리고 봤다. 안 되돌리는 앱에선 여덟 글자 가운데 둘이 다르게 나올 수 있다.';
-    else if(b0!==b1)ezn='할애비는 해가 뜨고 지는 때에 맞춰 태어난 시각을 삼십 분쯤 되돌려 본다. 안 되돌리는 앱에선 여덟 글자 가운데 둘이 다르게 나올 수 있다.';
+    else if(b0!==b1)ezn=`할애비는 해가 뜨고 지는 때에 맞춰 태어난 시각을 ${city?'고쳐':'삼십 분쯤 되돌려'} 본다. 안 ${city?'고치는':'되돌리는'} 앱에선 여덟 글자 가운데 둘이 다르게 나올 수 있다.`;
     const near=[k,k+1].filter(q=>q<JQ.length).map(q=>({q,g:Math.round(Math.abs(JQ[q]-tmin))})).sort((a,b)=>a.g-b.g)[0];
-    if(near&&near.g<=90){const lt=new Date(EPOCH_MS+JQ[near.q]*6e4+(std+dst)*6e4),nm=JQ_NAME[near.q%12],lh=lt.getUTCHours(),hm=`${lh<5?'새벽':lh<12?'아침':lh<18?'낮':'밤'} ${lh%12||12}시${lt.getUTCMinutes()?' '+lt.getUTCMinutes()+'분':''}`,be=near.q===k+1,yr=near.q%12===1,tm=near.g?`니는 그보다 ${near.g}분 ${be?'먼저':'늦게'} 났다`:'니는 바로 그때 났다';
+    if(near&&near.g<=90){bdr.near={g:near.g,be:near.q===k+1,nm:JQ_NAME[near.q%12]};const lt=new Date(EPOCH_MS+JQ[near.q]*6e4+(std+dst)*6e4),nm=JQ_NAME[near.q%12],lh=lt.getUTCHours(),hm=`${lh<5?'새벽':lh<12?'아침':lh<18?'낮':'밤'} ${lh%12||12}시${lt.getUTCMinutes()?' '+lt.getUTCMinutes()+'분':''}`,be=near.q===k+1,yr=near.q%12===1,tm=near.g?`니는 그보다 ${near.g}분 ${be?'먼저':'늦게'} 났다`:'니는 바로 그때 났다';
       tnote.push(`사주의 달은 절기가 드는 때에 바뀐다. 그날 시계로 ${hm}에 ${nm}${P_(nm,'이','가')} 들었고, ${tm}. 그래서 ${yr?'년주와 월주':'월주'}를 절기 ${be?'앞':'뒤'}의 것으로 세웠다. 태어난 시각이 조금만 달라도 여기가 바뀐다.${dst?' 서머타임을 안 되돌리고 견주는 만세력과도 다를 수 있다.':''}`);
       ezn=`${yr?'사주에서는 해가 1월 1일이 아니라 입춘에 바뀐다.':'사주에서는 달이 1일이 아니라 절기에 바뀐다.'} 니는 그 고비에, ${near.g?(be?`바뀌기 ${near.g}분 전에`:`바뀌고 ${near.g}분 뒤에`):'바로 바뀌는 때에'} 났다. 태어난 시각이 조금만 달라도 풀이가 바뀌니, 적은 시각이 맞는지 확인하거라. 다른 앱에선 글자가 다르게 나올 수 있다.`}}
-  const S={inp,known,tnote,ezn,tmin,jqAmbig,dn,solar:{y,m,d,h,mi},lunar,P,dm,Y,M,D,H,sajuYear,fwd,dsu,daeun,saryeong,
+  if(city)ezn=`할애비는 ${city[0]} 시계와 그곳 해를 따져 셈했다.${city[3]?south:''} ${ezn}`.trim();
+  const S={inp,known,tnote,ezn,bdr,tz:{std,dst,shift:shift/6e4,city},tmin,jqAmbig,dn,solar:{y,m,d,h,mi},lunar,P,dm,Y,M,D,H,sajuYear,fwd,dsu,daeun,saryeong,
     localTime:{h:LH,m:LM},jqPrev:{name:JQ_NAME[ji],t:JQ[k]},jqNext:{name:JQ_NAME[(ji+1)%12],t:JQ[k+1]},diffDays:diff/1440};
   analyze(S);return S;
 }
@@ -2487,7 +2506,7 @@ function zwFlowRow(lab,p,sub,pct,lv,over,cur,say){const c={좋음:'g',조심:'b'
 function zwAge(S){const L=dayToLunar(kdn());return L.y-zwOf(S).lunar.y+1}
 function zwFlowHTML(S){const Z=zwOf(S),n=zwAge(S);return `<div class="flw">${zwDecades(Z).filter(d=>d.age[0]<=85).map(d=>zwFlowRow(`${d.age[0]}~${d.age[1]}세`,d.p,d.p.maj.map(zwK).join('·')||'빈 방',qPct(ZWDQ,d.score),zwDecLv(d),zwOver(Z,d.hua,d.p.b),n>=d.age[0]&&n<=d.age[1])).join('')}</div>`}
 function zwFlow10HTML(S){const Z=zwOf(S),y0=dayToLunar(kdn()).y;return `<div class="flw">${[...Array(10)].map((_,k)=>{const Y=zwYear(S,y0+k),h={};ZW_SIHUA[Y.ys].forEach((n,i)=>h[n]=i);return zwFlowRow(`${y0+k}년`,Y.yp,GANK[Y.ys]+JIK[Y.yb],Y.pc,Y.lv,zwOver(Z,h,Y.yb),k===0,zwOvSay({p:Y.yp,b:Y.yb,hua:h,lv:Y.lv},S))}).join('')}</div>`}
-function zwPages(S,sea){return bandCut(S,zwPages0(S,sea))}
+function zwPages(S,sea){return bandCut(S,withCalc(S,zwPages0(S,sea)))}
 function zwPages0(S,sea){const Z=zwOf(S);const out=[];const add=(chap,scene,paras,extra)=>out.push(Object.assign({chap,scene,paras:paras.filter(Boolean)},extra||{}));
   const who=pname(S),L=Z.lunar,HB=JI[S.H.b],male=S.inp.gender==='M';const mp=Z.pal[0],M=zwMain(Z,0),mEmpty=!mp.maj.length,mb=mEmpty?zm(mp.b+6):mp.b;
   const el0=zwStarEl(M[0]),night=[0,1,10,11].includes(S.H.b),fx=zwFx(sea);
@@ -2634,7 +2653,7 @@ function bothCmp(S){const Z=zwOf(S),L=S.life||lifeCurve(S);S.life=L;const RK=ran
 function bothTimeline(S){const Z=zwOf(S),decs=zwDecades(Z);const out=[];for(let a=10;a<=80;a+=10){const m=ageNow(S)>=a&&ageNow(S)<a+10?ageNow(S):a+5;
   const sd=S.daeun.filter(d=>d.age<=m).slice(-1)[0];const zd=decs.find(d=>m>=d.age[0]&&m<=d.age[1]);if(!sd||!zd)continue;
   const sl=luckFavor(S,sd.s,sd.b)[1],zl=zwDecLv(zd);out.push({a,sd,zd,sl,zl,same:sl===zl,opp:(sl==='좋음'&&zl==='조심')||(sl==='조심'&&zl==='좋음')})}return out}
-function bothPages(S,sea){return bandCut(S,bothPages0(S,sea))}
+function bothPages(S,sea){return bandCut(S,withCalc(S,bothPages0(S,sea)))}
 function bothPages0(S,sea){const Z=zwOf(S),C=bothCmp(S);const out=[];const add=(chap,scene,paras,extra)=>out.push(Object.assign({chap,scene,paras:paras.filter(Boolean)},extra||{}));
   const dm=S.dm,de=GAN_EL[dm],M=zwMain(Z,0),who=pname(S),fx=zwFx(sea),now=ageNow(S);const R=k=>C.rows.find(r=>r.k===k);
   const pct=p=>`백 명 가운데 ${p}명을 앞서는 자리`;
@@ -2706,7 +2725,7 @@ function bothPages0(S,sea){const Z=zwOf(S),C=bothCmp(S);const out=[];const add=(
        ov.length?`두 법이 같이 가리키는 때가 있다. ${ov.map(d=>`${Math.max(d.age[0],sb.age)}~${Math.min(d.age[1],sb.age+9)}세`).join(', ')}가 돈을 벌 만한 때${ov.every(d=>Math.min(d.age[1],sb.age+9)<ageNow(S))?'였다. 이미 지났다.':'다.'}`:sb&&sb.age+9<now&&lu.every(d=>d.age[1]<now)?'두 법이 가리킨 돈의 때는 겹치지 않았고, 둘 다 지나갔다. 이제부터는 버는 것보다 지키는 쪽을 보거라.':'두 법이 가리키는 돈의 때가 겹치지 않는다. 한쪽만 믿고 크게 걸지 말거라.'])}}
   // 8장 일
   {const r=R('일');add('일',{sea,el:grpEl(S,3)},[`일과 자리를 보자. 두 법을 놓고 보면 <b>${r.v}</b>.`,`사주: ${r.sajuTx}, ${pct(r.saju)}다.`,`자미두수: ${r.zwTx}, ${pct(r.zw)}다.`],{block:'cmp',cmp:r});
-   const js=jobStory(S);add('일 · 맞는 일',{sea,el:grpEl(S,3)},[js[1]||'',`자미두수로 보면 ${zwPalStarSay(Z,8)[0]}`,C.RK.path===C.ZR.path?`두 법 모두 <b>${C.RK.P.lead}</b>에서 크는 쪽을 가리킨다.`:`사주는 ${C.RK.P.lead}, 자미두수는 ${C.ZR.P.lead} 쪽을 가리킨다. ${band(S)==='o'?'새 일을 찾을 나이는 아니니, 지나온 일이 어느 쪽에 가까웠는지 대 보거라.':'두 길을 섞은 자리, 예컨대 조직 안의 전문직이나 전문성을 앞세운 사업을 찾으면 둘 다 살린다.'}`]);
+   const js=jobStory(S);add('일 · 맞는 일',{sea,el:grpEl(S,3)},[js[1]||'',`자미두수로 보면 ${zwPalStarSay(Z,8)[0]}`,C.RK.path===C.ZR.path?`두 법 모두 <b>${C.RK.P.lead}</b>에서 크는 쪽을 가리킨다.${C.RK.path==='biz'?bizTail(S):''}`:`사주는 ${C.RK.P.lead}, 자미두수는 ${C.ZR.P.lead} 쪽을 가리킨다. ${band(S)==='o'?'새 일을 찾을 나이는 아니니, 지나온 일이 어느 쪽에 가까웠는지 대 보거라.':'두 길을 섞은 자리, 예컨대 조직 안의 전문직이나 전문성을 앞세운 사업을 찾으면 둘 다 살린다.'}`]);
    add('일 · 사주의 사다리',{sea,el:grpEl(S,3)},[`사주로 본 사다리다. 평범하면 <b>${C.RK.Mv.ds}단</b>, 잘 풀리면 ${C.RK.Hv.ds}단, 안 풀리면 ${C.RK.Lv.ds}단이다.${now>=60?' 서른에서 쉰아홉까지로 셈한 것이라 니한텐 지나온 얘기다.':''}`],{block:'rank'});
    add('일 · 자미두수의 사다리',{sea,el:4},[`자미두수로 본 사다리다. 평범하면 <b>${C.ZR.Mv.ds}단</b>, 잘 풀리면 ${C.ZR.Hv.ds}단, 안 풀리면 ${C.ZR.Lv.ds}단이다.`,Math.abs(C.RK.Mv.d-C.ZR.Mv.d)<1?'평범할 때 자리는 두 법이 거의 같은 높이를 가리킨다.':`평범할 때 자리가 두 법에서 ${Math.abs(C.RK.Mv.d-C.ZR.Mv.d).toFixed(1)}단 차이 난다. 그 사이 어딘가로 보면 된다.`],{block:'zwrank'})}
   // 9장 배우자
@@ -2850,6 +2869,7 @@ const zwhy=(n,k,nm)=>{if(v!=='zw')return '';const g=zg(n).g,B=zwBundle(Z,Z.pal[k
   // 11 올해
   if(age>=1)add('올해',{sea,el:GAN_EL[mod(y0-4,10)]},[`이번엔 올해다. <b>${y0}년은 ${LV_A[lkLv(S,'y',y0,v).lv]} 해</b>다.${dnD(kdn()).m>=11?` 올해가 얼마 안 남았으니 아래에서 ${y0+1}년도 눌러 보거라.`:''}`,'해를 누르면 그해가 나온다. 오늘과 이번 달은 첫 화면의 단추로 따로 볼 수 있다.'],{block:'lky'});
   // 12 이렇게 하거라
+  {const A=altsOf(S),N=A.rows.filter(r=>r.t!=='b'),sp=f=>{const q=N.map(f).filter(x=>x!=null);return q.length?Math.max(...q)-Math.min(...q):0};if(!S.known||A.rows.some(r=>r.t==='b')||sp(r=>r.g)>=3||sp(r=>r.z)>=4)add('시각이 틀렸다면',{sea,el:de},altText(S,true),{block:'ezalt'})}
   {const e=S.yong.el,F=flawsShow(S)[0],act=a60(bd!=='m'?bandActOf(S):b4?F.act:zwFlaws(S)[0].act,age);const KY=['혼자 다 하려 하지 말고 친구와 같이 해 보거라. 몸을 움직이는 게 힘이 된다.','생각한 걸 그리고 쓰고 말해 보거라. 밖으로 꺼낼 때 늘어난다.','말로 다짐하기보다 하나씩 해내는 걸 보여 주거라. 숙제든 그림이든 끝까지 한 게 자랑이다.','정한 약속을 지켜 보거라. 작은 약속을 지키는 게 큰 힘이 된다.','책이든 악기든 하나를 꾸준히 배워 보거라. 모르면 묻는 게 제일 빠르다.'],hb=EL_TIP[e].habit;add('이렇게 하거라',{sea,el:e,interact:'stamp',stamp:'처방',hint:'도장을 찍어 봐라'},[bd==='o'?'새로 벌이기보다 지금 가진 걸 잘 지키거라. 말벗 하나, 할 일 하나만 곁에 두면 된다.':bd==='y'?KY[S.yong.group]:b4?age>=60&&S.yong.group===4?'배우는 재미를 놓지 마라. 하나를 붙들고 꾸준히 하고, 물어볼 사람을 곁에 두거라.':S.yong.group===4&&cg('학업운').g>=7?'공부 복은 약한데 약은 배움에 있다. 책상에 오래 앉으려 하지 말고, 손으로 익혀 자격 하나를 쥐거라. 물어볼 사람을 곁에 두면 빠르다.':YONG_ADVICE[S.yong.group]:zwGe(Z)==='sapolang'&&(zg('재물운').g>=7||lkLv(S,'y',y0,v).lv==='조심')?'움직여야 풀리는 판이다. 다만 지금은 크게 걸지 말고 작게 해 보거라. 벌인 것은 절반이라도 끝까지 마무리하거라.':zwEz(ZW_GE[zwGe(Z)].adv),b4?`니한테 약이 되는 건 <b>${EZ_E[e]}</b>의 기운이다. ${jo(EL_TIP[e].color,'을','를')} 가까이하고, ${hb} 같은 걸 해 보거라. 그게 ${EZ_E[e]} 기운을 채우는 버릇이다.${(A=>A&&A.lv===0?' 다만 니 사주는 보는 법마다 약이 갈린다. 색이나 버릇은 반만 믿거라.':'')(yongAgree(S))}`:'',act[2]&&!/종격/.test(act[2])&&!(/공부|자격/.test(act[2])&&(b4?cg('학업운'):zg('학업운')).g>=7)?`하나만 더 하자면, ${(b4?ez:zwEz)(bd==='y'&&age<13?'남과 견주지 말고 좋아하는 걸 오래 하거라.':act[2])}`:'',S.known?'':'태어난 시각을 알게 되면 다시 넣어 보거라. 결과가 달라질 수 있다.'])}
   add('요약 · 저장',{sea,el:de,house:true},['여기까지다. 한 장으로 추려 놨다.',"더 깊은 얘기가 궁금하면 맨 위의 <b>쉽게</b>를 눌러 <b>핵심만</b>이나 <b>전체</b>로 바꾸거라. 거기엔 어려운 말도 나오는데, 밑줄 친 말을 누르면 뜻이 뜬다."],{block:'summary'});
   return hzPages(pages)}
@@ -2862,7 +2882,41 @@ function ezTen(S){const v=S.inp.v!=='saju'&&zwOf(S)?S.inp.v:'saju',age=ageNow(S)
 function ezRow(S,d,l){const a=tenGod(S.dm,d.s),b=tenGodB(S.dm,d.b),Q=[[a,favG(S,tgGroup(a))],[b,favG(S,tgGroup(b))]].sort((m,n)=>l==='조심'?m[1]-n[1]:n[1]-m[1]),q2=Q[1],q=Q[0],t=ltx(S,q[0],d.age+5).split('. ')[0].replace(/\.$/,'');if(l==='보통'){if(q[1]>0&&q2[1]<0)return t.replace(/때다$/,'때인데, ')+ltx(S,q2[0],d.age+5).split('. ')[0].replace(/때다\.?$/,'때이기도 하다');return q[1]>0?t.replace(/때다$/,'때인데 반만 온다'):q[1]<0?t.replace(/때다$/,'때지만 반은 풀린다'):t}return l==='조심'&&q[1]>=0?t.replace(/때다$/,'때인데 덜 풀린다'):l==='좋음'&&q[1]<=0?t.replace(/때다$/,'때지만 넘기면 남는다'):t}
 /* 열아홉까지는 혼인·배우자·자식 얘기를 뺀다 */
 function bandCut(S,P){return band(S)==='y'?P.filter(p=>!/^인연|배우자|평생 벌 돈|돈의 세 갈래|오를 자리|사다리/.test(p.chap)):P}
-function storyPages(S){return bandCut(S,storyPages0(S))}
+/* 셈한 과정: 남이 검산할 수 있게 순서대로 */
+const hm2=t=>`${String(t.getUTCHours()).padStart(2,'0')}:${String(t.getUTCMinutes()).padStart(2,'0')}`,md2=t=>`${t.getUTCMonth()+1}월 ${t.getUTCDate()}일`;
+function calcRows(S){const z=S.tz,c=z.city,s=S.solar,r=[],zw=S.inp.v==='zw'&&zwOf(S),u=EPOCH_MS+S.tmin*6e4,L=new Date(u+z.shift*6e4),df=Math.round(z.shift-z.std),L2=S.lunar,lt=L2?`음력 ${L2.y}년 ${L2.leap?'윤':''}${L2.m}월 ${L2.d}일`:'';
+  r.push(['적은 때',`${S.inp.cal==='lunar'&&lt?lt+'을 양력으로 바꿔 ':''}양력 ${s.y}년 ${s.m}월 ${s.d}일 ${S.known?hm2(new Date(Date.UTC(2000,0,1,s.h,s.mi))):'시각 모름'}`]);if(c)r.push(['태어난 곳',`${c[0]} (${c[2]>=0?'동경':'서경'} ${Math.abs(c[2])}도)`]);
+  if(S.known){r.push(['서머타임',z.dst?`${z.dst}분 뺌`:'해당 없음']);const kr=!c&&z.std!==540?`그때 표준시가 세계시보다 ${Math.floor(z.std/60)}시간 ${Math.round(z.std%60)}분 빨랐다. `:'';
+    r.push(['해의 시각으로',S.inp.corr==='std'?`${kr}고치지 않음`:`${kr}${c?'그곳':'동경 '+S.inp.corr+'도'} 기준 ${df===0?'고칠 것 없음':Math.abs(df)+'분 '+(df<0?'뺌':'더함')}`]);
+    r.push(['셈에 쓴 때',`<b>${md2(L)} ${hm2(L)}</b>${S.H?`, ${JIK[S.H.b]}시`:''}`])}
+  if(zw){r.push(['음력',`<b>${lt||'구하지 못함'}</b>`]);const Z=zwOf(S);if(Z.lunar&&(Z.leapAdj||Z.lunar.d!==L2?.d))r.push(['판에 쓴 음력',`${Z.lunar.y}년 ${Z.lunar.leap?'윤':''}${Z.lunar.m}월 ${Z.lunar.d}일`]);return r}
+  const a=wallAt(c,EPOCH_MS+S.jqPrev.t*6e4),b=wallAt(c,EPOCH_MS+S.jqNext.t*6e4),w=c?`${c[0]} 시계`:'그때 시계';
+  r.push(['지나온 절기',`${S.jqPrev.name}, ${md2(a)} ${hm2(a)}`],['다가올 절기',`${S.jqNext.name}, ${md2(b)} ${hm2(b)} (${w})`],['년주 · 월주',`두 절기 사이라 <b>${gjK(S.Y)}년 ${gjK(S.M)}월</b>`]);
+  r.push(['일주',S.known?`${S.inp.ja==='tong'?'자시가 들 때':'자정에'} 날이 바뀌는 걸로 쳐서 <b>${gjK(S.D)}일</b>`:`<b>${gjK(S.D)}일</b>`]);if(S.H)r.push(['시주',`일간 ${GANK[S.D.s]}에 ${JIK[S.H.b]}시를 얹어 <b>${gjK(S.H)}시</b>`]);
+  const q=S.diffDays/3;r.push(['대운수',`${S.fwd?'다가올':'지나온'} 절기까지 ${S.diffDays<1?(S.diffDays<1/24?Math.round(S.diffDays*1440)+'분':Math.round(S.diffDays*24)+'시간'):S.diffDays<10?S.diffDays.toFixed(1)+'일':Math.round(S.diffDays)+'일'}. 사흘을 한 해로 쳐서 ${q.toFixed(1)} → <b>${S.dsu}</b>${q<.5?' (1보다 작으면 1로 친다)':''}, ${S.fwd?'순행':'역행'}`]);return r}
+const calcHTML=S=>`<div class="tl calc"><table>${calcRows(S).map(([k,v])=>`<tr><td>${k}</td><td>${v}</td></tr>`).join('')}</table></div>`;
+/* 시각이 다르면: 두 시간 앞뒤, 갈리는 셈법, 시각을 모르면 하루 전부 */
+function altsOf(S){if(S._alt)return S._alt;const zOn=S.known&&S.inp.v!=='saju'&&!!zwOf(S),bOn=!(S.inp.v==='zw'&&zOn),rows=[];const at=(add,o)=>{const t=new Date(Date.UTC(S.solar.y,S.solar.m-1,S.solar.d,S.solar.h,S.solar.mi)+add*6e4);try{return compute({...S.inp,cal:'solar',leap:false,unk:false,y:t.getUTCFullYear(),m:t.getUTCMonth()+1,d:t.getUTCDate(),h:t.getUTCHours(),mi:t.getUTCMinutes(),...(o||{})})}catch(e){return null}};
+  const NM=['시주','일주','월주','년주'],df=X=>!bOn?(zwOf(X)&&zwOf(X).ming!==zwOf(S).ming?[`명궁 ${JIK[zwOf(S).ming]}궁→${JIK[zwOf(X).ming]}궁`]:[]):NM.map((n,i)=>{const a=S.P[i],b=X.P[i];return a&&b&&(a.s!==b.s||a.b!==b.b)?`${n} ${gjK(a)}→${gjK(b)}`:''}).filter(Boolean);
+  const put=(k,ek,X,t)=>{if(!X)return;rows.push({k,ek,t,S:X,d:df(X),g:bOn?gradeOf(X).g:null,z:zOn&&zwOf(X)?zwGradeOf(X).g:null})};
+  if(S.known){const B=S.bdr;put('적은 대로','적은 대로',S,'me');put('두 시간 먼저 났다면','두 시간 먼저 났다면',at(-120),'n');put('두 시간 늦게 났다면','두 시간 늦게 났다면',at(120),'n');
+    if(B.near){const n=B.near,q=n.g+1;put(`${q}분 ${n.be?'늦게':'먼저'} 났다면 <small>${n.nm} ${n.be?'든 뒤':'들기 전'}</small>`,`${q}분 ${n.be?'늦게':'먼저'} 났다면`,at(n.be?q:-q),'b')}
+    if(B.night)put(B.tong?'자정에 날을 바꾸면':'자시부터 다음 날로 치면',B.tong?'한밤중을 지나야 다음 날로 치면':'밤 열한 시쯤부터 다음 날로 치면',at(0,{ja:B.tong?'yaja':'tong'}),'b');
+    if(B.hb&&!S.tz.city&&S.inp.corr!=='std')put('시각을 안 고치면','시계 시각 그대로 보면',at(0,{corr:'std'}),'b')}
+  else{const off=Math.round(S.tz.std+S.tz.dst-S.tz.shift),ck=q=>`${String(Math.floor(q/60)).padStart(2,'0')}:${String(q%60).padStart(2,'0')}`,bd=[-180,-60,0,60,180,300,420,540,660,780,900,1020,1140,1260,1380,1440,1500].map(x=>x+off).filter(x=>x>0&&x<1440),E=[0,...bd,1440];
+    for(let i=0;i<E.length-1;i++){const f=E[i],e=E[i+1];if(e-f<10)continue;const X=at(Math.floor((f+e)/2)-720);if(!X||!X.H)continue;const n=X.H.b===0?(X.localTime.h===23?'밤 자시':'새벽 자시'):JIK[X.H.b]+'시',lb=`${n} <small>${ck(f)}~${ck(e)}</small>`;put(lb,lb,X,'h');const r=rows.at(-1);r.nm=`${n}(${ck(f)}~${ck(e)})`;r.d=[gjK(X.H)+(gjK(X.D)!==gjK(S.D)?`, 일주 ${gjK(X.D)}`:'')]}}
+  return S._alt={rows,bOn,zOn}}
+function altText(S,easy){const A=altsOf(S),R=A.rows,out=[],rg=(f,nm)=>{const L=R.filter(r=>r.t==='me'||r.t==='n').map(f),lo=Math.min(...L),hi=Math.max(...L);return {w:hi-lo,t:lo===hi?`${nm} 등급은 ${lo}등급 그대로`:`${nm} 등급은 ${lo}에서 ${hi} 사이`}};
+  if(S.known){out.push(easy?'태어난 시각이 틀리면 풀이도 달라진다. 얼마나 달라지는지 재 봤다.':'태어난 시각은 집안 기억과 증명서가 다를 때가 있다. 시각이 바뀌면 풀이가 어디까지 바뀌는지 재 봤다.');const Q=[A.bOn&&rg(r=>r.g,'사주'),A.zOn&&rg(r=>r.z,'자미두수')].filter(Boolean),big=A.bOn&&Q[0].w>=3||A.zOn&&Q.at(-1).w>=4,w=Math.max(...Q.map(q=>q.w));
+    out.push(`앞뒤로 두 시간 옮겨 보면 ${Q.map(q=>q.t).join(', ')}${P_(Q.at(-1).t.at(-1),'이다','다')}.`+(big?' 많이 흔들리는 편이다. 출생증명서로 시각을 확인해 보거라.':w===0?' 시각이 조금 틀렸어도 큰 그림은 안 바뀐다.':''));
+    if(!easy)out.push(`참고로 3천 명을 재 보니 두 시간만 달라도 ${[A.bOn&&'사주는 열에 서넛',A.zOn&&'자미두수는 열에 다섯'].filter(Boolean).join(', ')}이 등급이 둘 이상 바뀌었다.`);
+    const b=R.filter(r=>r.t==='b');if(b.length)out.push(b.length>1?'니는 셈법이나 몇 분 차이로 글자가 갈리는 때에 났다. 그 경우도 아래에 같이 적었다.':'니는 셈법이나 몇 분 차이로 글자가 갈리는 때에 났다. 그쪽으로 본 등급이 맨 아랫줄이다.')}
+  else{const L=[...R].sort((a,b)=>a.g-b.g),x=L[0],y=L.at(-1),nl=g=>{const q=[...new Set(R.filter(r=>r.g===g).map(r=>r.nm.replace(/\(.*/,'')))];return q.slice(0,3).join(', ')+(q.length>3?` 말고도 ${q.length-3}개`:'')};out.push('몇 시에 났는지 모르니 하루를 다 넣어 봤다.',x.g===y.g?`어느 시에 났든 ${x.g}등급이다. 시를 몰라도 큰 그림은 안 바뀐다.`:`가장 높으면 <b>${x.g}등급</b>(${nl(x.g)}), 가장 낮으면 <b>${y.g}등급</b>(${nl(y.g)})이다.${y.g-x.g>=4?' 시를 모르고는 등급을 믿기 어렵다는 말이다.':''}`,'마음에 드는 시를 고르라는 표가 아니다. 어른께 여쭙거나 출생증명서를 찾아보거라.')}
+  return out}
+function altHTML(S,easy){const A=altsOf(S),two=A.bOn&&A.zOn,g=v=>v==null?'-':`<b>${v}</b>${two?'':'등급'}`;return `<div class="tl alt"><table><tr><th>${S.known?'경우':'태어난 시'}</th>${easy?'':`<th>${S.known?A.bOn?'바뀌는 기둥':'바뀌는 자리':'시주'}</th>`}${A.bOn?`<th>${two?'사주':'등급'}</th>`:''}${A.zOn?`<th>${two?'자미':'등급'}</th>`:''}</tr>${A.rows.map(r=>`<tr${r.t==='me'?' class="now"':''}><td>${easy?r.ek:r.k}</td>${easy?'':`<td>${r.t==='me'?'-':r.d.join('<br>')||'그대로'}</td>`}${A.bOn?`<td>${g(r.g)}</td>`:''}${A.zOn?`<td>${g(r.z)}</td>`:''}</tr>`).join('')}</table></div>`}
+function withCalc(S,P){const sc={sea:SEASON_OF(S.M.b),el:GAN_EL[S.dm]};let i=-1;P.forEach((p,k)=>{if(i<0&&/^(chart|zwchart)$/.test(p.block||''))i=k});if(i<0)i=P.findIndex(p=>/^한눈에/.test(p.chap));
+  P.splice(i+1,0,{chap:'셈한 과정',scene:sc,paras:['남이 검산할 수 있게 셈한 순서를 그대로 적어 둔다.','다른 만세력과 글자가 다르면 어느 줄에서 갈렸는지 견줘 보거라.'],block:'calc'},{chap:'시각이 다르면',scene:sc,paras:altText(S),block:'alt'});return P}
+function storyPages(S){return bandCut(S,withCalc(S,storyPages0(S)))}
 function storyPages0(S){
   const pages=[];const dm=S.dm,de=GAN_EL[dm],P=S.P,male=S.inp.gender==='M';
   const who=pname(S);const sea=SEASON_OF(S.M.b);const life=lifeCurve(S);
@@ -3132,6 +3186,7 @@ function childStory(S){const male=S.inp.gender==='M',gc=S.grpCount;const g=male?
   {const c=catGrades(S).find(x=>x.n==='자식운');if(c)o.push(`별의 쓰임에 자식 자리, 타고난 판, 쉰 뒤의 운까지 합치면 자식운은 <b>${VD[c.g-1]}</b>. 아홉 등급 가운데 ${c.g}등급이다.`)}
   return o}
 /* 격이 깨진 사주에 독립·사업을 권할 때 붙이는 말. 처방은 틀 안에서 일하라 한다 */
+const bizTail=S=>band(S)==='m'&&(qualOf(S).J.v==='파격'||flawsShow(S).some(f=>/제도 안에서 일하거라/.test(f.act||'')))?` 다만 ${qualOf(S).J.v==='파격'?'격이 깨진 사주라':'앞서 말한 흠이 있으니'}, 제 이름으로 벌이기보다 남이 세운 판에서 그 일을 맡는 게 낫다.`:'';
 const jobTail=S=>band(S)==='m'&&[0,2].includes(S.yong.group)&&qualOf(S).J.v==='파격'?' 다만 격이 깨진 사주라, 혼자 차리기보다 틀이 잡힌 데서 그런 일을 맡는 게 낫다.':'';
 function jobStory(S){const gk=S.gyeok==='건록격'||S.gyeok==='양인격'||S.gyeok==='월겁격'?0:tgGroup({정관격:'정관',칠살격:'편관',정인격:'정인',편인격:'편인',식신격:'식신',상관격:'상관',정재격:'정재',편재격:'편재'}[S.gyeok]);
   const o=['일 얘기다. 『자평진전』식으로 격을 먼저 보고, 용신으로 힘이 붙는 쪽을 본다.'];
@@ -3201,7 +3256,7 @@ function rankOf(S,life){const L=life||S.life||lifeCurve(S);const gc=S.grpCount,t
   return {_spread:spread,_up:scUp,rawSc,edge,Mv,Hv,Lv,path,P:RANK_PATH[path],alt:Object.keys(w).sort((a,b)=>w[b]-w[a])[1],sc,why,down,best:best&&best.v>0.4?best.d:null,worst:worst&&worst.v<-0.4?worst.d:null,past,cur,mid:mid_,hi,lo}}
 function rankStory(S,life){const R=rankOf(S,life),P=R.P,lad=P.ladder,old=P.old;const nm=(k,v)=>`<b>${v.ds}단 ${lad[k-1]}</b>(옛날로 치면 ${old[k-1]})`;
   const o=[`니가 어디까지 올라갈 수 있나 보자. 옛 책은 관성을 벼슬과 녹으로, 재성을 재물로, 인성을 도장과 문서로 봤다. 할애비는 거기에 그릇(신강약)과 서른에서 쉰아홉까지의 대운을 얹어 본다.`,
-    `니 사주는 <b>${P.lead}</b>에서 크는 쪽이다.`+(R.alt&&R.alt!==R.path?` 두 번째로는 ${RANK_PATH[R.alt].lead}도 맞는다.`:''),
+    `니 사주는 <b>${P.lead}</b>에서 크는 쪽이다.`+(R.alt&&R.alt!==R.path?` 두 번째로는 ${RANK_PATH[R.alt].lead}도 맞는다.`:'')+(R.path==='biz'?bizTail(S):''),
     R.why.slice(0,4).map(x=>x[1]).join('. ')+'.'];
   o.push((R.Hv.n===R.Mv.n?`<b>잘 풀려도</b> 평범할 때와 같은 칸이다. 30~59세 대운의 오르내림이 작아 운으로 크게 뛰는 사주는 아니다.${R.best&&!R.past(R.best)?' 그 안에서 그나마 나은 때를 꼽자면 이렇다.':''}`:`${ageNow(S)>=60?'<b>잘 풀렸으면</b>':'<b>잘 풀리면</b>'} ${nm(R.hi,R.Hv)}까지 ${ageNow(S)>=60?'갈 그릇이었다':'간다'}.`)+(R.best?(R.past(R.best)?` 가장 밀어 주던 때는 이미 지나온 <b>${R.best.age}세 ${gjK(R.best)} 대운</b>이었다. 그때 쌓은 걸 지키는 게 이제부터의 일이다.`:` 그 갈림길은 ${R.cur(R.best)?'지금 지나는 ':''}<b>${R.best.age}세 ${gjK(R.best)} 대운</b>이다. ${band(S)==='o'?'':(X=>S.ratio<.36||X.I.sj.live?'자리가 오면 혼자 지지 말고 나눠 맡거라.':X.I.hj.live||qualOf(S).J.v==='파격'?'그때도 옮기지 말고 하던 데서 한 칸 올라가거라.':'그 십 년에 자리를 옮기거나 책임을 맡는 걸 피하지 말거라.')(structOf(S))}`):ageNow(S)>=60?'':' 서른에서 쉰아홉 사이엔 크게 밀어 주는 대운이 없다. 때를 기다리지 말고 해마다 하나씩 쌓거라.'));
   o.push(`<b>평범하게 가면</b> ${nm(R.mid,R.Mv)} 언저리에${ageNow(S)>=60?' 자리를 잡을 그릇이었다. 실제가 어땠는지는 니가 더 잘 안다.':'서 자리를 잡는다.'}${ageNow(S)>=60?'':R.Mv.d-R.mid>=.7&&R.mid<7?` ${R.mid+1}단까지 거의 다 왔다.`:R.Mv.d-R.mid<.2&&R.mid>1?` ${R.mid}단에 막 올라선 자리다.`:''} 같은 셈법으로 무작위 2만 명을 돌려 보면 이 단계가 나오는 사람이 ${TIER_PCT[R.mid-1]||'1% 미만으'}${TIER_PCT[R.mid-1]?'%이':'로 드물'}고, 니 점수는 전체에서 위로부터 ${100-cgOf(CGQ[2],R.sc).pct}% 자리다.`);
@@ -3790,7 +3845,7 @@ function showGrid(gr){const S=ST.S,grid=stEl('stGrid');const hl=new Set((gr.hl||
   h+=['시','일','월','년'].map(x=>`<div class="gl">${x}</div>`).join('');grid.innerHTML=h;grid.classList.add('vis');requestAnimationFrame(()=>grid.classList.add('on'))}
 
 /* 바로 가기: 장 이름을 짧은 이름표로 묶고, 누르면 그 묶음의 첫 쪽으로 간다 */
-const NAV_LB=[[/^올해$/,'올해'],[/^어떤 사람$/,'어떤 사람'],[/^사람과 집안$/,'사람'],[/^조심할 버릇$/,'버릇'],[/^이렇게 하거라$/,'할 일'],[/니가 태어난 날|^사주와 자미두수|둘이 왔구나/,'시작'],[/^니 만세력/,'만세력'],[/^두 판|^두 법이 보는/,'두 판'],[/^명반/,'명반'],[/^명궁/,'명궁'],[/본바탕/,'본바탕'],[/^깔고/,'앉은 자리'],[/^뿌리/,'년주'],[/^줄기/,'월주'],[/^열매/,'시주'],[/^다섯 기운/,'오행'],[/격국$/,'격국'],[/^그릇/,'그릇'],[/^힘의 크기/,'강약'],
+const NAV_LB=[[/^셈한 과정/,'셈한 과정'],[/^시각이 /,'시각'],[/^올해$/,'올해'],[/^어떤 사람$/,'어떤 사람'],[/^사람과 집안$/,'사람'],[/^조심할 버릇$/,'버릇'],[/^이렇게 하거라$/,'할 일'],[/니가 태어난 날|^사주와 자미두수|둘이 왔구나/,'시작'],[/^니 만세력/,'만세력'],[/^두 판|^두 법이 보는/,'두 판'],[/^명반/,'명반'],[/^명궁/,'명궁'],[/본바탕/,'본바탕'],[/^깔고/,'앉은 자리'],[/^뿌리/,'년주'],[/^줄기/,'월주'],[/^열매/,'시주'],[/^다섯 기운/,'오행'],[/격국$/,'격국'],[/^그릇/,'그릇'],[/^힘의 크기/,'강약'],
   [/^오늘의 운세$/,'오늘'],[/^이번 달 운세$/,'이번 달'],[/^올해 운세$/,'올해'],[/용신$/,'용신'],[/조후$/,'조후'],[/^한눈에/,'한눈에'],[/학파/,'학파별 용신'],[/돌고 도는/,'오행 순환'],[/형충회합/,'형충회합'],[/^별끼리/,'별 배치'],[/^얽힘/,'얽힘'],[/종합 판정/,'종합 판정'],[/겹쳐 보기/,'겹쳐 보기'],[/운세의 흐름/,'운세 흐름'],[/흠|처방/,'흠과 처방'],[/신살$/,'신살'],[/^신궁/,'신궁'],[/^사화/,'사화'],[/^열두 방/,'열두 방'],[/^곁별/,'곁별'],[/^사람/,'사람'],[/사다리|오를 자리/,'오를 자리'],[/연애운/,'연애운'],[/배우자/,'배우자'],[/자식$/,'자식'],[/^재물/,'재물'],[/^인연/,'인연'],[/^일( |$)/,'일'],[/^몸/,'몸'],
   [/세운$/,'세운'],[/월운$/,'월운'],[/일진$/,'일진'],[/대한표|무대$/,'대한'],[/좋은 때와/,'좋은 때'],[/올해|내년/,'올해·내년'],[/^운의 길/,'대운'],[/^시기/,'시기'],[/난이도$/,'난이도'],[/등급/,'등급'],[/벌 돈|세 갈래/,'평생 돈'],[/^인생 그래프/,'인생 그래프'],[/당부/,'당부'],[/^정리/,'정리'],[/^요약/,'요약'],[/띠$/,'띠'],[/납음$/,'납음'],[/^서로를 보는/,'서로 보는 눈'],[/^서로 채워/,'채워 주는 것'],[/^싸움/,'싸움의 씨앗'],[/점수$/,'점수']];
 function navLabel(ch){const f=NAV_LB.find(x=>x[0].test(ch));return f?f[1]:ch.split(' · ')[0]}
@@ -3832,15 +3887,15 @@ function redrawScene(){const pg=ST.pages[ST.i];if(!pg)return;const sc=pg.scene||
 function viewPages(S){const v=S.inp.v;if(v==='saju'||!zwOf(S))return storyPages(S);const sea=SEASON_OF(S.M.b);
   if(v==='zw')return [...zwPages(S,sea),{chap:'요약 · 저장',scene:{sea,el:4,house:true},paras:['여기까지가 니 자미두수 이야기다. 한 장으로 추려 놨다.'],block:'summary'}];return bothPages(S,sea)}
 /* 핵심만 보기: 장 이름(정규식)과 그 장의 몇 번째 쪽인지로 고른다. 블록 이름을 적으면 그 블록이 붙은 쪽 */
-const CORE={saju:[[/^니가 태어난 날/,0],[/^한눈에/,0],[/^니 만세력/,0],[/본바탕 · 일간/,1],[/돌고 도는/,0],[/· 격국$/,-1],[/학파별 용신/,0],[/분야별 등급/,0],[/형충회합/,0],[/종합 판정/,0],[/겹쳐 보기/,0],[/가장 큰 흠/,0],[/처방$/,0],[/· 신살$/,0],[/^재물$/,0],[/배우자 그림/,-1],[/오를 자리/,1],[/운세의 흐름/,0],[/· 세운$/,0],[/월운$/,0],[/일진$/,0],[/세 갈래/,0],[/당부/,-1],[/^요약/,0]],
- zw:[[/태어난 날/,0],[/^한눈에/,0],[/^명반 읽는 법$/,0],[/^명궁 · 니 본바탕/,0],[/^명궁 · 니 본바탕/,1],[/판의 모양/,0],[/그릇의 크기/,0],[/등급 · 분야별/,0],[/^별끼리/,0],[/^가장 큰 흠$/,0],[/처방$/,0],[/^재물/,0],[/오를 자리/,1],[/배우자 그림/,0],[/대한표/,0],[/지금 무대/,0],[/올해와 내년/,0],[/월운$/,0],[/일진$/,0],[/당부/,-1],[/^요약/,0]],
- both:[[/^사주와 자미/,0],[/^한눈에/,0],[/겹치는 데/,0],[/다른 데/,0],[/힘의 크기/,0],[/두 법이 본 약점/,0],[/^흠 · 처방/,0],[/^얽힘/,0],[/등급 · 분야별로/,0],[/^재물$/,0],[/^일$/,0],[/^인연$/,0],[/두 법이 그린/,0],[/두 법의 십 년/,0],[/^시기 · 지금/,0],[/가장 좋은 때/,0],[/^올해/,0],[/^내년/,0],[/월운$/,0],[/일진$/,0],[/^정리/,0],[/당부/,-1],[/^요약/,0]]};
+const CORE={saju:[[/^니가 태어난 날/,0],[/^한눈에/,0],[/^니 만세력/,0],[/^시각이 다르면/,0],[/본바탕 · 일간/,1],[/돌고 도는/,0],[/· 격국$/,-1],[/학파별 용신/,0],[/분야별 등급/,0],[/형충회합/,0],[/종합 판정/,0],[/겹쳐 보기/,0],[/가장 큰 흠/,0],[/처방$/,0],[/· 신살$/,0],[/^재물$/,0],[/배우자 그림/,-1],[/오를 자리/,1],[/운세의 흐름/,0],[/· 세운$/,0],[/월운$/,0],[/일진$/,0],[/세 갈래/,0],[/당부/,-1],[/^요약/,0]],
+ zw:[[/태어난 날/,0],[/^한눈에/,0],[/^명반 읽는 법$/,0],[/^시각이 다르면/,0],[/^명궁 · 니 본바탕/,0],[/^명궁 · 니 본바탕/,1],[/판의 모양/,0],[/그릇의 크기/,0],[/등급 · 분야별/,0],[/^별끼리/,0],[/^가장 큰 흠$/,0],[/처방$/,0],[/^재물/,0],[/오를 자리/,1],[/배우자 그림/,0],[/대한표/,0],[/지금 무대/,0],[/올해와 내년/,0],[/월운$/,0],[/일진$/,0],[/당부/,-1],[/^요약/,0]],
+ both:[[/^사주와 자미/,0],[/^한눈에/,0],[/^시각이 다르면/,0],[/겹치는 데/,0],[/다른 데/,0],[/힘의 크기/,0],[/두 법이 본 약점/,0],[/^흠 · 처방/,0],[/^얽힘/,0],[/등급 · 분야별로/,0],[/^재물$/,0],[/^일$/,0],[/^인연$/,0],[/두 법이 그린/,0],[/두 법의 십 년/,0],[/^시기 · 지금/,0],[/가장 좋은 때/,0],[/^올해/,0],[/^내년/,0],[/월운$/,0],[/일진$/,0],[/^정리/,0],[/당부/,-1],[/^요약/,0]]};
 function corePages(P,v){const K=new Set();(CORE[v]||CORE.saju).forEach(([re,n])=>{const L=P.filter(p=>re.test(p.chap));const x=n<0?L.at(-1):L[Math.min(n,L.length-1)];if(x)K.add(x)});return P.filter(p=>K.has(p))}
 const MODES={easy:['쉽게','어려운 말 없이 결론과 할 일만'],core:['핵심만','용어까지, 중요한 쪽만 추려서'],all:['전체','하나도 빼지 않고 다']};
 function modeGet(){let m;try{m=localStorage.getItem('halbae_mode')}catch(e){m=ST.modeMem}return MODES[m]?m:'easy'}
 function modeSet(m){ST.modeMem=m;try{localStorage.setItem('halbae_mode',m)}catch(e){}}
 /* 보기를 바꾸면 보던 자리와 같은 얘기가 나오는 쪽으로 간다 */
-const EZ_AT=[['한눈에 보기',/^한눈에/],['어떤 사람',/본바탕|^명궁/],['조심할 버릇',/흠|약점/],['돈',/^재물|벌 돈|세 갈래/],['일',/^일( |$)/],['사랑',/^인연|배우자/],['사람과 집안',/분야별|^사람/],['몸',/^몸/],['지금 운',/운세의 흐름|대한표|두 법의 십 년|· 대운|대운표|지금 무대|^시기/],['올해',/세운$|올해|내년|월운|일진/],['이렇게 하거라',/당부|처방/],['요약 · 저장',/^요약/]];
+const EZ_AT=[['시각이 틀렸다면',/^시각이 다르면|^셈한 과정/],['한눈에 보기',/^한눈에/],['어떤 사람',/본바탕|^명궁/],['조심할 버릇',/흠|약점/],['돈',/^재물|벌 돈|세 갈래/],['일',/^일( |$)/],['사랑',/^인연|배우자/],['사람과 집안',/분야별|^사람/],['몸',/^몸/],['지금 운',/운세의 흐름|대한표|두 법의 십 년|· 대운|대운표|지금 무대|^시기/],['올해',/세운$|올해|내년|월운|일진/],['이렇게 하거라',/당부|처방/],['요약 · 저장',/^요약/]];
 function applyMode(m,keep){if(m===true)m='all';else if(m===false)m='core';const cur=keep?ST.pages[ST.i]:null,was=ST.view;ST.view=m;ST.full=m==='all';const v=ST.S.inp.v==='zw'||ST.S.inp.v==='both'?(zwOf(ST.S)?ST.S.inp.v:'saju'):'saju';
   ST.pages=m==='easy'?ST.easy:m==='all'?ST.all:corePages(ST.all,v);stEl('story').classList.toggle('ez',m==='easy');if(!cur)return 0;let k=ST.pages.indexOf(cur);if(k>=0)return k;
   if(m==='easy'){const a=EZ_AT.find(x=>x[1].test(cur.chap));k=a?ST.pages.findIndex(p=>p.chap===a[0]):-1;if(k<0){const L=was==='all'?ST.all:corePages(ST.all,v);k=Math.min(ST.pages.length-1,Math.round(L.indexOf(cur)/Math.max(1,L.length-1)*(ST.pages.length-1)))}return Math.max(0,k)}
@@ -3920,7 +3975,7 @@ function introPage(){const m=new Date().getMonth()+1;const b=m%12;const sea=SEAS
 function openIntro(){ST.mode='solo';ST.S=null;ST.pages=[introPage()];ST.lastKey='';const o=stEl('story');o.classList.remove('hidden');document.body.style.overflow='hidden';
   IS.edit=IS.undo=null;IS.all=false;stEl('i-ed').classList.add('hidden');stEl('i-err').textContent='';drawIntroSaved();
   requestAnimationFrame(()=>showPage(0))}
-function initIntro(){document.querySelectorAll('.story .i-seg button').forEach(b=>b.setAttribute('aria-pressed',b.classList.contains('on')));document.querySelectorAll('.story input[placeholder]').forEach(e=>e.setAttribute('aria-label',{년:'태어난 해',월:'태어난 달',일:'태어난 날',시:'태어난 시, 0부터 23',분:'태어난 분'}[e.placeholder]||e.placeholder));stEl('i-corr').setAttribute('aria-label','시간 보정');stEl('i-ja').setAttribute('aria-label','자시 처리');stEl('i-corr').innerHTML=document.getElementById('f-corr').innerHTML;stEl('i-corr').value='127.5';
+function initIntro(){document.querySelectorAll('.story .i-seg button').forEach(b=>b.setAttribute('aria-pressed',b.classList.contains('on')));document.querySelectorAll('.story input[placeholder]').forEach(e=>e.setAttribute('aria-label',{년:'태어난 해',월:'태어난 달',일:'태어난 날',시:'태어난 시, 0부터 23',분:'태어난 분'}[e.placeholder]||e.placeholder));stEl('i-corr').setAttribute('aria-label','시간 보정');stEl('i-ja').setAttribute('aria-label','자시 처리');document.getElementById('f-corr').insertAdjacentHTML('beforeend',cityOpts());['i-corr','ga-corr','gb-corr'].forEach(id=>{stEl(id).innerHTML=document.getElementById('f-corr').innerHTML;stEl(id).value='127.5'});stEl('ga-corr').setAttribute('aria-label','첫 번째 사람 태어난 곳');stEl('gb-corr').setAttribute('aria-label','두 번째 사람 태어난 곳');
   iseg('i-gender','gender');iseg('i-cal','cal');iseg('i-view','v');iseg('i-len','len');stEl('i-len').addEventListener('click',()=>{modeSet(IS.len);lenCap()});stEl('i-view').addEventListener('click',lenCap);isetSeg('i-len','len',modeGet());lenCap();stEl('i-unk').onchange=()=>{stEl('i-h').disabled=stEl('i-mi').disabled=stEl('i-unk').checked};
   stEl('i-saved').onclick=savedTap;stEl('i-edX').onclick=()=>{if(IS.before)introFill(IS.before);setEdit(null)};
   stEl('stChart').onclick=closeStory;stEl('stMode').onclick=e=>{modeMenu(stEl('stModes').classList.contains('hidden'));e.currentTarget.blur()};stEl('stModes').onclick=e=>{const b=e.target.closest('button[data-m]');if(!b)return;modeMenu(false);if(b.dataset.m!==ST.view)setMode(b.dataset.m)};
@@ -3936,15 +3991,15 @@ function initIntro(){document.querySelectorAll('.story .i-seg button').forEach(b
 const GS={ga:{gender:'M',cal:'solar'},gb:{gender:'F',cal:'solar'}};
 function gseg(p){['gender','cal'].forEach(k=>{const box=stEl(p+'-'+k);box.querySelectorAll('button').forEach(b=>b.onclick=()=>{box.querySelectorAll('button').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});GS[p][k]=b.dataset.v;if(k==='cal')stEl(p+'-leapWrap').classList.toggle('hidden',GS[p].cal!=='lunar')})});
   stEl(p+'-unk').onchange=()=>{stEl(p+'-h').disabled=stEl(p+'-mi').disabled=stEl(p+'-unk').checked}}
-function gfill(p,i){if(!i)return;stEl(p+'-name').value=i.name||'';['gender','cal'].forEach(k=>{const v=i[k]||(k==='gender'?'M':'solar');GS[p][k]=v;stEl(p+'-'+k).querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.v===v))});
+function gfill(p,i){if(!i)return;stEl(p+'-name').value=i.name||'';stEl(p+'-corr').value=i.corr||'127.5';if(!stEl(p+'-corr').value)stEl(p+'-corr').value='127.5';['gender','cal'].forEach(k=>{const v=i[k]||(k==='gender'?'M':'solar');GS[p][k]=v;stEl(p+'-'+k).querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.v===v))});
   stEl(p+'-leapWrap').classList.toggle('hidden',GS[p].cal!=='lunar');stEl(p+'-leap').checked=!!i.leap;['y','m','d'].forEach(k=>stEl(p+'-'+k).value=i[k]||'');
   stEl(p+'-unk').checked=!!i.unk;stEl(p+'-h').value=i.unk?'':(i.h??'');stEl(p+'-mi').value=i.unk?'':(i.mi??'');stEl(p+'-h').disabled=stEl(p+'-mi').disabled=!!i.unk}
 function gread(p){return {name:stEl(p+'-name').value.trim(),gender:GS[p].gender,cal:GS[p].cal,leap:stEl(p+'-leap').checked,y:stEl(p+'-y').value,m:stEl(p+'-m').value,d:stEl(p+'-d').value,
-  h:stEl(p+'-h').value||0,mi:stEl(p+'-mi').value||0,unk:stEl(p+'-unk').checked,corr:stEl('i-corr').value||'127.5',ja:stEl('i-ja').value||'yaja'}}
+  h:stEl(p+'-h').value||0,mi:stEl(p+'-mi').value||0,unk:stEl(p+'-unk').checked,corr:stEl(p+'-corr').value||'127.5',ja:stEl('i-ja').value||'yaja'}}
 function ghIntroPage(){const m=new Date().getMonth()+1;const sea=SEASON_OF(m%12);
   return {chap:'궁합 보기',form:'gh',scene:{sea,el:1,house:true,fx:'petal'},paras:['허허, 둘이 왔으면 궁합을 봐야지.','두 사람 생년월일시를 차례로 적어 보거라. 겉궁합인 띠부터 속궁합인 일간·일지·오행까지 다 맞춰 보마.']}}
 function openGH(pre){ST.mode='gh-form';ST.S=null;ST.pages=[ghIntroPage()];ST.lastKey='';stEl('story').classList.remove('hidden');document.body.style.overflow='hidden';
-  if(pre)gfill('ga',pre);requestAnimationFrame(()=>showPage(0))}
+  if(pre){gfill('ga',pre);if(!stEl('gb-y').value&&!stEl('gb-name').value)gfill('gb',{gender:pre.gender==='F'?'M':'F'})}requestAnimationFrame(()=>showPage(0))}
 function submitGH(){const E=stEl('gh-err');E.textContent='';const ia=gread('ga'),ib=gread('gb');
   for(const [i,who] of [[ia,'첫 번째 사람'],[ib,'두 번째 사람']]){if(!i.y||!i.m||!i.d){E.textContent=`${who} 생년월일을 적어 주거라.`;return}
     if(!i.unk&&stEl((i===ia?'ga':'gb')+'-h').value===''){E.textContent=`${who}의 태어난 시를 적거나 「시간 모름」에 체크하거라.`;return}}
@@ -3978,6 +4033,9 @@ function renderBlock(kind,box){const d=document.createElement('div');d.className
   else if(kind==='ezten')d.innerHTML=ezTen(ST.S);
   else if(/^ezsum/.test(kind))d.innerHTML=ezNm(sumHTML(ST.S,kind==='ezsum'?'saju':kind==='ezsumz'?'zw':'both')).replace(/(<div class="s3">[\s\S]*?)\([^)]*\)(<\/b><\/div><\/div>)/,'$1$2');
 
+  else if(kind==='calc')d.innerHTML=calcHTML(ST.S);
+  else if(kind==='alt')d.innerHTML=altHTML(ST.S);
+  else if(kind==='ezalt')d.innerHTML=altHTML(ST.S,true);
   else if(kind==='daeun')daeunBlock(ST.S,d);
   else if(kind==='rank')d.innerHTML=rankBlock(ST.S);
   else if(kind==='zwchart')d.innerHTML=zwChartHTML(ST.S);
@@ -4084,7 +4142,7 @@ function zwSummaryData(S){const Z=zwOf(S);const base=summaryData0(S);if(!Z)retur
   return {title:base.title,rows:[...base.rows,...zr,...C.rows.map(r=>[`두 법 · ${r.k}`,`${r.v} (사주 ${r.saju}% · 자미 ${r.zw}%)`]),['두 법 · 좋은 때',C.ov>0?`${Math.max(C.zb.age[0],C.sb.age)}~${Math.min(C.zb.age[1],C.sb.age+9)}세 겹침`:'겹치지 않음']],secs:[...base.secs,...zs]}}
 function summaryData0(S){const L=S.life||lifeCurve(S);S.life=L;const tot=S.elScore.reduce((a,b)=>a+b,0);const ord=[0,1,2,3,4].sort((a,b)=>S.elScore[b]-S.elScore[a]);
   const ci=curDaeIdx(S),cd=ci>=0?S.daeun[ci]:null,bd=S.daeun[L.bestDai],hd=S.daeun[L.hardDai];const st=x=>stripB(String(x)).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
-  const rows=[['타고난 날',`(양력) ${S.solar.y}.${S.solar.m}.${S.solar.d} ${S.known?pad(S.solar.h)+':'+pad(S.solar.mi):'시간 모름'}${S.lunar?` · (음력) ${S.lunar.y}.${S.lunar.m}.${S.lunar.d}${S.lunar.leap?' 윤달':''}`:''}`],
+  const rows=[['타고난 날',`(양력) ${S.solar.y}.${S.solar.m}.${S.solar.d} ${S.known?pad(S.solar.h)+':'+pad(S.solar.mi):'시간 모름'}${S.tz.city?`, ${S.tz.city[0]}`:''}${S.lunar?` · (음력) ${S.lunar.y}.${S.lunar.m}.${S.lunar.d}${S.lunar.leap?' 윤달':''}`:''}`],
     ['사주팔자',[3,2,1,0].map(i=>S.P[i]?gjH(S.P[i]):'??').join(' ')+`  (${[3,2,1,0].map(i=>S.P[i]?gjK(S.P[i]):'모름').join(' ')})`],
     ['사주 등급',(G=>`${G.g}등급(${G.k}) · ${gradeTop(G)} · 분야 ${G.avg} / 타고난 판 ${G.natal} / 운 ${G.luck}`)(gradeOf(S))],['분야 등급',catGrades(S).map(o=>`${o.n} ${o.g}`).join(' · ')],['일간',`${GAN[S.dm]}${GANK[S.dm]}${ELK[GAN_EL[S.dm]]} · ${MS_DAY[S.dm]}`],['격국',gyeokLabel(S)+(S.spv||(seongpae(S),S.spv)?` · ${S.spv}`:'')],['강약',`${S.strength} (${Math.round(S.ratio*100)}%)`],
     ['용신',`${ELK[S.yong.el]}(${ELH[S.yong.el]}) · 희신 ${S.yong.sv[S.yong.heeEl]>.12?ELK[S.yong.heeEl]:'뚜렷하지 않음'} · 기신 ${ELK[S.yong.giEl]}`],['조후',S.johu.map(s=>GAN[s]).join('·')],
