@@ -17,6 +17,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600;700;900&family=IBM+Plex+Sans+KR:wght@400;500&display=swap" rel="stylesheet">
 <style>
+/* 두 번 빠르게 눌러도 화면이 커지지 않게. 두 손가락 확대는 그대로 둔다 */
+*,*::before,*::after{touch-action:manipulation}
 :root{
   --paper:#f4eee1; --paper2:#fbf8f1; --ink:#2a2420; --ink2:#5b5048; --line:#d9ccb3; --line2:#e8dfcc;
   --seal:#a8322a; --seal2:#7e231d; --gold:#b8862b; --hl:#fff4cf;
@@ -3625,6 +3627,8 @@ function initIntro(){stEl('i-corr').innerHTML=document.getElementById('f-corr').
   stEl('stChart').onclick=closeStory;stEl('stMode').onclick=e=>{setMode(!ST.full);e.currentTarget.blur()};
   ['i-y','i-m','i-d','i-h','i-mi'].forEach(id=>stEl(id).addEventListener('keydown',e=>{if(e.key==='Enter')submitIntro()}));
   stEl('stForm').addEventListener('pointerdown',e=>e.stopPropagation());
+  // touch-action을 덜 따르는 옛 아이폰을 위한 한 겹 더
+  document.addEventListener('dblclick',e=>e.preventDefault(),{passive:false});
   // 홈 화면 앱을 켜 둔 채 날이 바뀌면 오늘 일진도 새로 낸다
   let seenDn=kdn();document.addEventListener('visibilitychange',()=>{if(document.hidden||kdn()===seenDn)return;seenDn=kdn();const pg=ST.pages&&ST.pages[ST.i];if(pg&&pg.form===true&&!IS.edit){if(stEl('i-y').value)drawIntroSaved();else openIntro()}});
   const hb=document.createElement('button');hb.className='btn sub wide';hb.style.marginTop='8px';hb.textContent='할배한테 이야기로 입력하기';hb.onclick=openIntro;document.getElementById('go').parentNode.after(hb)}
