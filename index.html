@@ -1191,8 +1191,10 @@ function bizOf(S,W){const X=structOf(S),t=S.tgCount,r=S.ratio,st=X.st;const why=
   x+=S.jong?.3:.3*(1-weakK(S))*(S.yong.follow?0:1)-(S.yong.follow?0:.4*Math.max(0,Math.min(1,(.33-r)/.06)));if(S.jong)why.push('센 기운을 따라가는 짜임');else if(r>=.47&&!momKill(S))why.push('재물을 쥘 만한 제 힘');
   const dm=S.dm;const jd=S.daeun.filter(d=>d.age+9>=30&&d.age<=64&&(tgGroup(tenGod(dm,d.s))===2||tgGroup(tenGodB(dm,d.b))===2)).length;x+=favG(S,2)<0?0:.15*jd;/* 재성을 꺼리는 사주에 재운은 돕지 않는다: 『연해자평』 「財多身弱，畏入財鄉」 */if(jd&&favG(S,2)>=0&&S.daeun.some(d=>d.age+9>=ageNow(S)&&d.age<=64&&(tgGroup(tenGod(dm,d.s))===2||tgGroup(tenGodB(dm,d.b))===2)))why.push((()=>{const now=ageNow(S),A=S.daeun.filter(d=>d.age+9>=30&&d.age<=64&&(tgGroup(tenGod(dm,d.s))===2||tgGroup(tenGodB(dm,d.b))===2)),f=A.filter(d=>d.age>now&&luckFavor(S,d.s,d.b)[1]!=='조심').length,c=A.some(d=>d.age<=now&&d.age+9>=now);return (f?`${c?'지금 지나는 것 말고도 ':'앞으로 '}예순넷까지 ${f}번 더 드는 재성 대운`:c?'지금 지나는 재성 대운':A.some(d=>d.age>now)?'앞으로 드는 재성 대운(다만 운 전체로는 조심할 때)':'지나온 재성 대운')+(favG(S,2)<0?'(들어오는 만큼 나가기도 쉽다)':'')})());
   x+=.3*qualOf(S).z;
-  const risk=[];if(X.I.gj.live){x-=.5;risk.push('비겁이 재를 다툰다(군겁쟁재)')}if(X.I.jd.live){x-=.4;risk.push('재가 넘치고 몸이 약하다(재다신약)')}if(st('겁재')&&!X.G(3)){x-=.3;risk.push(`겁재가 천간에 떠 있는데 ${S.grpCount[3]?'관성은 땅속에만 있어 막기엔 모자라다':'막아 줄 관성이 없다'}${favG(S,0)>0?'. 힘은 보태 주지만 돈은 나눠 갖게 되는 글자다':''}`)}
-  x=dB(S,'biz',x);const rawX=x;x=uA(S,'biz',x);const z=(x-BIZ_M)/BIZ_SD;const f=Math.max(.01,Math.min(3,.15*Math.exp(1.31*z)));return {x,rawX,z,f,why,risk,isRisk:risk.length>0}}
+  const risk=[];if(X.I.gj.live){x-=.5;risk.push('비겁이 재를 다툰다(군겁쟁재)')}if(X.I.jd.live){x-=.4;risk.push('재가 넘치고 몸이 약하다(재다신약)')}/* 겁재는 몸이 셀 때 돈을 다툰다. 약하면 재를 함께 진다: 『적천수천미』 「財旺身弱，又喜比劫」, 『천리명고』는 身弱財重에 비겁 있는 걸 부로 꼽고, 『삼명통회』는 身弱이면 劫奪을 꺼리지 않는다 했다.
+     『연해자평』·『신봉통고』는 늘 꺼린다. 넷 대 둘이라 몸 힘으로 가른다. 신약(42%)에서 0, 신강(52%)에서 1, 손실은 센 쪽(47%)부터 */
+  const jk=st('겁재')&&!X.G(3)?(S.jong||S.il)&&favG(S,0)>0?0:S.yong.follow?0:Math.max(0,Math.min(1,(r-.42)/.1)):-1;if(jk>0)x-=.3*jk;if(jk>=.5){risk.push(`겁재가 천간에 떠 있는데 ${S.grpCount[3]?'관성은 땅속에만 있어 막기엔 모자라다':'막아 줄 관성이 없다'}${favG(S,0)>0?'. 힘은 보태 주지만 돈은 나눠 갖게 되는 글자다':''}`)}
+  x=dB(S,'biz',x);const rawX=x;x=uA(S,'biz',x);const z=(x-BIZ_M)/BIZ_SD;const f=Math.max(.01,Math.min(3,.15*Math.exp(1.31*z)));return {x,rawX,z,f,why,risk,isRisk:risk.length>0,soft:jk>=0&&jk<.5&&!S.jong&&!S.il&&!S.yong.follow}}
 // 시기별(시·일·월·년주) 난이도 평균의 하위 30%·상위 30% 지점
 const SEG_TH=[[49.6,59.2],[49.7,59.2],[50.7,60.2],[51.2,60.1]];
 // 돈 전성기가 이미 지났을 때, 예순넷까지 남은 대운 가운데 재물 평균이 가장 높은 것
@@ -1412,7 +1414,7 @@ function lifeCurve(S){
   // ── 세 갈래: 25~64세 대운별 재물 평균의 폭으로 잘 풀림·안 풀림을 잡는다
   const r1=x=>Math.round(x*10)/10;const dg={};work.forEach(o=>{(dg[o.dai]=dg[o.dai]||[]).push(o.wealth)});
   const dav=Object.entries(dg).filter(([k,a])=>a.length>=4).map(([k,a])=>({d:+k,v:a.reduce((x,y)=>x+y,0)/a.length}));
-  const best=dav.slice().sort((a,b)=>b.v-a.v)[0]||{v:W,d:-1},worst=dav.slice().sort((a,b)=>a.v-b.v)[0]||{v:W,d:-1};
+  const best=dav.slice().sort((a,b)=>b.v-a.v)[0]||{v:W,d:-1},worst=dav.slice().sort((a,b)=>a.v-b.v)[0]||{v:W,d:-1},worst2=dav.filter(q=>q.d!==worst.d&&q.v-worst.v<.8).sort((a,b)=>a.v-b.v)[0];
   const bestDai=best.d>=0?best.d:0;const hc=Object.entries(hD).sort((a,b)=>b[1]-a[1]).map(x=>+x[0]).filter(i=>i>=0&&S.daeun[i]);
   const jo5=S.daeun.map((d,i)=>({i,n:Math.max(0,Math.min(75,d.age+9)-Math.max(15,d.age)+1),v:luckNum(S,d.s,d.b),f:luckFavor(S,d.s,d.b)[1]})).filter(x=>x.f==='조심'&&x.n>=5&&x.i!==bestDai).sort((a,b)=>a.v-b.v)[0];/* 조심할 대운이 있으면 그 가운데서 고른다 */
   const hardDai=jo5?jo5.i:(hc.find(i=>i!==bestDai&&luckFavor(S,S.daeun[i].s,S.daeun[i].b)[1]!=='좋음')??hc.find(i=>i!==bestDai)??hc[0]??0);
@@ -1423,7 +1425,7 @@ function lifeCurve(S){
   const biz={mid:r1(BX.f*15*lk(W)*BIZ_K),hi:r1(BX.f*15*lk(wHi)*BIZ_K*1.8),lo:BX.isRisk?-r1(Math.max(.5,BX.f*15*lk(W)*BIZ_K*.6)):r1(BX.f*15*lk(wLo)*BIZ_K*.3)};
   const tot={lo:r1(wage.lo+biz.lo),mid:r1(wage.mid+biz.mid),hi:r1(wage.hi+biz.hi)};
   const bowl=tot.mid<BOWL_T[0]?'종지':tot.mid<BOWL_T[1]?'사발':tot.mid<BOWL_T[2]?'항아리':tot.mid<BOWL_T[3]?'곳간':'큰 창고';
-  return {pts:out,W,DA,mult,money:tot.mid,wage,biz,tot,BX,bestW:best.d,worstW:worst.d,bestDai,hardDai,topYears,level,bowl};
+  return {pts:out,W,DA,mult,money:tot.mid,wage,biz,tot,BX,bestW:best.d,worstW:worst.d,worst2:worst2?worst2.d:-1,bestDai,hardDai,topYears,level,bowl};
 }
 function fmtEokS(x){return x<0?fmtEok(-x)+' 손실':x<0.05?'거의 없음':fmtEok(x)}
 function fmtEok(x){const e=Math.floor(x+1e-9),c=Math.round((x-e)*10);const s=[e?e+'억':'',c?c+'천만':''].filter(Boolean).join(' ')||'0';return s+' 원'}
@@ -3633,8 +3635,8 @@ function storyPages0(S){
     [`돈도 세 갈래로 나눠 보마. 스물다섯부터 예순넷까지 지나는 대운 가운데 가장 돈이 붙는 십 년과 가장 마른 십 년의 차이로 폭을 잡았다.`,
      `${ageNow(S)>=60?'<b>잘 풀렸으면</b>':'<b>잘 풀리면</b>'} ${fmtEok(L3.tot.hi)}까지 ${ageNow(S)>=60?'갈 그릇이었다':'간다'}. 근로 ${fmtEok(L3.wage.hi)}에 사업·투자 ${fmtEokS(L3.biz.hi)}${jl(fmtEokS(L3.biz.hi),'이다','다')}.`,
      `${ageNow(S)>=60?'<b>보통으로 풀렸으면</b>':'<b>보통으로 풀리면</b>'} ${fmtEok(L3.tot.mid)}이다. 니 운이 좋지도 나쁘지도 않게 흐를 때란 말이지, 남들만큼 번다는 말이 아니다.`,
-     `${ageNow(S)>=60?'<b>안 풀렸으면</b>':'<b>안 풀리면</b>'} ${fmtEok(L3.tot.lo)}에 ${ageNow(S)>=60?'그칠 그릇이었다':'그친다'}. 근로 ${fmtEok(L3.wage.lo)}에 사업·투자 ${fmtEokS(L3.biz.lo)}${jl(fmtEokS(L3.biz.lo),'이다','다')}.${L3.worstW>=0?` 가장 마른 때는 ${dn(L3.worstW)}${gone(S.daeun[L3.worstW])?'이었다. 그 고비는 넘겼다.':'이다.'}${S.daeun[L3.worstW]&&luckFavor(S,S.daeun[L3.worstW].s,S.daeun[L3.worstW].b)[1]==='좋음'?gone(S.daeun[L3.worstW])?' 운 전체로는 좋은 때였지만, 돈보다 다른 일이 풀리는 십 년이었다.':' 운 전체로는 좋은 때지만 돈보다 다른 일이 풀리는 십 년이다.':''}${(d=>d&&[tgGroup(tenGod(dm,d.s)),tgGroup(tenGodB(dm,d.b))].includes(2)?` 재성이 드는 때이긴 한데 ${favG(S,2)<0?'니한테 꺼리는 기운이라 들어와도 남는 게 적은':'곁 글자에 눌려 손에 남는 게 적은'} 십 년이다.`:'')(S.daeun[L3.worstW])}`:''}`,
-     L3.BX.isRisk?`다만 ${L3.BX.risk.join(', ')}. 그래서 안 풀리는 갈래에선 사업·투자에서 오히려 잃는다고 봤다. 큰돈 거는 건 문서와 사람을 두 번 보고 하거라.`:''].filter(Boolean),{block:'money3'})}
+     `${ageNow(S)>=60?'<b>안 풀렸으면</b>':'<b>안 풀리면</b>'} ${fmtEok(L3.tot.lo)}에 ${ageNow(S)>=60?'그칠 그릇이었다':'그친다'}. 근로 ${fmtEok(L3.wage.lo)}에 사업·투자 ${fmtEokS(L3.biz.lo)}${jl(fmtEokS(L3.biz.lo),'이다','다')}.${L3.worstW>=0&&L3.worst2>=0?` 가장 마른 때는 ${[L3.worstW,L3.worst2].sort((a,b)=>a-b).map(i=>(i===curDaeIdx(S)?'지금 지나는 ':gone(S.daeun[i])?'이미 지난 ':'')+dn(i)).join(', ')}이다. 둘은 거의 같다.`:L3.worstW>=0?` 가장 마른 때는 ${dn(L3.worstW)}${gone(S.daeun[L3.worstW])?'이었다. 그 고비는 넘겼다.':'이다.'}${S.daeun[L3.worstW]&&luckFavor(S,S.daeun[L3.worstW].s,S.daeun[L3.worstW].b)[1]==='좋음'?gone(S.daeun[L3.worstW])?' 운 전체로는 좋은 때였지만, 돈보다 다른 일이 풀리는 십 년이었다.':' 운 전체로는 좋은 때지만 돈보다 다른 일이 풀리는 십 년이다.':''}${(d=>d&&[tgGroup(tenGod(dm,d.s)),tgGroup(tenGodB(dm,d.b))].includes(2)?` 재성이 드는 때이긴 한데 ${favG(S,2)<0?'니한테 꺼리는 기운이라 들어와도 남는 게 적은':'곁 글자에 눌려 손에 남는 게 적은'} 십 년이다.`:'')(S.daeun[L3.worstW])}`:''}`,
+     L3.BX.isRisk?`다만 ${L3.BX.risk.join(', ')}. 그래서 안 풀리는 갈래에선 사업·투자에서 오히려 잃는다고 봤다. 큰돈 거는 건 문서와 사람을 두 번 보고 하거라.`:L3.BX.soft&&band(S)!=='y'?`돈을 나눠 갖는 글자(겁재)가 천간에 떠 있다. 몸이 세면 돈을 뺏기는 글자인데, 니는 ${S.ratio<.42?'약한':'가운데보다 조금 약한'} 쪽이라 짐을 같이 져 주는 몫이 있다. 그래서 ${S.ratio<.42?'깎지 않았다':'조금만 깎고, 사업·투자에서 잃는다고까지는 보지 않았다'}. 책이 갈리는 대목이니, 남과 돈을 섞을 땐 몫부터 글로 정하거라.`:''].filter(Boolean),{block:'money3'})}
   // ── 15장 당부
   add('인생 그래프 · 분야별 등급',{sea,el:S.yong.el},catPages(S,false),{block:'gradecat'});
   add('인생 그래프 · 최종 등급',{sea,el:S.yong.el,interact:'stamp',stamp:gradeOf(S).k,hint:'도장을 눌러 봐라'},gradePages(S,false),{block:'grade'});
