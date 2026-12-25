@@ -3308,7 +3308,7 @@ const ZWAY={
  '七殺':['망설이지 않고 어려운 일에 뛰어든다','앞뒤를 덜 재고 혼자 간다','시작하기 전에 안 될 때 물러날 선을 적거라.','한 번에 크게 쓰는 쪽이다. 큰돈은 다른 사람한테 한 번 보여 주고 쓰거라.','몰아서 하는 쪽이다. 몰아서 하되 다음 날 한 번 더 보거라.'],
  '破軍':['낡은 걸 걷어 내고 새로 짠다','다 고치려다 멀쩡한 것까지 허문다','바꿀 것과 둘 것을 먼저 갈라 적거라.','벌고 쓰는 폭이 큰 쪽이다. 들어오면 그날 일부를 묶어 두거라.','새로워야 되는 쪽이다. 과목이나 자리를 바꿔 가며 하거라.']};
 function wayPage(S,easy){const zo=S.inp.v==='zw'||S.inp.v==='both',Z=zo&&zwOf(S),b4=!(S.inp.v==='zw'&&Z),bd=band(S),age=ageNow(S),q=[];const w=Z&&ZWAY[zwMain(Z,0)[0]];
-  q.push(`옛 책의 ${b4?'글자':'별'} 뜻을 요즘 생활에 옮겨 본 거다.${b4?'':' 명궁 별 하나로만 본 거라, 다른 방 얘기나 가장 큰 흠과 다를 수 있다.'} 니 모습과 다르면 니가 맞다.`);
+  q.push(`옛 책의 ${b4?'글자':'별'} 뜻을 요즘 생활에 옮겨 본 거다.${b4?'':' '+(easy?'나를 보는 방의':'명궁')+' 별 하나로만 본 거라, 다른 방 얘기나 가장 큰 흠과 다를 수 있다.'} 니 모습과 다르면 니가 맞다.`);
   if(b4){const g=S.grpScore,a=g.indexOf(Math.max(...g)),l=g.indexOf(Math.min(...g)),ov=grpSh(S,a)>=.36,fit=S.yong.group,hd=[0,1,2,3,4].filter(i=>i!==fit&&favG(S,i)<0).sort((x,y)=>S.yong.sv[grpEl(S,x)]-S.yong.sv[grpEl(S,y)])[0];
    const P=S.tgCount['편재'],J=S.tgCount['정재'],big=P===J?/편재/.test(tenGodB(S.dm,S.M.b))||S.gyeok==='편재격':P>J,mt=P+J===0?WAY_M.n[a===2?1:a]:big?WAY_M.p:WAY_M.j,st=[1,3,4].reduce((x,y)=>g[y]>g[x]?y:x),wk=S.ratio<.42;
    if(!easy)q.push(`니 원국에서 가장 많은 기운은 <b>${GROUP[a]}</b>(${Math.round(grpSh(S,a)*100)}%), 가장 적은 건 <b>${GROUP[l]}</b>(${Math.round(grpSh(S,l)*100)}%)${P_(GROUP[l],'이다','다')}.${ov?' 많은 쪽이 넘치니 그 탈도 같이 본다.':''}`);
