@@ -48,7 +48,7 @@ const RU=[
 ['부모운',-1,'재가 겹치고 인이 옅음(어머니)',f=>f.s2>=.32&&f.c4&&f.s4<.12],
 // ── 인복
 ['인복',1,'월령 비겁이 반가운 기운',f=>f.mb===0&&f.v0>.12],['인복',-1,'비겁이 짐인데 겹침',f=>f.v0<-.2&&f.s0>=.35&&!f.c3&&!f.c1],
-['인복',1,'천을귀인이 반가운 자리에 앉음',f=>f.chl],
+['인복',1,'천을귀인이 생왕한 자리에 앉고 충·공망이 없음',f=>f.chl],
 // ── 건강·수
 ['건강운',1,'재와 몸이 다 힘 있음(繼善篇)',f=>f.r>=.45&&f.r<.62&&f.s2>=.2&&f.mx<.38],
 ['건강운',1,'일간이 달을 얻고 고름',f=>f.r>=.45&&f.r<.58&&f.mx<.36&&!f.dch],
@@ -105,6 +105,6 @@ for(let i=0;i<N;i++){const S=E.compute(PP[i]);if(S.jong||S.yong.follow||S.il||!S
   n6:P.reduce((a,p,j)=>a+(j!==2&&tg(d,p.s)===6)+(tg(d,MAIN[p.b])===6),0),hs:tg(d,S.H.s),v1:sv[(de+1)%5],ext:S.extremeSeason,jh:S.johuState[0],
   yroot:b.some(x=>JG[x].some(s=>GE[s]===ye)),droot:b.some(x=>JG[x].some(s=>GE[s]===de)),y1ch:(m=>m.length===1&&[m[0]-1,m[0]+1].some(k=>k>=0&&k<4&&ch(b[m[0]],b[k])))(b.map((x,j)=>JE[x]===ye?j:-1).filter(j=>j>=0)),
   ye,yv:P.some((p,j)=>j!==2&&GE[p.s]===ye),yr:b.some(x=>JE[x]===ye),yes:es[ye],yhit:P.some((p,j)=>j!==2&&GE[p.s]===(ye+3)%5),stop:P.some((p,j)=>j!==2&&(GE[p.s]===(mxE+3)%5||GE[p.s]===(mxE+1)%5)),ydch:JE[b[1]]===ye||JE[b[2]]===ye};
- {const CE=[[1,7],[0,8],[11,9],[11,9],[1,7],[0,8],[1,7],[6,2],[5,3],[5,3]][d];f.chl=b.some(x=>CE.includes(x)&&sv[JE[x]]>.12)}
+ {const CE=[[1,7],[0,8],[11,9],[11,9],[1,7],[0,8],[1,7],[6,2],[5,3],[5,3]][d];f.chl=S.P.some(p=>p&&CE.includes(p.b)&&E.salSit(S,p.b)==='st'&&!S.gmD.includes(p.b)&&!S.P.some(q=>q&&Math.abs(q.b-p.b)===6))}
  const q=E.gradeOf(S);RU.forEach((r,k)=>{const gg=()=>r[0]==='최종'?q.g:q.cats.find(o=>o.n===r[0]).g;if(r[4]&&r[4](f)){A[k][4]++;A[k][5]+=gg()}if(r[3](f)){const g=gg();const a=A[k];a[0]++;a[1]+=g;a[2]+=g<=3;a[3]+=g>=7}})}
 let rev=0,weak=0;const OK=new Set([]);RU.forEach((q,k)=>{const a=A[k];if(a[0]<40)return;const m=a[1]/a[0],d=((q[4]?a[5]/a[4]:5)-m)*q[1];if(d<0&&Math.abs(d)>2/Math.sqrt(a[0])&&!OK.has(q[2].split(':')[0])){rev++;console.log('  거꾸로',q[0],q[1]>0?'책은 좋다':'책은 나쁘다',q[2],a[0]+'명 평균',m.toFixed(2))}else if(d<.4)weak++});console.log(`조문 ${RU.length}개, 거꾸로 ${rev}, 약하게 ${weak}`);process.exit(rev?1:0);
