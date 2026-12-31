@@ -1,5 +1,5 @@
 /* 할배 만세력 오프라인 캐시: 새 버전은 네트워크 우선, 끊기거나 3초 넘게 걸리면 저장본(받아 온 새 버전은 다음에 쓴다) */
-const C='halbae-v108',FONT='halbae-fonts',WAIT=3000;
+const C='halbae-v109',FONT='halbae-fonts',WAIT=3000;
 const ASSETS=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png','./favicon-64.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C&&k!==FONT).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
