@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-DNBdDHkKQX05UWU8OzUqXQzwkZg3XAsAoQuZbENnbx8='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-/RZj4VadzpPYg4emN2z0Pp5c2Kf2+u8n9i5OpnGDr1c='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>할배 만세력 · 사주풀이</title>
 <meta name="description" content="생년월일시를 넣으면 사주 명식, 대운·세운·월운과 고전(자평진전·적천수·궁통보감)에 근거한 할아버지 풀이를 보여줍니다.">
@@ -2179,6 +2179,9 @@ function lkCard(S,k,x,m){const L=lkLv(S,k,x,m),c={좋음:'hi',보통:'',조심:'
   return `<div class="dcard lk"><div class="gt"><b>${ti}</b><span>${su}</span><u class="${c[L.lv]}">${L.lv}</u></div>${say}<div class="lkg">${A.map(a=>`<div class="lr"><b>${a.n}</b><u class="${c[a.lv]}">${a.lv}</u><p>${a.x}.${a.t?`<small>${a.t}</small>`:''}</p></div>`).join('')}</div><div class="lkx">${ex.map(([n,v],i)=>`<div><small>${n}</small><b class="${v==='없음'?'':i?'lo':'hi'}">${v}</b></div>`).join('')}</div><p class="tm">${tm}</p></div>`}
 function lkGrid(S,k,sel,m){const c={좋음:'g',조심:'b',보통:'m'},cell=(id,on,a,b,lv,td)=>`<button type="button" data-n="${id}" class="${c[lv]}${td?' td':''}${on?' sel':''}" aria-label="${a} ${lv}"${on?' aria-pressed="true"':''}><b>${a}</b><small>${b}</small><i></i></button>`;
   if(k==='m')return `<div class="cal c4">${next12(kdn()).map((M,i)=>cell(M.k,M.k===sel,M.m+'월',gjK(M),lkLv(S,'m',M,m).lv,!i)).join('')}</div>`;const y0=dnD(kdn()).y;return `<div class="cal c5">${[...Array(10)].map((_,i)=>cell(y0+i,y0+i===sel,y0+i+'',gjK(yearLuck(S,y0+i)),lkLv(S,'y',y0+i,m).lv,!i)).join('')}</div>`}
+/* 양력 1월 1일부터 입춘 전날까지만 나오는 말. 달력의 해와 사주의 해가 어긋나는 때다 */function ipOf(){const n=kdn(),y=dnD(n).y,q=jqDn((y-1900)*12+1);return n<q?{y,q,o:gjK({s:mod(y-5,10),b:mod(y-5,12)}),w:gjK({s:mod(y-4,10),b:mod(y-4,12)})}:null}
+/* 자미두수는 설날이 고비다 */const zwIpSay=()=>{const n=kdn(),y=dnD(n).y;if(dayToLunar(n).y>=y)return '';let d=n;while(dayToLunar(d).y<y&&d<n+70)d++;return `설날(${md_(d)}) 전이라 아직 ${y-1}년이 올해다.`};
+const ipSay=ez=>{const t=ipOf();return t?ez?`사주의 해는 1월 1일이 아니라 입춘(${md_(t.q)})에 바뀐다. 그 전까지는 아직 지난해 운이 흐른다.`:`사주의 해는 1월 1일이 아니라 입춘(${md_(t.q)})에 바뀐다. 그 전까지는 아직 ${t.y-1}년 ${t.o}년이다.`:''};
 function luckPages(S){const m=dayMode(S),n=kdn(),t=dnD(n),M=monOf(n),y=t.y,sea=SEASON_OF(M.b),lv=(k,x)=>LV_A[lkLv(S,k,x,m).lv],late=t.m>=11;
   return hzPages([{chap:'오늘의 운세',scene:{sea,el:GAN_EL[mod(10+n,10)]},paras:[`오늘은 ${t.m}월 ${t.d}일<em class="gj">, ${gjK(dayLuck(S,n))}일</em>이다. ${S.inp.name||'니'}한테는 <b>${lv('d',n)} 날</b>이다.`],block:'lkd'},
     {chap:'이번 달 운세',scene:{sea,el:GAN_EL[M.s]},paras:[`이번 달은 ${m==='zw'?(L0=>`음력 ${L0.leap?'윤':''}${L0.m}월`)(dayToLunar(M.from+15)):`${M.m}월<em class="gj"> ${gjK(M)}월</em>(${md_(M.from)}~${md_(M.to)})`}이다. ${S.inp.name||'니'}한테는 <b>${lv('m',M)} 달</b>이다.${m==='zw'?'':' 사주의 달은 1일이 아니라 철이 바뀌는 날에 넘어가서 날짜가 이렇다.'}`],block:'lkm'},
@@ -3129,7 +3132,7 @@ function zwPages0(S,sea){const Z=zwOf(S);const out=[];const add=(chap,scene,para
     add('운의 길 · 좋은 때와 조심할 때',{sea,el:4,interact:'tap',hint:'아무 데나 눌러 봐라'},[`스무 살 무렵부터 여든까지 무대 가운데 가장 좋은 건 <b>${best.age[0]}~${best.age[1]}세 ${best.p.name}</b> 무대다. ${best.age[1]<now?(b=>'이미 지나온 때다.'+(b?` 남은 무대 가운데선 ${b.age[0]}~${b.age[1]}세(${zwDecLv(b)})가 낫다.`:' 그때 쌓은 걸 지키는 게 이제부터의 일이다.'))(live.filter(d=>d.age[1]>=now).sort((a,b)=>b.score-a.score)[0]):best.age[0]<=now?`지금이 그때다. ${best.age[1]>now?`앞으로 ${best.age[1]-now}년 남았다.`:'올해가 그 끝이다.'} ${band(S)==='y'?'배우고 싶은 게 있으면 지금 시작하거라.':band(S)==='o'?'들어온 건 쓰지 말고 묶어 두거라.':'미뤄 둔 일이 있으면 이 안에 하거라. 크기는 감당할 만큼만 잡거라.'}`:best.age[0]>=65?'벌이는 때라기보다 거두는 때다. 그때 들어온 건 쓰지 말고 묶어 두거라.':(()=>{const C=zwCatGrades(S),m=C[0].g,h=(C.find(c=>c.n==='건강운')||{g:5}).g;return band(S)==='o'?'그때 들어온 건 쓰지 말고 묶어 두거라.':m>=7?'그 십 년이 여덟 무대 가운데 낫다. 그래도 돈 자리가 약하니 빚내서 벌이진 말거라.':h>=7?'일은 풀리는데 몸이 먼저 지친다. 하나만 골라 하거라.':m<=3?S.inp.v!=='zw'&&(structOf(S).I.hj.live||brokeOf(S))?'그 십 년엔 하던 데서 크기를 키우거라. 자리를 옮겨 새로 벌이는 건 맞지 않는다.':'옛 셈이 그렇다는 말이니, 그것만 믿고 일을 키우진 말거라.':band(S)==='y'?'먼 훗날 얘기니 지금은 알아만 두거라.':'하고 싶던 일은 그 십 년에 맞추거라. 감당할 만큼만 벌이면 된다.'})()}`,
       `가장 숨이 찬 건 <b>${worst.age[0]}~${worst.age[1]}세 ${worst.p.name}</b> 무대다. ${worst.age[1]<now?'이미 지나온 고비다.':worst.age[0]<=now?`지금이 그때다. ${worst.age[1]>now?`앞으로 ${worst.age[1]-now}년은`:'올해까지는'} ${band(S)==='y'?'이것저것 늘리지 말고 자는 시간과 하던 것부터 지키거라.':'넓히지 말고 가진 것부터 지키거라.'}`:'그땐 넓히기보다 지키는 쪽을 고르거라.'}`]);
     if(now>=1){const y0=dayToLunar(kdn()).y;const a=zwYear(S,y0),b=zwYear(S,y0+1);
-      add('운의 길 · 올해와 내년',{sea,el:4},[`해마다 바뀌는 운은 <b>유년(流年)</b>이라 한다. 그해 지지 칸이 그해의 무대가 되고, 그해 천간으로 또 네 별이 변한다. 자미두수의 해는 설날에 바뀐다. 옛 책은 나이로 도는 소한(小限)도 겹쳐 본다. 할애비는 등급은 유년으로만 매기고, 소한은 다음 장에 따로 적었다.`,a.say+` 막힘 별이 든 방의 일은 서두르지 말거라.`,b.say,'아래는 앞으로 십 년이다.'],{block:'zwflow10'});add('운의 길 · 올해 도는 별',{sea,el:4},zwYsPara(S),{block:'zwys'});
+      add('운의 길 · 올해와 내년',{sea,el:4},[`해마다 바뀌는 운은 <b>유년(流年)</b>이라 한다. 그해 지지 칸이 그해의 무대가 되고, 그해 천간으로 또 네 별이 변한다. 자미두수의 해는 설날에 바뀐다.${(t=>t?' '+t:'')(zwIpSay())} 옛 책은 나이로 도는 소한(小限)도 겹쳐 본다. 할애비는 등급은 유년으로만 매기고, 소한은 다음 장에 따로 적었다.`,a.say+` 막힘 별이 든 방의 일은 서두르지 말거라.`,b.say,'아래는 앞으로 십 년이다.'],{block:'zwflow10'});add('운의 길 · 올해 도는 별',{sea,el:4},zwYsPara(S),{block:'zwys'});
       add('운의 길 · 월운',{sea,el:4},zwMonPages(S),{block:'zwmon'});add('운의 길 · 일진',{sea,el:4},dayPages(S,'zw'),{block:'zwday'})}}
   // 14장 당부
   {const g=ZW_GE[zwGe(Z)],F=zwFlaws(S)[0];
@@ -3274,7 +3277,7 @@ function bothPages0(S,sea){const Z=zwOf(S),C=bothCmp(S);const out=[];const add=(
   // 12장 올해·내년
   if(now>=1){const y0=new Date().getFullYear();const line=y=>{const i=mod(y-4,60),s=i%10,b=i%12;const f=yearLuck(S,y).f[1];const z=zwYear(S,y);return {y,f,z,txt:`<b>${y}년 ${GANK[s]}${JIK[b]}년</b> — 사주 ${f}, 자미두수 ${z.lab}(${pct(z.pc)}).`}};const a=line(y0),b=line(y0+1);
     [a,b].forEach((o,k)=>{const i=mod(o.y-4,60),s=i%10,bb=i%12,tg=tenGod(dm,s),tb=tenGodB(dm,bb);
-      add(k?'내년':'올해',{sea,el:GAN_EL[s]},[k?'':'이번엔 해마다의 운을 두 법으로 견줘 보자. 사주는 그해 간지가 용신을 돕는지로, 자미두수는 그해 무대와 그해 사화로 본다.',o.txt,
+      add(k?'내년':'올해',{sea,el:GAN_EL[s]},[k?'':'이번엔 해마다의 운을 두 법으로 견줘 보자. 사주는 그해 간지가 용신을 돕는지로, 자미두수는 그해 무대와 그해 사화로 본다.',o.txt,k?'':(t=>t?t+' 자미두수의 해는 설날에 바뀐다.':'')(ipSay()),
         tg===tb?`사주로 보면 ${jo(tg,'이','가')} 겹쳐 들어오는 해다. ${yrSay(S,tg,tb,o.f)}`:`사주로 보면 ${jo(tg,'과','와')} ${jo(tb,'이','가')} 들어오는 해다. ${yrSay(S,tg,tb,o.f)}`,`자미두수로 보면 ${o.z.say.replace(/^<b>[^<]*<\/b>\([^)]*\) — /,'')}`,
         o.f===o.z.lv?{좋음:'두 법이 다 좋다고 본다. '+(band(S)==='o'?'들어온 걸 챙기는 해로 삼거라.':'하던 일을 한 걸음 더 밀어 볼 만한 해다.'),조심:'두 법이 다 조심하라 한다. 지키는 해로 삼거라.',보통:'두 법이 다 보통이라 본다. 하던 일을 이어 가기 좋은 해다.'}[o.f]:o.f==='조심'||o.z.lv==='조심'?(o.f==='좋음'||o.z.lv==='좋음'?'두 법이 정반대로 본다. 큰 결정은 나눠서 하고, 조심하라는 쪽 말을 한 번 더 듣거라.':'한 칸 차이다. 조심하라는 쪽 말을 한 번 더 듣거라.'):'한 칸 차이다. 둘 다 나쁘다고 보진 않는다.'])})}
   if(now>=1){const m1=monPages(S),m2=zwMonPages(S);add('시기 · 월운',{sea,el:GAN_EL[monOf(kdn()).s]},['달마다의 운도 두 법으로 보자. 사주의 달은 절기에, 자미두수의 달은 음력 1일에 바뀌어서 날짜가 조금 어긋난다.',`사주로 보면 ${m1[1]}`,`자미두수로 보면 ${m2[1]}`,'아래는 앞으로 여섯 달이다.'],{block:'mon2'});
@@ -3386,7 +3389,7 @@ const zwhy=(n,k,nm)=>{if(v!=='zw'||bd==='y')return '';const g=zg(n).g,B=zwBundle
    if(z4&&D){const l=zwDecLv(D);P.push(`${both?'자미두수로는 ':'지금은 '}<b>${span(D.age[0],D.age[1])}</b>${P_('까지','을','를')} <b>${AT[l]}</b>로 본다. ${ezTh(D.p.k,l,age)}`)}
    {const nx=(b4?S.daeun.filter(d=>d.age<=Math.max(80,age+10)).map(d=>[d.age,d.age+9,luckFavor(S,d.s,d.b)[1]]):zwDecades(Z).filter(d=>d.age[0]<=Math.max(80,age+10)).map(d=>[...d.age,zwDecLv(d)])).filter(d=>d[0]>age),g=nx.find(d=>d[2]==='좋음'),b=(i=>{if(i<0)return undefined;const q=[...nx[i]];for(let j=i+1;j<nx.length&&nx[j][2]==='조심'&&nx[j][0]===q[1]+1;j++)q[1]=nx[j][1];return q})(nx.findIndex(d=>d[2]==='조심')),cl=b4?x&&luckFavor(S,x.s,x.b)[1]:D&&zwDecLv(D);const nm_=nx.filter(d=>d[2]==='보통').length;if(bd==='y')P.push(cl==='좋음'?'먼 앞날은 이걸로 모른다. 지금 배우는 것 하나를 끝까지 해 두거라.':'먼 앞날은 이걸로 모른다. 이번 학기에 끝낼 것 하나만 정하거라.');else P.push(`${both?'사주로 치면 ':''}앞으로 ${g?`가장 먼저 오는 좋은 때는 <b>${span(g[0],g[1])}</b>다.`:cl==='좋음'?'좋은 때로 매긴 칸은 없다. 지금이 마지막 칸이다. 표는 여든 무렵까지만 셈했다. 미뤄 둔 일 하나를 골라 이번 달 안에 날짜를 잡거라.':`좋은 때로 매긴 칸은 더 없다.${nm_?` 보통인 칸은 ${nm_}개 남았다. 보통은 나쁘다는 말이 아니다.`:''} 큰돈 쓸 일은 하루 묵혀 보거라.`} ${b?`${(k=>k?'가장 가까운 조심할 때는':'지금 다음으로 조심할 때는')(cl!=='조심')} <b>${span(b[0],b[1])}</b>다. ${bd==='y'?'지금은 알아만 두거라.':'그 앞에 미리 줄여 두거라.'}`:cl==='조심'?'지금만 넘기면 크게 조심할 때는 없다.':g?'크게 조심할 때는 없다.':'크게 조심할 때도 없다.'}`)}P.push(bd==='y'?'아래는 지금과 그다음 십 년이다. 밝게 칠한 줄이 지금이다.':'아래는 십 년씩 끊은 표다. 밝게 칠한 줄이 지금이다.');if(age>=1)add('지금 운',{sea:x?SEASON_OF(x.b):sea,el:x?GAN_EL[x.s]:de},P,{block:'ezten'})}
   // 11 올해
-  if(age>=1)add('올해',{sea,el:GAN_EL[mod(y0-4,10)]},[`이번엔 올해다. <b>${y0}년은 ${LV_A[lkLv(S,'y',y0,v).lv]} 해</b>다.${dnD(kdn()).m>=11?` 올해가 얼마 안 남았으니 아래에서 ${y0+1}년도 눌러 보거라.`:''}`,'해를 누르면 그해가 나온다. 오늘과 이번 달은 첫 화면의 단추로 따로 볼 수 있다. 자꾸 봐도 답은 같으니, 정해 둔 약속을 이걸로 바꾸지 말거라.',samSay(S)],{block:'lky'});
+  if(age>=1)add('올해',{sea,el:GAN_EL[mod(y0-4,10)]},[`이번엔 올해다. <b>${y0}년은 ${LV_A[lkLv(S,'y',y0,v).lv]} 해</b>다.${dnD(kdn()).m>=11?` 올해가 얼마 안 남았으니 아래에서 ${y0+1}년도 눌러 보거라.`:''}${v==='zw'?'':(t=>t?' '+t:'')(ipSay(true))}`,'해를 누르면 그해가 나온다. 오늘과 이번 달은 첫 화면의 단추로 따로 볼 수 있다. 자꾸 봐도 답은 같으니, 정해 둔 약속을 이걸로 바꾸지 말거라.',samSay(S)],{block:'lky'});
   pages.push(rvEasy(S,Z,v));
   // 12 이렇게 하거라
   {const A=altsOf(S),N=A.rows.filter(r=>r.t!=='b'),sp=f=>{const q=N.map(f).filter(x=>x!=null);return q.length?Math.max(...q)-Math.min(...q):0};if(!S.known||A.rows.some(r=>r.t==='b')||sp(r=>r.g)>=3||sp(r=>r.z)>=4){const o=pages.find(p=>p.chap==='한눈에 보기');if(bd!=='y')o.paras.push(`${A.rows.some(r=>r.t==='b')?'니는 몇 분 차이나 셈법에 따라 글자가 갈리는 때에 났다. ':'태어난 시각에 따라 많이 흔들리는 편이다. '}출생증명서로 시각을 확인해 보거라. 하나하나 견준 표는 <b>전체 보기</b>의 <b>시각이 다르면</b>에 있다.`)}}
@@ -3771,7 +3774,7 @@ function storyPages0(S){
   add('운의 길 · 운세의 흐름',{sea,el:S.yong.el},flowPara(S),{block:'flow'});
   if(ageNow(S)>=1){const y0=new Date().getFullYear();const ys=[y0,y0+1].map(y=>{const i=mod(y-4,60);return {y,s:i%10,b:i%12}});
   add('운의 길 · 세운',{sea,el:GAN_EL[ys[0].s]},ys.map(o=>{const f=yearLuck(S,o.y).f;const a=tenGod(dm,o.s),b=tenGodB(dm,o.b);
-    return `<b>${o.y}년 ${gjK(o)}년</b>(${f[1]}) — ${jo(a,'과','와')} ${jo(b,'이','가')} 들어오는 해다. ${yrSay(S,a,b,f[1])}`}).concat('아래는 앞으로 십 년이다. 막대는 그해 간지가 니 용신을 얼마나 돕는지에, 그때 지나는 대운과 만나 무엇이 생기는지까지 친 것이다. 그 밑은 그해 글자가 니 원국·대운과 어떻게 얽히는지다. 작은 글씨는 용어라 몰라도 된다.'),{block:'flow10'});
+    return `<b>${o.y}년 ${gjK(o)}년</b>(${f[1]}) — ${jo(a,'과','와')} ${jo(b,'이','가')} 들어오는 해다. ${yrSay(S,a,b,f[1])}`}).concat(ipSay()||[]).concat('아래는 앞으로 십 년이다. 막대는 그해 간지가 니 용신을 얼마나 돕는지에, 그때 지나는 대운과 만나 무엇이 생기는지까지 친 것이다. 그 밑은 그해 글자가 니 원국·대운과 어떻게 얽히는지다. 작은 글씨는 용어라 몰라도 된다.'),{block:'flow10'});
   add('운의 길 · 월운',{sea,el:GAN_EL[monOf(kdn()).s]},monPages(S),{block:'mon'});add('운의 길 · 일진',{sea,el:GAN_EL[dayLuck(S,kdn()).s]},dayPages(S,'saju'),{block:'day'});}
   // ── 14장 인생 그래프
   add('인생 그래프 · 난이도',{graph:'diff'},
@@ -4727,7 +4730,7 @@ function saveEdit(){const i=introRead(),S=introCheck(i);if(!S)return;const L=loa
   if(old)dropHash(old);introFill(N);setEdit(null);syncSaved();toast('고쳤어요')}
 function introPage(){const m=new Date().getMonth()+1;const b=m%12;const sea=SEASON_OF(b);
   return {chap:'할배 만세력',form:true,scene:{sea,el:[0,1,3,4][sea],house:true,fx:['petal','ember','leaf','snow'][sea]},
-    paras:[`허허, 왔구나. 오늘은 ${todayLine()}이니라. 이 할애비가 니 사주 좀 봐 주마.`,loadSaved().length?'<b>운세만</b> 볼지, 사주를 <b>통째로</b> 볼지 고르거라.':'<b>언제, 몇 시에, 어디서</b> 태어났는지 적어 보거라. 시를 모르면 「시간 모름」에 체크하면 된다. 다 적었으면 아래 단추를 누르거라.']}}
+    paras:[`허허, 왔구나. 오늘은 ${todayLine()}이니라. 이 할애비가 니 사주 좀 봐 주마.`,(t=>t?`사주의 해는 입춘에 바뀌어, ${t.w}년은 ${md_(t.q)}부터다. `:'')(ipOf())+(loadSaved().length?'<b>운세만</b> 볼지, 사주를 <b>통째로</b> 볼지 고르거라.':'<b>언제, 몇 시에, 어디서</b> 태어났는지 적어 보거라. 시를 모르면 「시간 모름」에 체크하면 된다. 다 적었으면 아래 단추를 누르거라.')]}}
 function openIntro(){if(ST.typing)ST.typing.done=true;ST.mode='solo';ST.S=null;ST.pages=[introPage()];ST.lastKey='';const o=stEl('story');o.classList.remove('hidden');document.body.style.overflow='hidden';
   IS.edit=IS.undo=null;IS.all=false;stEl('i-ed').classList.add('hidden');stEl('i-err').textContent='';drawIntroSaved();
   requestAnimationFrame(()=>showPage(0))}
@@ -4774,7 +4777,7 @@ function initGH(){gseg('ga');gseg('gb');stEl('toGH').onclick=()=>openGH(introRea
 
 /* ===== 이야기 속 블록: 만세력표 · 대운표 · 요약 ===== */
 function todayLine(){const n=new Date(Date.now()+9*36e5);try{const T=compute({gender:'M',cal:'solar',y:n.getUTCFullYear(),m:n.getUTCMonth()+1,d:n.getUTCDate(),h:n.getUTCHours(),mi:n.getUTCMinutes(),corr:'127.5',ja:'yaja'});
-  return `${n.getUTCFullYear()}년 ${n.getUTCMonth()+1}월 ${n.getUTCDate()}일, ${gjK(T.Y)}년 ${gjK(T.M)}월 ${gjK(T.D)}일`}catch(e){return '좋은 날'}}
+  return `${n.getUTCFullYear()}년 ${n.getUTCMonth()+1}월 ${n.getUTCDate()}일, ${T.Y.s!==mod(n.getUTCFullYear()-4,10)?'아직 ':''}${gjK(T.Y)}년 ${gjK(T.M)}월 ${gjK(T.D)}일`}catch(e){return '좋은 날'}}
 function calBlock(S,m,d,card){const n0=kdn(),t=dnD(n0),st={y:t.y,m:t.m,sel:n0};const draw=()=>{d.innerHTML=calHTML(S,m,st.y,st.m,st.sel,card)};
   d.onclick=e=>{const b=e.target.closest('button');if(!b)return;const mv=b.dataset.mv;if(mv==='0'){st.y=t.y;st.m=t.m;st.sel=n0}else if(mv){const q=st.y*12+st.m-1+ +mv;if(Math.abs(q-(t.y*12+t.m-1))>24)return;st.y=Math.floor(q/12);st.m=q%12+1;const a=ymdDn(st.y,st.m,1);st.sel=st.y===t.y&&st.m===t.m?n0:a}else st.sel=+b.dataset.n;draw();
     const q=mv?`[data-mv="${mv}"]`:`[data-n="${st.sel}"]`;const f=d.querySelector(q);if(f)f.focus({preventScroll:true});if(card&&!mv)stEl('stText').scrollTo({top:Math.max(0,d.offsetTop-stEl('stText').offsetTop-10),behavior:'smooth'})};draw()}
