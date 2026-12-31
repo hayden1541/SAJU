@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jiPwxaL4iAC8GWUUzCVAtQ/OLNkfGn6ibbyld+ivF1o='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-CdVCr04/lzo67OBOI4n4jWV86Ade2I8H0ktpAyUE1Fo='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>할배 만세력 · 사주풀이</title>
 <meta name="description" content="생년월일시를 넣으면 사주 명식, 대운·세운·월운과 고전(자평진전·적천수·궁통보감)에 근거한 할아버지 풀이를 보여줍니다.">
@@ -663,7 +663,7 @@ html,body{background:#121110}
       <div class="i-row"><input type="number" id="i-h" placeholder="시" inputmode="numeric"><input type="number" id="i-mi" placeholder="분" inputmode="numeric"><label class="i-chk"><input type="checkbox" id="i-unk"> 시간 모름</label></div>
       <div class="i-row i-viewrow i-plrow"><span class="i-vlab">태어난 곳</span><select id="i-plA"></select><select id="i-plB" class="hidden"></select><input type="hidden" id="i-corr" value="127.5"></div><p class="i-cap" id="i-plC"></p>
       <div class="i-row i-viewrow"><span class="i-vlab">보는 법</span><div class="i-seg" id="i-view"><button type="button" data-v="saju" class="on">사주</button><button type="button" data-v="zw">자미두수</button><button type="button" data-v="both">둘 다</button></div></div><p class="i-cap" id="i-viewC"></p>
-      <div class="i-row i-viewrow"><span class="i-vlab">보기</span><div class="i-seg" id="i-len"><button type="button" data-v="easy" class="on">쉽게</button><button type="button" data-v="core">핵심만</button><button type="button" data-v="all">전체</button></div></div><p class="i-cap" id="i-lenC"></p>
+      <div class="i-row i-viewrow"><span class="i-vlab">보기</span><div class="i-seg" id="i-len"><button type="button" data-v="easy">쉽게</button><button type="button" data-v="core" class="on">핵심만</button><button type="button" data-v="all">전체</button></div></div><p class="i-cap" id="i-lenC"></p>
       <details class="i-opt"><summary>시간 설정</summary><div class="i-row"><select id="i-mth"></select></div><div class="i-row"><select id="i-ja"><option value="yaja">자정에 날짜 바뀜 (야자시, 가장 흔함)</option><option value="tong">자시부터 다음 날 (통자시)</option><option value="sun">해의 자정에 날짜 바뀜 (30분 보정까지)</option></select></div></details>
       <div class="i-saved" id="i-saved"></div>
       <div class="i-err" id="i-err"></div>
@@ -5020,7 +5020,7 @@ const CORE={saju:[[/^일·돈·공부|^돈 쓰고 배우|^공부하는 법/,0],[
  both:[[/^일·돈·공부|^돈 쓰고 배우|^공부하는 법/,0],[/^연애하는 방식/,0],[/^곁에 둘 사람/,0],[/^내 사업을/,0],[/^사주와 자미/,0],[/^한눈에/,0],[/^시각이 다르면/,0],[/겹치는 데/,0],[/다른 데/,0],[/힘의 크기/,0],[/두 법이 본 약점/,0],[/^흠 · 처방/,0],[/^얽힘/,0],[/등급 · 분야별로/,0],[/^재물$/,0],[/^일$/,0],[/^인연$/,0],[/두 법이 그린/,0],[/두 법의 십 년/,0],[/^시기 · 지금/,0],[/가장 좋은 때/,0],[/^올해/,0],[/^내년/,0],[/월운$/,0],[/일진$/,0],[/^정리/,0],[/당부/,-1],[/^요약/,0]]};
 function corePages(P,v){const K=new Set();(CORE[v]||CORE.saju).forEach(([re,n])=>{const L=P.filter(p=>re.test(p.chap));const x=n<0?L.at(-1):L[Math.min(n,L.length-1)];if(x)K.add(x)});return P.filter(p=>K.has(p))}
 const MODES={easy:['쉽게','어려운 말 없이 결론과 할 일만'],core:['핵심만','용어까지, 중요한 쪽만 추려서'],all:['전체','하나도 빼지 않고 다']};
-function modeGet(){let m;try{m=localStorage.getItem('halbae_mode')}catch(e){m=ST.modeMem}return MODES[m]?m:'easy'}
+function modeGet(){let m;try{m=localStorage.getItem('halbae_mode')}catch(e){m=ST.modeMem}return MODES[m]?m:'core'}
 function modeSet(m){ST.modeMem=m;try{localStorage.setItem('halbae_mode',m)}catch(e){}}
 /* 보기를 바꾸면 보던 자리와 같은 얘기가 나오는 쪽으로 간다 */
 const EZ_AT=[['일·돈·공부 방식',/^일·돈·공부/],['돈 쓰고 배우는 법',/^돈 쓰고 배우/],['공부하는 법',/^공부하는 법/],['한눈에 보기',/^한눈에|^시각이 다르면|^셈한 과정/],['어떤 사람',/본바탕|^명궁/],['조심할 버릇',/흠|약점/],['돈',/^재물|벌 돈|세 갈래/],['일',/^일( |$)|^내 사업을/],['사랑',/^인연|배우자|^연애하는/],['사람과 집안',/분야별|^사람|^곁에 둘/],['몸',/^몸/],['지금 운',/운세의 흐름|대한표|두 법의 십 년|· 대운|대운표|지금 무대|^시기/],['올해',/세운$|올해|내년|월운|일진/],['이렇게 하거라',/당부|처방/],['요약 · 저장',/^요약|^풀이가 맞나/],['좋은 면과 나쁜 면',/종합 판정|^정리$|흠|약점/]];
@@ -5032,7 +5032,7 @@ function applyMode(m,keep){if(m===true)m='all';else if(m===false)m='core';const 
 function setMode(m){if(ST.mode!=='solo'||!ST.all||!ST.S)return;if(m===true)m='all';else if(m===false)m='core';const k=applyMode(m,true);modeSet(m);isetSeg('i-len','len',m);lenCap();showPage(k);if(ST.typing&&!ST.typing.done)ST.typing.finish();toast(`${MODES[m][0]} 보기 · ${ST.pages.length}쪽`)}
 function modeMenu(open){const b=stEl('stModes');b.classList.toggle('hidden',!open);stEl('stMode').setAttribute('aria-expanded',open?'true':'false');if(!open)return;const n={easy:ST.easy.length,core:corePages(ST.all,ST.S.inp.v==='saju'||!zwOf(ST.S)?'saju':ST.S.inp.v).length,all:ST.all.length};
   b.innerHTML=Object.entries(MODES).map(([k,[t,d]])=>`<button type="button" data-m="${k}" class="${ST.view===k?'on':''}"${ST.view===k?' aria-current="true"':''}><b>${t}</b><span>${d}</span><small>${n[k]}쪽</small></button>`).join('')}
-function lenCap(){const a=stEl('i-lenC'),b=stEl('i-viewC');if(a)a.textContent={easy:'처음이면 이걸로 보거라. 어려운 말 없이 결론과 할 일만 나온다.',core:'용어까지 나온다. 밑줄 친 말을 누르면 뜻이 뜬다.',all:'까닭과 셈까지 하나도 안 빼고 다 나온다.'}[IS.len||modeGet()];
+function lenCap(){const a=stEl('i-lenC'),b=stEl('i-viewC');if(a)a.textContent={easy:'어려운 말 없이 결론과 할 일만 나온다. 용어가 낯설면 이걸로 보거라.',core:'중요한 쪽만 추렸다. 밑줄 친 말을 누르면 뜻이 뜬다.',all:'까닭과 셈까지 하나도 안 빼고 다 나온다.'}[IS.len||modeGet()];
   if(b)b.textContent={saju:'태어난 날과 시를 글자 여덟 개로 바꿔 보는 법. 가장 흔하게 본다.',zw:'태어난 날과 시로 별 배치도를 그려 보는 법. 시를 꼭 알아야 한다.',both:'두 가지를 나란히 놓고 견줘 본다. 시를 꼭 알아야 한다.'}[IS.v||'saju']}
 function openStory(S){ST.mode='solo';ST.S=S;try{ST.all=viewPages(S);ST.easy=easyPages(S)}catch(e){console.error(e);ST.want=null;openIntro();stEl('i-err').textContent='풀이를 만들다가 걸렸다. 적은 날짜와 시각을 할애비 만든 사람한테 알려 주거라. 다른 사람 것은 그대로 볼 수 있다.';return}ST.pages=ST.all;applyMode(ST.want?'all':modeGet());ST.lastKey='';const o=stEl('story');o.classList.remove('hidden');document.body.style.overflow='hidden';
   const w=ST.want?Math.max(0,ST.pages.findIndex(ST.want)):0,j=!!ST.want;ST.want=null;requestAnimationFrame(()=>{showPage(w);if(j&&w&&ST.typing&&!ST.typing.done)ST.typing.finish()})}
