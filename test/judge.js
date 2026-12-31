@@ -1,0 +1,32 @@
+// 판정 열일곱 가지를 하나씩 따로 본다. 표는 앱에서 가져오지 않고 여기 새로 적은 것과 견준다.  node test/judge.js 6000
+const fs=require('fs'),path=require('path'),{E,births,byPillars}=require('./engine.js'),N=+process.argv[2]||6000;const G='甲乙丙丁戊己庚辛壬癸',Z='子丑寅卯辰巳午未申酉戌亥',m=(a,n)=>((a%n)+n)%n;
+let bad=0;const T={};const ck=(k,ok,info)=>{const o=T[k]=T[k]||[0,0,''];o[0]++;if(!ok){o[1]++;bad++;if(!o[2])o[2]=info}};
+const GE=[...G].map(c=>'木木火火土土金金水水'[G.indexOf(c)]),ZE={子:'水',丑:'土',寅:'木',卯:'木',辰:'土',巳:'火',午:'火',未:'土',申:'金',酉:'金',戌:'土',亥:'水'},EL='木火土金水',saeng=(a,b)=>EL[(EL.indexOf(a)+1)%5]===b,geuk=(a,b)=>EL[(EL.indexOf(a)+2)%5]===b,yang=s=>G.indexOf(s)%2===0;
+const ten=(d,x)=>{const a=GE[G.indexOf(d)],b=GE[G.indexOf(x)],s=yang(d)===yang(x);return a===b?s?'비견':'겁재':saeng(a,b)?s?'식신':'상관':geuk(a,b)?s?'편재':'정재':geuk(b,a)?s?'편관':'정관':s?'편인':'정인'};
+const HID={子:'壬10癸20',丑:'癸9辛3己18',寅:'戊7丙7甲16',卯:'甲10乙20',辰:'乙9癸3戊18',巳:'戊7庚7丙16',午:'丙10己9丁11',未:'丁9乙3己18',申:'戊7壬7庚16',酉:'庚10辛20',戌:'辛9丁3戊18',亥:'戊7甲7壬16'},MAIN={子:'癸',丑:'己',寅:'甲',卯:'乙',辰:'戊',巳:'丙',午:'丁',未:'己',申:'庚',酉:'辛',戌:'戊',亥:'壬'};
+const JS={甲:'亥',乙:'午',丙:'寅',丁:'酉',戊:'寅',己:'酉',庚:'巳',辛:'子',壬:'申',癸:'卯'},UN='장생 목욕 관대 건록 제왕 쇠 병 사 묘 절 태 양'.split(' '),SS='겁살 재살 천살 지살 년살 월살 망신살 장성살 반안살 역마살 육해살 화개살'.split(' '),GUK=['申子辰','巳酉丑','寅午戌','亥卯未'];
+const pr=s=>s.split(' '),has=(L,a,b)=>L.includes(a+b)||L.includes(b+a);
+const REL={충:pr('子午 丑未 寅申 卯酉 辰戌 巳亥'),해:pr('子未 丑午 寅巳 卯辰 申亥 酉戌'),원진:pr('子未 丑午 寅酉 卯申 辰亥 巳戌'),귀문:pr('子酉 丑午 寅未 卯申 辰亥 巳戌')},HAP=pr('子丑 寅亥 卯戌 辰酉 巳申 午未'),PA=pr('子酉 丑辰 卯午 未戌'),HY=pr('寅巳 丑戌 未戌'),BANG=['寅卯辰','巳午未','申酉戌','亥子丑'];
+const HAPG={甲己:['辰戌丑未','戊'],乙庚:['巳酉丑申','甲'],丙辛:['申子辰亥','丁'],丁壬:['亥卯未寅','丙'],戊癸:['寅午戌巳','己']};
+births(20261231,N).forEach(b=>{const S=E.compute(b),P=S.P.map(p=>G[p.s]+Z[p.b]),d=P[1][0],id=`${b.gender}${b.y}-${b.m}-${b.d} ${b.h}:${b.mi} ${[3,2,1,0].map(i=>P[i]).join(' ')}`,st=P.map(x=>x[0]),br=P.map(x=>x[1]),r=S.ratio,y=S.yong,e5=e=>EL[e],dE=GE[G.indexOf(d)];
+ ck('1 간지: 홀짝이 맞고 월간·시간이 년·일에서 나온다',P.every(x=>G.indexOf(x[0])%2===Z.indexOf(x[1])%2)&&G.indexOf(st[2])===m(m(G.indexOf(st[3]),5)*2+2+m(Z.indexOf(br[2])-2,12),10),id);
+ ck('2 오행·음양',P.every((x,i)=>EL[E.GAN_EL[S.P[i].s]]===GE[G.indexOf(x[0])])&&S.elCount.reduce((a,b)=>a+b,0)===8,id);
+ ck('3 십성',[0,2,3].every(i=>S.stemTG[i]===ten(d,st[i]))&&br.every((x,i)=>S.branchTG[i]===ten(d,MAIN[x])),id);
+ ck('4 지장간',br.every(x=>E.JJG[Z.indexOf(x)].map(([s,n])=>G[s]+n).join('')===HID[x]&&E.JJG[Z.indexOf(x)].reduce((a,q)=>a+q[1],0)===30),id);
+ ck('5 십이운성',br.every((x,i)=>S.unsMain[i]===UN[m((Z.indexOf(x)-Z.indexOf(JS[d]))*(yang(d)?1:-1),12)]),id);
+ ck('6 십이신살',[[S.ssY,br[3]],[S.ssD,br[1]]].every(([L,k])=>{const g=GUK.find(t=>t.includes(k));return br.every((x,i)=>L[i]===SS[m(Z.indexOf(x)-Z.indexOf(g[2])-1,12)])}),id);
+ const R=E.natalRels(S);for(let i=0;i<4;i++)for(let j=i+1;j<4;j++){const a=br[i],c=br[j],o=R.find(q=>q.k==='지지'&&q.i===i&&q.j===j),t=o?o.tags:[],h=re=>t.some(x=>re.test(x));for(const k in REL)ck('7 형·충·파·해·원진',h(k==='충'?/^[^천].충$/:new RegExp('^'+k+'$'))===has(REL[k],a,c),id+k);ck('7 형·충·파·해·원진',h(/^파$/)===has(PA,a,c),id+'파');ck('7 형·충·파·해·원진',h(/^형$/)===has(HY,a,c),id+'형');ck('7 형·충·파·해·원진',h(/자묘형/)===has(['子卯'],a,c)&&h(/자형$/)===(a===c&&'辰午酉亥'.includes(a)),id+'자형');ck('8 삼합·방합·육합',h(/^(자축|인해|묘술|진유|사신)합|^오미합/)===has(HAP,a,c),id+'육합')}
+ for(const g of GUK)ck('8 삼합·방합·육합',R.some(q=>q.k==='삼합'&&[...g].every(x=>q.h.includes(x)))===[...g].every(x=>br.includes(x)),id+g);for(const g of BANG)ck('8 삼합·방합·육합',R.some(q=>q.k==='방합'&&[...g].every(x=>q.h.includes(x)))===[...g].every(x=>br.includes(x)),id+g);
+ {const k=Object.keys(HAPG).find(q=>has([q],st[3],st[2])),o=R.find(q=>q.k==='천간합'&&q.p.includes(3)&&q.p.includes(2));if(k){const [mo,je]=HAPG[k],want=mo.includes(br[2])&&![st[0],st[1]].includes(je);ck('9 합화: 달이 맞고 시샘하는 글자가 없을 때만 변한다',!!o&&(o.conv.length>0)===want,id+k)}ck('9 합화: 달이 맞고 시샘하는 글자가 없을 때만 변한다',R.filter(q=>q.k==='천간합'&&q.p.includes(1)).every(q=>!(q.conv||[]).length),id+'일간')}
+ {const JR={甲:'亥寅卯',乙:'卯寅',丙:'寅巳午',丁:'午巳',戊:'巳午',己:'午巳',庚:'巳申酉',辛:'酉申',壬:'申亥子',癸:'子亥'}[d];ck('10 통근·투출',S.roots.map(x=>x[0]).join()===[0,1,3].filter(i=>JR.includes(br[i])).join()&&S.johuState[0]!==undefined&&(!['투출'].includes(S.johuState[0])||[0,2,3].some(i=>st[i]===G[S.johu[0]])),id)}
+ {const t=S.elRaw.reduce((a,b)=>a+b,0);ck('11 월령: 월지 30, 일지 15, 나머지 10씩, 뿌리마다 10',Math.abs(t-105-10*S.roots.length)<1e-6,id+t)}
+ ck('12 신강·신약: 이름과 비율이 같다',S.strength===(r<.25?'극신약':r<.42?'신약':r<.52?'중화':r<.72?'신강':'극신강'),id);
+ {const mb=br[2],own=ten(d,MAIN[mb]);ck('13 격국: 자·묘·유월은 그 글자로 잡는다',!'子卯酉'.includes(mb)||S.gsam||({비견:/건록/,겁재:/양인|월겁/,식신:/식신/,상관:/상관/,편재:/편재/,정재:/정재/,편관:/칠살/,정관:/정관/,편인:/편인/,정인:/정인/}[own].test(S.gyeok)||own==='비견'&&/건록/.test(S.gyeok)),id+S.gyeok)}
+ if(S.jong&&S.jong.weak)ck('14 종격: 돕는 글자도 뿌리도 없을 때만 약한 쪽 종격',[0,2,3].every(i=>!['비견','겁재','편인','정인'].includes(ten(d,st[i])))&&br.every(x=>[...HID[x]].filter(c=>G.includes(c)).every(c=>!['비견','겁재','편인','정인'].includes(ten(d,c)))),id);if(S.jong)ck('14 종격: 이름은 극신약·극신강 쪽',S.jong.weak?r<.25:r>=.7,id+r);
+ const g=m(y.el-EL.indexOf(dE),5),jh=E.GAN_EL[S.johu[0]],why=!!y.lead||y.was!=null||!!y.two&&([y.two.now,y.two.old].includes(y.el)||y.two.cs===y.el&&jh===y.el||y.two.bor);/* 요즘식이나 옛 사례식이 골랐거나, 조후법과 닮은 사례가 같은 답일 때만 거꾸로 간다 */if(!S.jong&&!S.il&&!y.follow){if(r<.42)ck('15 억부: 약한데 덜어 내는 용신이면 까닭이 적혀 있다',g===0||g===4||why,id);if(r>=.52)ck('15 억부: 센데 보태는 용신이면 까닭이 적혀 있다',g>0&&g<4||why,id)}
+ ck('16 조후: 떠 있는지 숨어 있는지',(s=>{const c=G[S.johu[1]];if(!c)return true;const up=[0,2,3].some(i=>st[i]===c),hid=br.some(x=>HID[x].includes(c));return s===(up?'투출':hid?'암장':'없음')})(S.johuState[1]),id);
+ if(!S.jong){const h=m(y.heeEl-y.el,5),k=m(y.giEl-y.el,5);ck('17 희신은 용신과 낳는 사이',h===1||h===4,id);ck('17 기신은 용신을 낳는 기운이 아니다',k!==4,id);for(let e=0;e<5;e++){const n=y.role[e],v=y.sv[e];ck('17 이름과 값이 같은 쪽',n==='용신'?v===Math.max(...y.sv):n==='희신'?v>-.12:n==='구신'||n==='기신'?v<.12:Math.abs(v)<=.25/* .12은 앱이 뚜렷하다고 치는 선. 그보다 옅으면 화면에는 한신으로 적힌다 */,id+n+v.toFixed(2))}}
+});
+for(const k in T)console.log(`${T[k][1]?'틀림':'맞음'}  ${k} ${T[k][0]-T[k][1]}/${T[k][0]}${T[k][1]?' | '+T[k][2]:''}`);
+{const M={건록격:'비',양인격:'비',월겁격:'비',상관격:'상',식신격:'식',칠살격:'살',정관격:'관',정인격:'인',편인격:'인',정재격:'재',편재격:'재'},c={};for(const x of JSON.parse(fs.readFileSync(path.join(__dirname,'gyeok.json'),'utf8'))){const o=c[x.b]=c[x.b]||[0,0];o[1]++;o[0]+=M[byPillars(x.p).gyeok]===x.g}for(const k in c)console.log(`      책이 붙인 격 이름과 같음: ${k} ${c[k].join('/')}`);if(c.자평진전평주[0]<45){bad++;console.log('틀림  『자평진전평주』 바닥 45')}}
+console.log(bad?`틀린 것 ${bad}`:'다 맞았다.');process.exitCode=bad?1:0;
