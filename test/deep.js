@@ -12,7 +12,7 @@ births(20270110,N).forEach(b=>{const S=E.compute(b);E.gradeOf(S);n++;const id=[b
  // 용신의 깊은 뿌리: 본기, 떠 있는 양간의 장생, 흙의 사·오
  const y=S.yong.el,ys=[0,2,3].filter(i=>SE(P[i].s)===y),dp=P.some(p=>BE[p.b]===y||ys.some(i=>JS[P[i].s]===p.b)||y===2&&(p.b===5||p.b===6));c++;if(E.yongAt(S).deep!==dp)no('용신 뿌리',id);
  // 월지 충은 『삼명통회』대로 깎이는가: 합으로 풀리지 않은 충만
- const mz=E.qualOf(S).parts.find(p=>p.k==='달 자리');c++;if(mz.d<0&&!P.some((p,i)=>i!==2&&CHUNG(p.b,P[2].b)))no('없는 월지 충',id);if(mz.d<0)seen['월지 충']=1;
+ const mz=/월령 제강/.test(E.qualOf(S).parts.find(p=>p.k==='형충회합').x);c++;if(mz&&!P.some((p,i)=>i!==2&&CHUNG(p.b,P[2].b)))no('없는 월지 충',id);if(mz)seen['월지 충']=1;
  // 뿌리 없이 뜬 재관: 지장간까지 정말 없는가
  E.floatOf(S).forEach(k=>{c++;const e=(de+k)%5;if(P.some(p=>E.JJG[p.b].some(([x])=>SE(x)===e))||![0,2,3].some(i=>SE(P[i].s)===e))no('뜬 재관',id);seen['뜬 재관']=1});
  // 맑음이면 용신을 치는 글자가 천간에 없어야 하고, 흐림이면 있어야 한다
@@ -21,5 +21,5 @@ births(20270110,N).forEach(b=>{const S=E.compute(b);E.gradeOf(S);n++;const id=[b
  E.gkDae(S).forEach(o=>{c++;const gl=S.jong?null:E.gkLuck(S);if(!gl&&(E.gkFav(S,o.d.s,o.d.b).v))no('조항 없는 격 운',id)});
  E.axesOf(S).forEach((o,i)=>o.g&&ax[i][o.g]++);
  const T=[...E.standPages(S),E.standHTML(S),...(S.jong?[]:[...E.gkSheetPages(S),E.rowHTML(E.gkSheet(S).R)]),...E.specPages(S),E.specHTML(S),...E.realPages(S),E.realHTML(S),...E.clearPages(S),E.rowHTML(E.clearRows(S)),...E.gkDaePages(S),E.gkDaeHTML(S),...E.axPages(S),E.axHTML(S),...E.deepPages(S),E.deepHTML(S)].map(st).join('\n');c++;const w=T.match(/.{12}(undefined|NaN|null|\[object|\.\.|은는|을를|\(\)|, ,).{0,12}/);if(w)no('글 깨짐',id+w[0])});
-const T9=[4,7,12,17,20,17,12,7,4];ax.forEach((a,i)=>{const t=a.reduce((x,y)=>x+y,0),p=a.slice(1).map(x=>x/t*100),d=Math.max(...p.map((x,j)=>Math.abs(x-T9[j])));c++;console.log('조각',i+1,p.map(x=>x.toFixed(0)).join(' '));if(d>(i===1?14:5))no('조각 비율',i+1+' '+d.toFixed(1))});// 격의 성패는 값이 몇 가지로 몰려 있어 넉넉히 본다
+const T9=[4,7,12,17,20,17,12,7,4];ax.forEach((a,i)=>{const t=a.reduce((x,y)=>x+y,0),p=a.slice(1).map(x=>x/t*100),d=Math.max(...p.map((x,j)=>Math.abs(x-T9[j])));c++;console.log('조각',i+1,p.map(x=>x.toFixed(0)).join(' '));if(d>(i===1||i===2?9:5))no('조각 비율',i+1+' '+d.toFixed(1))});// 격의 성패와 용신의 힘은 값이 몇 가지로 몰려 있어 넉넉히 본다
 console.log(`사람 ${n}명, 견준 칸 ${c.toLocaleString()}개. 나온 갈래 ${Object.keys(seen).join(', ')}`);const k=Object.keys(bad);k.forEach(x=>console.log('어긋남',x,bad[x].length,bad[x][0]));console.log(k.length?`틀린 갈래 ${k.length}`:'다 맞았다');process.exit(k.length?1:0);
