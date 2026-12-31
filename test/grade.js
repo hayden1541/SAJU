@@ -10,4 +10,5 @@ const p=x=>+(x/n*100).toFixed(2),W=[4,7,12,17,20,17,12,7,4],off=Math.max(...W.ma
 /* 3. 십 년 운은 30~59세에 걸친 햇수만큼 센다 */let lk=0;B.slice(0,2000).forEach(b=>{const S=E.compute(b);E.gradeOf(S);const R=E.rankOf(S,S.life);if(R.best&&Math.min(59,R.best.age+9)-Math.max(30,R.best.age)<3)lk++});
 console.log(`최종 등급 ${N}명 따로 셈: 다름 ${bad}`);console.log('아홉 칸 비율',G.slice(1).map(x=>(x/N*100).toFixed(1)).join(' '),'목표에서 가장 벗어난 칸',off.toFixed(1));
 console.log(`몸 힘 0.5%p에 최종이 한 칸이라도 ${p(f1)}%, 두 칸 넘게 ${p(f2)}%, 분야 하나가 두 칸 넘게 ${p(c2)}%, 세 칸 넘게 ${p(c3)}%`);console.log('세 해도 안 걸친 대운을 갈림길로 꼽은 사람',lk);
-process.exit(bad||off>1.6||p(f2)>.8||p(c2)>1.8||lk?1:0);
+/* 4. 둘째 길: 첫째·둘째가 서로 맞물리고, 둘째를 봐도 첫째 셈이 안 바뀐다 */let tw=0;B.slice(0,2000).forEach(b=>{const S=E.compute(b);E.gradeOf(S);const A=E.rankOf(S,S.life),C=E.rankOf(S,S.life,true),D=E.rankOf(S,S.life);if(C.path!==A.alt||C.alt!==A.path||C.path===A.path||D.sc!==A.sc||!(C.Lv.d<=C.Mv.d&&C.Mv.d<=C.Hv.d)||E.zwOf(S)&&(z=>z.alt&&(E.zwRankOf(S,true).path!==z.alt||E.zwRankOf(S,true).Mv.d!==z.Mv.d))(E.zwRankOf(S)))tw++});console.log('1순위·2순위 사다리가 안 맞물리는 사람',tw);
+process.exit(tw||bad||off>1.6||p(f2)>.8||p(c2)>1.8||lk?1:0);

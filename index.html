@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-WZE42CMnmOD9lH2Y2GVvqQ50DNKoPe6KCrlGqj9KBUo='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-OILSDZc7IhZuJZa/+EJj3/SaWlGSlvZYyk/zAQgvyvo='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>할배 만세력 · 사주풀이</title>
 <meta name="description" content="생년월일시를 넣으면 사주 명식, 대운·세운·월운과 고전(자평진전·적천수·궁통보감)에 근거한 할아버지 풀이를 보여줍니다.">
@@ -373,6 +373,11 @@ html,body{background:#121110}
 .story .st-text .un.sel{border-color:var(--tx);box-shadow:none}
 .story .rk{border:0;border-top:1px solid var(--ln);border-bottom:1px solid var(--ln);border-radius:0}
 .story .rk-h{color:var(--t2);font-family:var(--sans);font-size:12px;border-bottom-color:var(--ln)}
+.story .rk-t{display:flex;gap:4px;background:rgba(236,230,218,.06);border-radius:12px;padding:3px;margin:2px 0 10px}
+.story .rk-t button{flex:1;min-height:44px;border:0;border-radius:9px;background:transparent;color:var(--t2);font-family:var(--sans);font-size:14.5px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}
+.story .rk-t small{font-size:12px;opacity:.75}
+.story .rk-t button.on{background:var(--btn);color:#121110;font-weight:500}
+.story .rk-n{font-size:15px;line-height:1.65;color:var(--t2);margin:12px 0 4px}
 .story .rk .r{border-top-color:rgba(236,230,218,.06);color:var(--t3)}
 .story .rk .r i{font-family:var(--sans);color:var(--t3)}
 .story .rk .r.in{background:transparent;color:var(--t2)}
@@ -2869,11 +2874,11 @@ const ZR_TH=[-0.57,1.38,3.61,5.52,7.39,9.08],ZR_MIN=-4.69,ZR_MAX=14.26;
 function zwLvOf(x){const t=x>=ZR_TOP?8:1+ZR_TH.filter(w=>x>=w).length;const lo=t===1?ZR_MIN:t===8?ZR_TOP:ZR_TH[t-2],hi=t===8?ZR_MAX:t===7?ZR_TOP:ZR_TH[t-1];const f=Math.max(0,Math.min(.999,(x-lo)/(hi-lo)));const s=Math.floor(f*3),d=t+Math.floor(f*10)/10;return {t,s,d,n:t*3+s,ds:d.toFixed(1)}}
 function zwRankRaw(Z){const base=zwScore(Z,Z.pal[8].b)+.5*zwScore(Z,Z.pal[0].b);const ds=zwDecades(Z).filter(d=>d.age[1]>=30&&d.age[0]<=59);const wn=ds.map(d=>ovY(d.age[0],d.age[1],30,59)),avg=ds.reduce((a,d,i)=>a+d.score*wn[i],0)/wn.reduce((a,b)=>a+b,0),dm=ds.filter((d,i)=>wn[i]>=4),v=dm.map(d=>d.score);
   return {mid:base+.4*avg,up:base+.4*Math.max(...v),dn:base+.4*Math.min(...v),ds:dm}}
-function zwRankOf(S){const Z=zwOf(S);const w={org:0,biz:0,pro:0};zwMain(Z,8).forEach(n=>w[ZW_PATH[n]]+=1);zwMain(Z,0).forEach(n=>w[ZW_PATH[n]]+=.5);zwMain(Z,4).forEach(n=>w[ZW_PATH[n]]+=.25);
-  const ord=Object.keys(w).sort((a,b)=>w[b]-w[a]);const path=ord[0],alt=w[ord[1]]>0?ord[1]:null;const r=zwRankRaw(Z);
+function zwRankOf(S,two){const Z=zwOf(S);const w={org:0,biz:0,pro:0};zwMain(Z,8).forEach(n=>w[ZW_PATH[n]]+=1);zwMain(Z,0).forEach(n=>w[ZW_PATH[n]]+=.5);zwMain(Z,4).forEach(n=>w[ZW_PATH[n]]+=.25);
+  const ord=Object.keys(w).sort((a,b)=>w[b]-w[a]);const p2=w[ord[1]]>0?ord[1]:null,sw=two&&p2,path=sw?p2:ord[0],alt=sw?ord[0]:p2;const r=zwRankRaw(Z);
   const pm=cgOf(ZCGQ[2],r.mid).pct;let Mv=zwLvOf(Math.min(r.mid,ZR_TOP-1e-6)),Hv=zwLvOf(r.up),Lv=zwLvOf(r.dn);if(Hv.d<Mv.d)Hv=Mv;if(Lv.d>Mv.d)Lv=Mv;
   const best=r.ds.slice().sort((a,b)=>b.score-a.score)[0],worst=r.ds.slice().sort((a,b)=>a.score-b.score)[0];
-  return {path,alt,P:RANK_PATH[path],Mv,Hv,Lv,mid:Mv.t,hi:Hv.t,lo:Lv.t,pm,best,worst,raw:r}}
+  return {path,alt,tie:!!p2&&w[ord[0]]===w[ord[1]],P:RANK_PATH[path],Mv,Hv,Lv,mid:Mv.t,hi:Hv.t,lo:Lv.t,pm,best,worst,raw:r}}
 function zwSpouse(S){const Z=zwOf(S),p=Z.pal[2],M=zwMain(Z,2),n=M[0],t=ZW_TX[n],male=S.inp.gender==='M';const pc=zpPct(zwScore(Z,p.b));
   return {Z,p,M,n,t,male,pc,nm:male?'아내':'남편',rows:[['생김새',t.look],['성품',ZW_STAR[n].core.split('. ')[0].replace(/\.$/,'')],['하는 일',t.job.replace(/처럼.*$/,'')],['나이',t.age],['배우자 덕',`${zwLabel(pc)} (백 명 중 ${pc}명을 앞섬)`]]}}
 function zwLoveYear(S,y){const o=zwLoveYear0(S,y),q=lkAreas(S,'y',y,'zw')[2].lv;if(q==='조심'&&o.star>2){o.star=2;o.notes.push('그래도 그해 배우자 칸 네 칸 묶음은 힘이 약해 별을 깎았다')}else if(q==='좋음'&&o.star<4){o.star=4;o.notes.push(o.notes.length?'그해만 보면 배우자 칸 네 칸 묶음도 힘이 붙는다':'따로 드는 별은 없어도 그해엔 배우자 칸 네 칸 묶음에 힘이 붙는 해')}else if(q==='보통'){if(o.star>3)o.notes.push('그해 애정 운 전체로는 보통이다');o.star=3}if(o.star>=3){const k=o.notes.findIndex(x=>/다툼을 조심할 해$/.test(x));if(k>=0)o.notes[k]=o.notes[k].replace(/이 배우자 칸에 들어 다툼을 조심할 해$/,'이 들지만 다른 별이 받쳐 준다')}return o}
@@ -3747,7 +3752,7 @@ function storyPages0(S){
   add('인연',{sea,el:grpEl(S,1)},childStory(S));
   // ── 12장 일과 몸
   add('일',{sea,el:S.yong.el},jobStory(S));
-  {const rk=rankStory(S,life);add('일 · 오를 자리',{sea,el:grpEl(S,3)},rk.paras.slice(0,3));pages.push({chap:'일 · 오를 자리',scene:{sea,el:grpEl(S,3)},paras:[`세 갈래로 나눠 보마. 위로 갈수록 높은 자리고, 밝게 칠한 줄이 보통으로 풀렸을 때다. 소수점은 그 단 안에서 얼마나 올라왔는지다. 보통으로 풀렸을 때 자리 ${rk.R.Mv.ds}단은 ${rk.R.mid}단에 올라 ${rk.R.mid+1}단까지 ${(rk.R.mid+1-rk.R.Mv.d).toFixed(1)}단 남았다는 뜻이니라.`],block:'rank'});add('일 · 오를 자리',{sea,el:grpEl(S,3),interact:'tap',hint:'아무 데나 눌러 봐라'},rk.paras.slice(3))}
+  {const rk=rankStory(S,life);add('일 · 오를 자리',{sea,el:grpEl(S,3)},rk.paras.slice(0,3));pages.push({chap:'일 · 오를 자리',scene:{sea,el:grpEl(S,3)},paras:[`세 갈래로 나눠 보마. 위로 갈수록 높은 자리고, 밝게 칠한 줄이 보통으로 풀렸을 때다. 소수점은 그 단 안에서 얼마나 올라왔는지다. 보통으로 풀렸을 때 자리 ${rk.R.Mv.ds}단은 ${rk.R.mid}단에 올라 ${rk.R.mid+1}단까지 ${(rk.R.mid+1-rk.R.Mv.d).toFixed(1)}단 남았다는 뜻이니라. 아래 단추를 누르면 두 번째로 맞는 길의 사다리도 볼 수 있다.`],block:'rank'});add('일 · 오를 자리',{sea,el:grpEl(S,3),interact:'tap',hint:'아무 데나 눌러 봐라'},rk.paras.slice(3))}
   add('몸',{sea,el:ord[4]},healthStory(S));
   // ── 13장 운의 길
   add('운의 길 · 대운표',{sea,el:S.yong.el},['이번엔 니 대운과 세운을 한 장에 펼쳐 보자. 대운 칸을 누르면 아래 세운이 그 십 년으로 바뀌고, 세운 칸을 누르면 그해 열두 달이 나온다.','칸마다 붙은 배지는 할애비가 용신을 기준으로 본 길흉이다.'],{block:'daeun'});
@@ -3910,7 +3915,7 @@ const bizNo=S=>{const b=bizPage(S,true);return !!b&&/권하지 않는/.test(b.pa
 const bizMid=S=>{const b=bizPage(S,true);return !!b&&/작게 해 보는/.test(b.paras[0])};
 const altSay=(S,R)=>{const og=S.inp.v!=='zw'&&R.path==='org'&&favG(S,3)<0?' 익숙한 판이라 그렇게 나온다. 다만 관성이 니한테 짐이라, 그 안에서 맡는 일은 힘이 붙는 쪽으로 잡거라.':'';const no=(R.alt==='biz'||R.path==='biz')&&bizNo(S);return og+(R.path==='biz'&&no?' 다만 제 돈을 크게 걸고 혼자 벌이는 건 권하지 않는다. 아래 사장이라는 이름은 높이를 대는 말이니, 남의 판에서 그만한 자리를 맡는 걸로 읽거라.':R.path==='biz'&&bizMid(S)?' 다만 처음엔 본업을 두고 작게 시작하는 정도로 본다.':'')+(R.alt?R.alt==='biz'&&no?' 점수로는 사업 쪽이 두 번째인데, 혼자 벌이기엔 걸리는 게 있어 권하지는 않는다.':R.alt==='biz'&&bizMid(S)?' 점수로 두 번째는 제 장사나 사업이다. 어디까지 해 볼 만한지는 내 사업 쪽에서 말하마.':R.alt==='org'&&favG(S,3)<0?' 점수로 두 번째는 회사나 관청 같은 조직인데, 오래 있으면 숨이 차는 쪽이라 역할이 뚜렷한 자리로 고르거라.':R.alt==='biz'&&!bizMid(S)&&S.inp.v!=='zw'&&(S.ratio<.42||catGrades(S)[0].g>=6)?' 점수로 두 번째는 제 장사나 사업인데, 몸 힘이나 돈 등급까지 보면 크게 벌일 자리는 아니다.':R.alt==='biz'&&S.inp.v!=='zw'&&favG(S,2)<0?' 점수로 두 번째는 제 장사나 사업인데, 재성이 니한테 짐이 되는 기운이라 크게 벌일 자리는 아니다.':R.alt==='pro'&&S.inp.v!=='zw'&&favG(S,1)<0&&favG(S,4)<0?' 점수로 두 번째는 제 솜씨나 자격으로 서는 전문 분야인데, 식상도 인성도 니한테 짐이라 먼저 고를 길은 아니다.':` 두 번째로는 ${RANK_PATH[R.alt].lead}도 맞는다.`:'')};
 /* 십 년 운이 어떤 나이 구간에 몇 해나 걸치나. 한 해만 걸친 운을 열 해 걸친 운과 똑같이 세지 않게 한다 */const ovY=(a,b,x,y)=>Math.max(0,Math.min(b,y)-Math.max(a,x)+1);
-function rankOf(S,life){const L=life||S.life||lifeCurve(S);const gc=S.grpCount,t=S.tgCount,dmEl=GAN_EL[S.dm],has=n=>t[n]>0,st=n=>S.stemTGset.has(n);
+/* two=true면 둘째로 꼽힌 길을 걷는다 치고 같은 식으로 셈한다. 등급에는 늘 첫째 길만 쓴다 */function rankOf(S,life,two){const L=life||S.life||lifeCurve(S);const gc=S.grpCount,t=S.tgCount,dmEl=GAN_EL[S.dm],has=n=>t[n]>0,st=n=>S.stemTGset.has(n);
   const tot=S.grpScore.reduce((a,b)=>a+b,0),share=g=>S.grpScore[g]/tot;const fav=g=>1.23*elFavor(S,(dmEl+g)%5);/* 길을 가르는 문턱(.5·1.5)은 조후 덤이 들어 있던 눈금에 맞춘 거라, 덤을 뺀 뒤 폭이 줄어든 만큼 되돌린다 */
   const gk={정관격:3,칠살격:3,정인격:4,편인격:4,식신격:1,상관격:1,정재격:2,편재격:2}[S.gyeok];const gkG=gk==null?0:gk;
   // 길: 격과 쓰임으로 조직/사업/전문
@@ -3919,8 +3924,8 @@ function rankOf(S,life){const L=life||S.life||lifeCurve(S);const gc=S.grpCount,t
            pro:Math.max(share(1),share(4))*1.7+(gkG===1?.75:0)+(gkG===4&&!gc[3]?.5:0)+Math.max(fav(1),fav(4))*.45};
   const proG=fav(1)>fav(4)+.3?1:fav(4)>fav(1)+.3?4:(share(1)>=share(4)?1:4);const gOf={org:3,biz:2,pro:proG};
   Object.keys(w).forEach(k=>{const f=fav(gOf[k]);w[k]*=f<=-1.5?.45:f<=-.5?.7:f>=1.5?1.35:f>=.5?1.15:1});
-  /* 두 길이 비슷한데(15% 안쪽) 앞엣것이 꺼리는 기운의 길이면 뒤엣것을 고른다. 용신과 거꾸로 권하지 않는다는 잣대다 */const path=(o=>{const sv=k=>S.yong.sv[(dmEl+gOf[k])%5];return sv(o[0])<-.12&&sv(o[1])>=-.12&&w[o[1]]>=.85*w[o[0]]?o[1]:o[0]})(Object.keys(w).sort((a,b)=>w[b]-w[a]));
-  /* 두 길의 힘이 비슷한데 한쪽 점수만 쓰면, 근소한 차이로 등급이 두세 칸 튄다. 둘째 길이 첫째의 8할을 넘으면서부터 섞어 똑같을 때 반반으로 친다 */const pu=Object.keys(w).filter(k=>k!==path).sort((a,b)=>w[b]-w[a])[0],pb=w[path]>0?.5*Math.max(0,Math.min(1,(w[pu]/w[path]-.8)/.2)):.5,mixP=g=>(1-pb)*g(path)+pb*g(pu);
+  /* 두 길이 비슷한데(15% 안쪽) 앞엣것이 꺼리는 기운의 길이면 뒤엣것을 고른다. 용신과 거꾸로 권하지 않는다는 잣대다 */const p1=(o=>{const sv=k=>S.yong.sv[(dmEl+gOf[k])%5];return sv(o[0])<-.12&&sv(o[1])>=-.12&&w[o[1]]>=.85*w[o[0]]?o[1]:o[0]})(Object.keys(w).sort((a,b)=>w[b]-w[a]));
+  /* 두 길의 힘이 비슷한데 한쪽 점수만 쓰면, 근소한 차이로 등급이 두세 칸 튄다. 둘째 길이 첫째의 8할을 넘으면서부터 섞어 똑같을 때 반반으로 친다 */const p2=Object.keys(w).filter(k=>k!==p1).sort((a,b)=>w[b]-w[a])[0],pb=w[p1]>0?.5*Math.max(0,Math.min(1,(w[p2]/w[p1]-.8)/.2)):.5,path=two?p2:p1,pu=two?p1:p2,mixP=g=>(1-pb)*g(path)+pb*g(pu);
   // 점수와 근거
   let sc=0;const why=[],up=[],down=[];
   const XS=structOf(S),XI=XS.I,XO=XS.ok;const r=S.ratio,BR=[[.27,-6],[.34,-2],[.4,3],[.45,6],[.62,6],[.68,2]],br=(()=>{if(r<=BR[0][0])return -6;for(let i=1;i<BR.length;i++)if(r<=BR[i][0]){const [a,u]=BR[i-1],[b,w]=BR[i];return u+(w-u)*(r-a)/(b-a)}return 2})();if(S.jong){sc+=3;why.push(['그릇',`${S.jong.name}이라 따르는 기운을 타면 자리를 감당한다`])}else if(r>=.42&&r<.65&&!S.yong.follow){sc+=br;why.push(['그릇',`일간이 ${jo(S.strength,'이라','라')} 자리가 주는 무게를 견딜 힘이 있다`])}
@@ -3963,7 +3968,7 @@ function rankOf(S,life){const L=life||S.life||lifeCurve(S);const gc=S.grpCount,t
   const scUp=sc+(fl.length?(best.v-avg)*3.2:0),scDn=sc-(fl.length?(avg-worst.v)*3.2:0);
   const Mv=rankLv(sc,7);let Hv=rankLv(scUp),Lv=rankLv(scDn,7);if(Hv.n<Mv.n)Hv=Mv;if(Lv.n>Mv.n)Lv=Mv;const hi=Hv.t,lo=Lv.t;
   const nx=RANK_TH[mid_-1],pv_=RANK_TH[mid_-2];const edge=mid_<7&&nx-sc<1.5?'up':mid_>1&&pv_!=null&&sc-pv_<1.5?'down':'';
-  return {_spread:spread,_up:scUp,rawSc,edge,Mv,Hv,Lv,path,P:RANK_PATH[path],alt:pu,sc,why,down,best:best&&best.v>0.4?best.d:null,best2:(q=>q&&q.v>.4&&best.v-q.v<=.15&&!past(q.d)&&!past(best.d)?q.d:null)([...fl].sort((a,b)=>b.v-a.v)[1]),worst:worst&&worst.v<-0.4?worst.d:null,past,cur,mid:mid_,hi,lo}}
+  return {_spread:spread,_up:scUp,rawSc,edge,Mv,Hv,Lv,path,P:RANK_PATH[path],alt:pu,wr:w[p1]>0?Math.max(0,w[p2]/w[p1]):1,fv:fav(gOf[path]),pg:gOf[path],sc,why,down,best:best&&best.v>0.4?best.d:null,best2:(q=>q&&q.v>.4&&best.v-q.v<=.15&&!past(q.d)&&!past(best.d)?q.d:null)([...fl].sort((a,b)=>b.v-a.v)[1]),worst:worst&&worst.v<-0.4?worst.d:null,past,cur,mid:mid_,hi,lo}}
 /* 칸 문턱에 붙은 자리. 문턱은 무작위 2만 명에서 뽑은 값이라 저도 0.2점쯤 흔들린다. 그래서 0.8점 안이면 두 칸 사이라고 적는다 */
 const RK_EDGE=.8,edgeSay=(x,TH,TOP,t,lad,w)=>{const th=[...TH,TOP],nx=th[t-1],pv=th[t-2],s=(a,b)=>` 문턱에 붙은 자리는 셈이 조금만 달라져도 넘나드니, ${a}단과 ${b}단 사이로 보면 된다.`;return nx!==undefined&&nx-x<=w&&nx>x?` ${t+1}단 ${lad[t]} 문턱 바로 앞이다.${s(t,t+1)}`:pv!==undefined&&x-pv<=w&&x>=pv?` ${t}단 문턱을 막 넘었다.${s(t-1,t)}`:''};
 function rankStory(S,life){const R=rankOf(S,life),P=R.P,lad=P.ladder,old=P.old;const nm=(k,v)=>`<b>${v.ds}단 ${lad[k-1]}</b>(옛날로 치면 ${old[k-1]})`;
@@ -3974,6 +3979,14 @@ function rankStory(S,life){const R=rankOf(S,life),P=R.P,lad=P.ladder,old=P.old;c
   o.push(`<b>보통으로 ${ageNow(S)>=60?'풀렸으면':'풀리면'}</b> ${nm(R.mid,R.Mv)} 언저리에${ageNow(S)>=60?' 자리를 잡을 그릇이었다. 실제가 어땠는지는 니가 더 잘 안다.':'서 자리를 잡는다.'}${ageNow(S)>=60?'':R.Mv.d-R.mid>=.7&&R.mid<7?` ${R.mid+1}단까지 거의 다 왔다.`:R.Mv.d-R.mid<.2&&R.mid>1?` ${R.mid}단에 막 올라선 자리다.`:''} 같은 셈법으로 무작위 2만 명을 돌려 보면 이 단계가 나오는 사람이 ${TIER_PCT[R.mid-1]||'1% 미만으'}${TIER_PCT[R.mid-1]?'%이':'로 드물'}고, 니 점수는 전체에서 위로부터 ${100-cgOf(CGQ[2],R.sc).pct}% 자리다.`);
   o.push((R.Lv.n===R.Mv.n&&R.Hv.n===R.Mv.n?`<b>안 풀려도</b> ${R.Lv.ds}단으로 같은 칸이다. 잘 풀리나 안 풀리나 자리는 비슷한, 폭이 좁은 사주다.`:R.Lv.n===R.Mv.n?`<b>안 풀려도</b> ${R.Lv.d<R.Mv.d?`${R.Lv.ds}단으로, 보통으로 풀릴 때와 거의 같은 높이에`:'보통으로 풀릴 때와 같은 칸에'} 머문다.${R.mid>=3?' 운이 나빠도 크게 꺼지지 않는 구조다.':''}`:`${ageNow(S)>=60?'<b>안 풀렸으면</b>':'<b>안 풀리면</b>'} ${nm(R.lo,R.Lv)}에 ${ageNow(S)>=60?'머물 그릇이었다':'머문다'}.`)+(R.down.length?` ${R.Lv.n===R.Mv.n?'발목을 잡는다면 대개':'내려앉는 이유는 대개'} ${R.down.slice(0,2).join(', 아니면 ')}이다.`:'')+(R.worst&&!R.past(R.worst)?` 특히 ${R.cur(R.worst)?'지금 지나는 ':''}<b>${R.worst.age}세 ${gjK(R.worst)} 대운</b>엔 판을 크게 벌이지 말거라.`:''));
   o.push(vdLine(catGrades(S),'직업운'));return {paras:o,R}}
+/* 첫째 길과 둘째 길의 사다리를 번갈아 본다. 아래 한두 줄은 왜 그 차례인지, 높이가 얼마나 다른지를 말한다 */
+function rankNote(S,zw,two){if(zw){const A=zwRankOf(S);if(!A.alt)return `관록궁·명궁·재백궁의 별이 모두 ${A.P.name} 길을 가리켜 2순위로 꼽을 길이 없다.`;return A.tie?`관록궁·명궁·재백궁의 별이 두 길을 같은 만큼 가리킨다. 1순위와 2순위에 앞뒤는 없다.${two?' 자미두수는 높이를 궁의 힘으로 재니 단은 같고 칸 이름만 달라진다.':''}`:two?'관록궁·명궁·재백궁의 별이 둘째로 많이 가리키는 길이다. 자미두수는 높이를 궁의 힘으로 재니 단은 같고 칸 이름만 달라진다.':'관록궁·명궁·재백궁의 별이 가장 많이 가리키는 길이다.'}
+  const L=S.life||lifeCurve(S);S.life=L;const A=rankOf(S,L),B=rankOf(S,L,true),q=A.wr,n=Math.round(q*100),star=jo(GROUP[B.pg],'이','가'),old=ageNow(S)>=60;
+  if(!two)return q>1?`길 점수는 ${B.P.name} 쪽이 조금 더 높다. 다만 ${star} 니한테 짐이 되는 기운이라 ${A.P.name} 길을 앞에 뒀다.`:`글자의 힘과 격, 반가운 기운을 합친 길 점수가 가장 높은 길이다. ${n>=97?'2순위와는 거의 비등하다.':n<10?'2순위에 실린 힘은 거의 없다.':`여기를 100으로 치면 2순위는 ${n}쯤이다.`}`;
+  const d=+(B.Mv.d-A.Mv.d).toFixed(1),o=[q>1?`길 점수는 오히려 이쪽이 조금 더 높다. 다만 ${star} 니한테 짐이 되는 기운이라 2순위로 내렸다.`:n<10?`길 점수로 보면 이 길에 실린 힘은 거의 없다.${old?'':' 높이만 보고 고르지는 말거라.'}`:n>=97?'길 점수는 1순위와 거의 비등하다.':`길 점수로 1순위를 100으로 치면 이 길은 ${n}쯤이다.${q<.5&&!old?' 실린 힘이 옅으니 높이만 보고 고르지는 말거라.':''}`,
+    Math.abs(d)<.15?'보통으로 풀릴 때 높이는 1순위와 거의 같다.':d<0?`보통으로 풀릴 때 높이는 1순위보다 ${(-d).toFixed(1)}단 낮다.`:`보통으로 풀릴 때 높이는 1순위보다 ${d.toFixed(1)}단 높게 나온다.${B.fv-A.fv>.1?' 반가운 기운이 이쪽에 더 있어서다.':''}${q<=1?n>=97?'':' 그래도 실린 힘은 1순위가 더 세다.':''}`];
+  if(!old)o.push(B.path==='biz'?bizNo(S)?'혼자 벌이기엔 걸리는 게 있어 권하지는 않는다. 사장이라는 이름은 높이를 대는 말로만 읽거라.':bizMid(S)?'한다면 본업을 두고 작게 해 보는 정도다.':S.ratio<.42||catGrades(S)[0].g>=6?'몸 힘이나 돈 등급까지 보면 크게 벌일 자리는 아니다.':favG(S,2)<0&&q<=1?'재성이 니한테 짐이 되는 기운이라 크게 벌일 자리는 아니다.':'':B.path==='org'&&favG(S,3)<0?'오래 있으면 숨이 차는 쪽이라 역할이 뚜렷한 자리로 고르거라.':B.path==='pro'&&favG(S,1)<0&&favG(S,4)<0&&q<=1?'식상도 인성도 니한테 짐이라 먼저 고를 길은 아니다.':'');
+  return o.filter(Boolean).join(' ')}
 /* 몸에서 살필 기운 하나. 쉽게 보기와 전체 보기가 같은 걸 말하게 여기서 고른다 */function bodyEl(S){const H=hapEl(S).sh,I=[0,1,2,3,4],lk=I.filter(i=>H[i]<.05&&H[(i+3)%5]<.35),ov=I.filter(i=>H[i]>=.38),sv=S.yong.sv;const a=lk.find(i=>sv[i]>=-.12)??(ov.length?(ov[0]+2)%5:lk[0]);if(a!=null)return a;return [0,1,2,3,4].reduce((a,b)=>H[b]<H[a]?b:a,0)}
 function healthStory(S){const H=hapEl(S).sh,hT=H.indexOf(Math.max(...H)),eT=S.elScore.indexOf(Math.max(...S.elScore)),o=['몸 얘기는 옛 오행 배속으로만 짚어 보마.'],h=[];
   H.forEach((v,i)=>{if(v<.05&&H[(i+3)%5]<.35)h.push(`${jo(ELK[i],'이','가')} ${hasEl(S,i)?'있어도 옅어':'거의 없어'} ${EL_TIP[i].organ}${S.yong.sv[i]<-.12&&!flawsOf(S).some(f=>f.k==='조후 실조'&&f.medEl===i)?`(꺼리는 기운이라 ${hasEl(S,i)?'옅은':'없는'} 게 큰 탈은 아니다)`:''}`);else if(v>=.38)h.push(`${jo(ELK[i],'이','가')} ${Math.round(v*100)!==Math.round(S.elScore[i]/S.elScore.reduce((a,b)=>a+b,0)*100)?'합까지 치면 ':''}${Math.round(v*100)}%로 많아 ${H[(i+2)%5]<.05?hasEl(S,(i+2)%5)?'옅은 ':'거의 없는 ':''}${jo(ELK[(i+2)%5],'을','를')} 치니 ${EL_TIP[(i+2)%5].organ}${S.yong.sv[i]>.12?'(약이 되는 기운이라 탈은 덜하다)':''}`)});
@@ -4783,7 +4796,7 @@ function renderBlock(kind,box){const d=document.createElement('div');d.className
   else if(kind==='alt')d.innerHTML=altHTML(ST.S);
   else if(kind==='ezalt')d.innerHTML=altHTML(ST.S,true);
   else if(kind==='daeun')daeunBlock(ST.S,d);
-  else if(kind==='rank')d.innerHTML=rankBlock(ST.S);
+  else if(kind==='rank')rankTabs(ST.S,d,false);
   else if(kind==='zwchart')d.innerHTML=zwChartHTML(ST.S);
   else if(kind==='zwdec')d.innerHTML=zwDecHTML(ST.S);
   else if(kind==='cmp')d.innerHTML=cmpHTML(ST.pages[ST.i].cmp);
@@ -4813,7 +4826,7 @@ function renderBlock(kind,box){const d=document.createElement('div');d.className
   else if(kind==='grade')d.innerHTML=gradeHTML(gradeOf(ST.S),'사주 최종 등급');
   else if(kind==='zwgrade')d.innerHTML=gradeHTML(zwGradeOf(ST.S),'자미두수 최종 등급','명궁의 힘');
   else if(kind==='grade2')d.innerHTML=gradeHTML(gradeOf(ST.S),'사주')+gradeHTML(zwGradeOf(ST.S),'자미두수','명궁의 힘');
-  else if(kind==='zwrank')d.innerHTML=rankBlock(ST.S,zwRankOf(ST.S));
+  else if(kind==='zwrank')rankTabs(ST.S,d,true);
   else if(kind==='zwspouse'){const X=zwSpouse(ST.S);d.innerHTML=`<div class="rk spc"><div class="rk-h">${band(ST.S)==='o'?X.nm+' 자리 그림':X.nm+' 될 사람 그림'} · 자미두수</div>`+X.rows.map(([k,v],i)=>`<div class="r in" style="animation-delay:${(i*.09).toFixed(2)}s"><i>${esc(k)}</i><span class="n">${esc(v)}</span></div>`).join('')+'</div>'}
   else if(kind==='sp2'){const a=spouseCard(ST.S),b=zwSpouse(ST.S).rows;d.innerHTML=`<div class="tl"><table><tr><th></th><th>사주</th><th>자미두수</th></tr>`+a.map((r,i)=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc((b[i]||['',''])[1])}</td></tr>`).join('')+'</table></div>'}
   else if(kind==='tline'){const T=bothTimeline(ST.S);const c=v=>v==='좋음'?'g':v==='조심'?'b':'m';d.innerHTML=`<div class="tl"><table><tr><th>나이</th><th>사주 대운</th><th>자미 대한</th><th></th></tr>`+T.map(x=>`<tr${ageNow(ST.S)>=x.a&&ageNow(ST.S)<x.a+10?' class="now"':''}><td>${x.a}대</td><td>${gjK(x.sd)} <em class="${c(x.sl)}">${x.sl}</em></td><td>${esc(x.zd.p.name.replace('궁',''))} <em class="${c(x.zl)}">${x.zl}</em></td><td>${x.same?'같음':x.opp?'반대':''}</td></tr>`).join('')+'</table></div>'}
@@ -4821,6 +4834,9 @@ function renderBlock(kind,box){const d=document.createElement('div');d.className
   else if(kind==='spouse'){const X=spouseOf(ST.S);d.innerHTML=`<div class="rk spc"><div class="rk-h">${X.male?'아내':'남편'} ${band(ST.S)==='o'?'자리 그림':'될 사람 그림'}</div>`+spouseCard(ST.S).map(([k,v],i)=>`<div class="r in" style="animation-delay:${(i*.09).toFixed(2)}s"><i>${esc(k)}</i><span class="n">${esc(v)}</span></div>`).join('')+'</div>'}
   else if(kind==='summary'){d.innerHTML=cardHTML(summaryData(ST.S))+sumButtons(false);bindSum(d,false)}
   else if(kind==='ghsummary'){d.innerHTML=cardHTML(ghData(ST.S,ST.B))+sumButtons(true);bindSum(d,true)}}
+function rankTabs(S,d,zw){let two=false;const get=t=>zw?zwRankOf(S,t):rankOf(S,S.life||(S.life=lifeCurve(S)),t),A=get(false),has=!!A.alt;
+  const draw=()=>{d.innerHTML=(has?`<div class="rk-t" role="group" aria-label="사다리 고르기">${[A.P.name,RANK_PATH[A.alt].name].map((n,i)=>`<button type="button" data-two="${i}" aria-pressed="${two===!!i}"${two===!!i?' class="on"':''}><small>${i+1}순위</small>${n}</button>`).join('')}</div>`:'')+rankBlock(S,get(two))+`<p class="rk-n">${rankNote(S,zw,two)}</p>`};
+  d.onclick=e=>{const b=e.target.closest('button[data-two]');if(!b)return;e.stopPropagation();const t=b.dataset.two==='1';if(t===two)return;two=t;draw();const f=d.querySelector(`[data-two="${+two}"]`);if(f)f.focus({preventScroll:true})};draw()}
 function rankBlock(S,R0){const R=R0||rankOf(S,S.life||lifeCurve(S)),P=R.P;let h=`<div class="rk"><div class="rk-h">${P.name}의 사다리</div>`;
   for(let k=8;k>=1;k--){const sb=v=>`<em>${v.ds}단</em>`;const tg=(k===R.hi&&R.Hv.n!==R.Mv.n?`<span class="tag hi">잘 풀리면 ${sb(R.Hv)}</span>`:'')+(k===R.mid?`<span class="tag mid">보통으로 ${sb(R.Mv)}</span>`:'')+(k===R.lo&&R.Lv.n!==R.Mv.n?`<span class="tag lo">안 풀리면 ${sb(R.Lv)}</span>`:'');
     const bars=[[R.Hv,'hi',R.Hv.n!==R.Mv.n],[R.Mv,'mid',true],[R.Lv,'lo',R.Lv.n!==R.Mv.n]].filter(([v,c,on])=>on&&v.t===k).map(([v,c])=>`<b class="bar ${c}" style="width:${Math.max(4,Math.round((v.d-v.t)*100))}%"></b>`).join('');
