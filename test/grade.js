@@ -1,5 +1,5 @@
 // 최종 등급을 따로 짠 식으로 다시 셈하고, 몸 힘을 조금 흔들어 등급이 한 번에 튀는지 본다.  node test/grade.js [사람 수]
-const fs=require('fs'),path=require('path');const {E,births}=require('./engine.js');const N=+process.argv[2]||8000,src=fs.readFileSync(path.join(__dirname,'..','index.html'),'utf8');
+const fs=require('fs'),path=require('path');const {E,births}=require('./engine.js');/* 아래 한도는 8천 명에서 정했다. 더 적으면 우연히 넘을 수 있어 8천 밑으로는 안 돌린다 */const N=Math.max(8000,+process.argv[2]||0),src=fs.readFileSync(path.join(__dirname,'..','index.html'),'utf8');
 const num=n=>JSON.parse(new RegExp('(?:const |,)'+n+'=(\\[[^;]*?\\])(?=[,;]\\s*[A-Z]|;)').exec(src)[1]),GR=num('GR_M'),GRQ=num('GRQ'),QM=+/QUAL_M=([\d.]+)/.exec(src)[1],QS=+/QUAL_SD=([\d.]+)/.exec(src)[1],FDM=num('FDM'),FMB=num('FMB'),STB=JSON.parse(/const STB=\{qual:\[[^\]]*\],fin:(\[[^\]]*\])/.exec(src)[1]);
 let bad=0;const V=[],G=Array(10).fill(0);let c2=0,c3=0,f2=0,n=0,f1=0;const B=births(20270104,N);
 /* 1. 분야 평균 5, 판 3, 운 2. 몸 힘·일간·태어난 달에 따라 치우치는 몫은 뺀다 */

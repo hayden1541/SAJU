@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-OILSDZc7IhZuJZa/+EJj3/SaWlGSlvZYyk/zAQgvyvo='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-DNBdDHkKQX05UWU8OzUqXQzwkZg3XAsAoQuZbENnbx8='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>할배 만세력 · 사주풀이</title>
 <meta name="description" content="생년월일시를 넣으면 사주 명식, 대운·세운·월운과 고전(자평진전·적천수·궁통보감)에 근거한 할아버지 풀이를 보여줍니다.">
@@ -230,6 +230,8 @@ footer b{color:var(--ink)}
 .rk .r.in{background:rgba(201,160,80,.07);color:#dccfb4}
 .rk .r.me{background:rgba(201,160,80,.18);color:#fff3da}
 .rk .r{position:relative}
+.rk .tags{display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-end}.rk .r.t3{flex-wrap:wrap;padding-bottom:16px}.rk .r.t3 .tags{flex:1 0 100%;justify-content:flex-start;padding-left:26px;box-sizing:border-box}
+@media(max-width:360px){.rk .r.t2{flex-wrap:wrap;padding-bottom:16px}.rk .r.t2 .tags{flex:1 0 100%;justify-content:flex-start;padding-left:26px;box-sizing:border-box}}
 .rk .bars{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;gap:1px}
 .rk .bar{display:block;height:3px;border-radius:0 2px 2px 0;transform-origin:left;animation:barIn .8s .5s ease both}
 .rk .bar.hi{background:#3f8a63}.rk .bar.mid{background:#c9a050}.rk .bar.lo{background:#a8433a}
@@ -3965,8 +3967,8 @@ const altSay=(S,R)=>{const og=S.inp.v!=='zw'&&R.path==='org'&&favG(S,3)<0?' 익�
   
   // 맨 위 두 칸은 점수 상위 5%(7단)·1%(8단)만 '잘 풀리면'으로 닿는다
   // 잘 풀림·안 풀림: 점수에 그 사람 30~59세 대운 변동폭을 더하고 빼서 같은 문턱으로 잰다. 8단은 (점수+변동폭) 상위 1%만.
-  const scUp=sc+(fl.length?(best.v-avg)*3.2:0),scDn=sc-(fl.length?(avg-worst.v)*3.2:0);
-  const Mv=rankLv(sc,7);let Hv=rankLv(scUp),Lv=rankLv(scDn,7);if(Hv.n<Mv.n)Hv=Mv;if(Lv.n>Mv.n)Lv=Mv;const hi=Hv.t,lo=Lv.t;
+  const scUp=sc+(fl.length?Math.max(0,best.v-avg)*3.2:0),scDn=sc-(fl.length?Math.max(0,avg-worst.v)*3.2:0);
+  const Mv=rankLv(sc,7);let Hv=rankLv(scUp),Lv=rankLv(scDn,7);if(Hv.d<Mv.d)Hv=Mv;if(Lv.d>Mv.d)Lv=Mv;const hi=Hv.t,lo=Lv.t;
   const nx=RANK_TH[mid_-1],pv_=RANK_TH[mid_-2];const edge=mid_<7&&nx-sc<1.5?'up':mid_>1&&pv_!=null&&sc-pv_<1.5?'down':'';
   return {_spread:spread,_up:scUp,rawSc,edge,Mv,Hv,Lv,path,P:RANK_PATH[path],alt:pu,wr:w[p1]>0?Math.max(0,w[p2]/w[p1]):1,fv:fav(gOf[path]),pg:gOf[path],sc,why,down,best:best&&best.v>0.4?best.d:null,best2:(q=>q&&q.v>.4&&best.v-q.v<=.15&&!past(q.d)&&!past(best.d)?q.d:null)([...fl].sort((a,b)=>b.v-a.v)[1]),worst:worst&&worst.v<-0.4?worst.d:null,past,cur,mid:mid_,hi,lo}}
 /* 칸 문턱에 붙은 자리. 문턱은 무작위 2만 명에서 뽑은 값이라 저도 0.2점쯤 흔들린다. 그래서 0.8점 안이면 두 칸 사이라고 적는다 */
@@ -4838,9 +4840,9 @@ function rankTabs(S,d,zw){let two=false;const get=t=>zw?zwRankOf(S,t):rankOf(S,S
   const draw=()=>{d.innerHTML=(has?`<div class="rk-t" role="group" aria-label="사다리 고르기">${[A.P.name,RANK_PATH[A.alt].name].map((n,i)=>`<button type="button" data-two="${i}" aria-pressed="${two===!!i}"${two===!!i?' class="on"':''}><small>${i+1}순위</small>${n}</button>`).join('')}</div>`:'')+rankBlock(S,get(two))+`<p class="rk-n">${rankNote(S,zw,two)}</p>`};
   d.onclick=e=>{const b=e.target.closest('button[data-two]');if(!b)return;e.stopPropagation();const t=b.dataset.two==='1';if(t===two)return;two=t;draw();const f=d.querySelector(`[data-two="${+two}"]`);if(f)f.focus({preventScroll:true})};draw()}
 function rankBlock(S,R0){const R=R0||rankOf(S,S.life||lifeCurve(S)),P=R.P;let h=`<div class="rk"><div class="rk-h">${P.name}의 사다리</div>`;
-  for(let k=8;k>=1;k--){const sb=v=>`<em>${v.ds}단</em>`;const tg=(k===R.hi&&R.Hv.n!==R.Mv.n?`<span class="tag hi">잘 풀리면 ${sb(R.Hv)}</span>`:'')+(k===R.mid?`<span class="tag mid">보통으로 ${sb(R.Mv)}</span>`:'')+(k===R.lo&&R.Lv.n!==R.Mv.n?`<span class="tag lo">안 풀리면 ${sb(R.Lv)}</span>`:'');
-    const bars=[[R.Hv,'hi',R.Hv.n!==R.Mv.n],[R.Mv,'mid',true],[R.Lv,'lo',R.Lv.n!==R.Mv.n]].filter(([v,c,on])=>on&&v.t===k).map(([v,c])=>`<b class="bar ${c}" style="width:${Math.max(4,Math.round((v.d-v.t)*100))}%"></b>`).join('');
-    h+=`<div class="r${k>=R.lo&&k<=R.hi?' in':''}${k===R.mid?' me':''}" style="animation-delay:${((k-1)*.07).toFixed(2)}s"><i>${k}</i><span class="n">${P.ladder[k-1]}<small>${P.old[k-1]}</small></span>${tg}${bars?`<span class="bars">${bars}</span>`:''}</div>`}
+  for(let k=8;k>=1;k--){const sb=v=>`<em>${v.ds}단</em>`;/* 셋은 높이가 같아도 늘 보여 준다. 하나라도 빠지면 셈이 안 된 줄 안다 */const tl=[[R.Hv,'hi','잘 풀리면'],[R.Mv,'mid','보통으로'],[R.Lv,'lo','안 풀리면']].filter(([v])=>v.t===k),tg=tl.length?`<span class="tags">${tl.map(([v,c,n])=>`<span class="tag ${c}">${n} ${sb(v)}</span>`).join('')}</span>`:'';
+    const bars=[[R.Hv,'hi'],[R.Mv,'mid'],[R.Lv,'lo']].filter(([v])=>v.t===k).map(([v,c])=>`<b class="bar ${c}" style="width:${Math.max(4,Math.round((v.d-v.t)*100))}%"></b>`).join('');
+    h+=`<div class="r${k>=R.lo&&k<=R.hi?' in':''}${k===R.mid?' me':''}${tl.length>1?' t'+tl.length:''}" style="animation-delay:${((k-1)*.07).toFixed(2)}s"><i>${k}</i><span class="n">${P.ladder[k-1]}<small>${P.old[k-1]}</small></span>${tg}${bars?`<span class="bars">${bars}</span>`:''}</div>`}
   return h+'</div>'}
 
 const ZW_LAYOUT=[5,6,7,8,4,null,null,9,3,null,null,10,2,1,0,11];
