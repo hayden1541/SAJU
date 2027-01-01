@@ -1,0 +1,22 @@
+// 용신 겨루기(v116): 후보 다섯을 따로 재고 견준다. 기존 용신·등급·운은 건드리지 않는다.
+// 쓰는 법: node test/duel.js [몇 명]. index.html 경로를 함께 적으면 그 파일을 본다
+const N=+process.argv[2]||1500,{E}=require('./engine.js');const mod=(a,n)=>((a%n)+n)%n,GE=[0,0,1,1,2,2,3,3,4,4];let bad=0;const T=(ok,m)=>{if(!ok){bad++;if(bad<=20)console.log('  어긋남:',m)}};
+const near=(a,b,e=1e-9)=>Math.abs(a-b)<=e,sum=a=>a.reduce((x,y)=>x+y,0),up=g=>g===0||g===4;let sd=20270116;const rnd=()=>(sd=(sd*1103515245+12345)&0x7fffffff)/0x7fffffff,ri=(a,b)=>a+Math.floor(rnd()*(b-a+1));
+// 1. 구절표: 열 일간 × 열두 달이 다 있고 비지 않았다
+T(E.DLQ.length===10&&E.DLQ.every(r=>r.length===12&&r.every(x=>/^[\u4e00-\u9fff，]+$/.test(x))),'궁통보감 구절표');T(E.DLT.length===10,'적천수 십간 구절');T(Object.keys(E.DL_PAIR).length===10,'열 짝');
+// 2. 자료: 표본 수와 중복
+{const C=E.dlCases(),L=E.dlLucks(),r=L.reduce((a,l)=>a+l.L.length,0);T(C.length===733&&C.every(c=>c.gk>=0&&c.gk<=8&&c.bd>=0&&c.bd<=2),'사례 자료');T(L.length===363&&r===1083&&L.every(l=>near(sum(l.sh),1,.01)&&l.L.every(x=>x.v===0||x.v===1)),`운 자료 ${L.length} ${r}`);const w=E.wil(5,10);T(near(w[0],.2366,1e-3)&&near(w[1],.7634,1e-3),'윌슨 구간')}
+// 3. 시험 명식 1997-05-30 05:38 대구 남
+{const S=E.compute({gender:'M',cal:'solar',y:1997,m:5,d:30,h:5,mi:38,corr:'k:대구',ja:'yaja',name:'시험',v:'saju'}),V=E.duelV(S),st=E.dlStat(S),C=V.D.C,ax=(g,i)=>C[g].A[i].v,W=(g,i)=>C[g].W.N[i][3];
+ T(V.t===3&&V.x===1&&V.y===2&&V.app===0,`시험 명식 판정 ${V.t} ${V.x} ${V.y} ${V.app}`);T(ax(0,1)>.5&&ax(4,1)>0&&ax(2,1)<0,'조후: 수 먼저, 금 다음, 화는 거꾸로');T(ax(1,2)===1&&ax(2,2)===1&&ax(0,2)<0&&ax(4,2)<0,'격: 식상·재성은 살리고 비겁·인성은 흔든다');T(W(4,0)===0&&W(4,1)===2,'금: 천간에 없고 뿌리는 깊다');T(C[4].W.B.some(b=>/사신합/.test(b[1])),'금 뿌리가 사신합에 묶인다');
+ T(st.A.every(a=>a.sig===0)&&st.L.every(a=>a.sig===0),'통계는 다 우연 범위');T(V.rows.every(r=>r.r[0]===1),'무게를 바꿔도 이론 1순위가 같다');const P=E.dlPairs(S),f=(a,b)=>P.find(p=>p.a===a&&p.b===b);T(f(1,2).lv===2&&f(2,4).lv===0,'목화는 되고 금화는 어렵다')}
+// 4. 여러 사람
+const ty=[0,0,0,0,0];let n=0,none=0,kid=0;
+for(let i=0;i<N;i++){const b={gender:rnd()<.5?'M':'F',cal:'solar',y:ri(1935,2024),m:ri(1,12),d:ri(1,28),h:ri(0,23),mi:ri(0,59),corr:'127.5',ja:'yaja',name:'시험',v:'saju'},S=E.compute(b),id=`${b.y}-${b.m}-${b.d} ${b.h}시`;const before=JSON.stringify([S.yong.el,S.yong.sv,S.yong.role,S.ratio,S.gyeok]),g0=E.gradeOf(S).g,V=E.duelV(S);
+ if(!V){none++;T(!!S.jong||!!S.il||!!S.yong.follow||!S.yong.two,`${id} 겨루기가 없다`);T(E.dlFinHTML(S)==='',`${id} 빈 판정`);continue}n++;ty[V.t]++;
+ T(near(sum(V.P),1,1e-9)&&V.o.length===5&&new Set(V.o).size===5,`${id} 몫`);V.D.C.forEach(c=>{T(c.A.length===5&&c.A.every(a=>a.v>=-1&&a.v<=1&&a.t),`${id} 다섯 갈래`);T(c.W.w>=0&&c.W.w<=1,`${id} 작동력`);/* 필요 없는 기운은 힘이 있어도 점수가 안 오른다 */const need=sum(c.A.map(a=>a.v));T(need>0?near(V.T[c.g],need*c.W.w,1e-9):near(V.T[c.g],need,1e-9),`${id} 이론 점수`);/* 투출·통근은 여덟 글자에서 다시 센다 */const e=mod(GE[S.dm]+c.g,5),st=[0,2,3].some(k=>S.P[k]&&GE[S.P[k].s]===e);T(st===(c.W.N[0][3]>0),`${id} 투출`)});
+ T(V.T[V.x]>=V.T[V.y]&&V.rows[0].r[0]===V.x,`${id} 순위`);T(E.dlPairs(S).length===10&&E.dlPairs(S).every(p=>p.lv<2||p.sg&&V.T[p.a]>=.2&&V.T[p.b]>=.2),`${id} 짝`);if(V.t===0)T(V.app===V.x&&V.px===V.x&&V.k>=5,`${id} 확정`);if(V.t===1)T([1,4].includes(mod(V.y-V.x,5))&&up(V.x)===up(V.y),`${id} 공동`);if(V.t===3)T(up(V.c)!==up(V.g),`${id} 학파차`);
+ let h=E.dlFinPages(S).join('')+E.dlFinHTML(S);if(i%5===0){for(const k of ['Cmp','Pair','Wt','St'])h+=E['dl'+k+'Pages'](S).join('')+E['dl'+k+'HTML'](S);for(let g=0;g<5;g++)h+=E.dlCmpHTML(S,g);const s=E.dlStat(S);T(near(sum(s.A.map(a=>a.p)),1,1e-9)&&s.A.every(a=>a.ci[0]<=a.p&&a.p<=a.ci[1])&&s.near.N.length===30&&s.luck.N.length===60,`${id} 통계`);s.near.N.forEach((x,q)=>s.near.N.forEach((y,w)=>{if(q<w)T([0,2,4,6].filter(z=>x.c.p.substr(z,2)===y.c.p.substr(z,2)).length<3,`${id} 겹친 사례`)}));s.L.forEach(l=>T(l.ok===(l.n>=10&&l.c>=8)&&(l.ok||l.ci===null),`${id} 표본 모자란 통계`));S._ds=undefined;const s2=E.dlStat(S);T(JSON.stringify(s2.L.map(l=>l.ci))===JSON.stringify(s.L.map(l=>l.ci)),`${id} 다시 셈하면 다르다`)}
+ T(!/undefined|NaN|\[object|null/.test(h),`${id} 깨진 글`);T(JSON.stringify([S.yong.el,S.yong.sv,S.yong.role,S.ratio,S.gyeok])===before&&E.gradeOf(S).g===g0,`${id} 기존 값이 바뀌었다`);
+ if(i%25===0){const P=E.storyPages(S).filter(p=>/^용신 겨루기/.test(p.chap)).length;if(b.y>=2012){kid++;T(P===0,`${id} 아이에게 보인다`)}else if(b.y<2005)T(P===5,`${id} 다섯 쪽이 아니다`)}}
+console.log(`${n}명(종격 등 ${none}명 뺌): 단일 ${(ty[0]/n*100).toFixed(1)}%, 공동 ${(ty[1]/n*100).toFixed(1)}%, 경합 ${(ty[2]/n*100).toFixed(1)}%, 학파차 ${(ty[3]/n*100).toFixed(1)}%, 유보 ${(ty[4]/n*100).toFixed(1)}%. 아이 ${kid}`);if(bad){console.log('어긋난 것',bad);process.exit(1)}console.log('다 맞음');
