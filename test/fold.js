@@ -1,0 +1,9 @@
+// 쪽 묶기(v117): 쪽을 모으되 글은 하나도 빠지지 않는다.  node test/fold.js [몇 명]
+const N=+process.argv[2]||300,{E}=require('./engine.js');let bad=0,sd=20270117;const T=(ok,m)=>{if(!ok){bad++;if(bad<=20)console.log('  어긋남:',m)}},rnd=()=>(sd=(sd*1103515245+12345)&0x7fffffff)/0x7fffffff,ri=(a,b)=>a+Math.floor(rnd()*(b-a+1)),M={};
+for(let i=0;i<N;i++){const unk=rnd()<.1,b={gender:rnd()<.5?'M':'F',cal:'solar',y:ri(1935,2026),m:ri(1,12),d:ri(1,28),h:unk?null:ri(0,23),mi:unk?null:ri(0,59),unk,corr:'127.5',ja:'yaja',name:'시험'};
+ for(const v of ['saju','zw','both']){let S;try{S=E.compute({...b,v})}catch(e){continue}if(v!=='saju'&&!E.zwOf(S))continue;const id=`${v} ${b.y}-${b.m}-${b.d} ${b.h}`,R=E.viewPages(S),A=E.foldPages(R,v),C0=E.corePages(R,v),C=E.foldPages(C0,v);
+  for(const [nm,src,out] of [['전체',R,A],['핵심',C0,C]]){const L=out.flatMap(p=>E.partsOf(p));T(L.length===src.length&&new Set(L).size===src.length&&src.every(p=>L.includes(p)),`${id} ${nm}에서 빠지거나 겹친 쪽`);
+   out.forEach(p=>{if(!p.parts)return;T(p.open>=1&&p.open<=p.parts.length&&p.parts.length>1,`${id} ${p.chap} 펼친 수`);T(p.paras===p.parts[0].paras&&p.block===p.parts[0].block,`${id} ${p.chap} 첫 대목`);p.parts.slice(1).forEach(x=>{T(!(x.scene&&x.scene.graph),`${id} ${x.chap} 그래프가 접혔다`);const t=E.partNm(x,p.parts[0]);T(t&&t.length<=24&&!/undefined/.test(t),`${id} 제목 ${t}`)})});
+   const k=v+nm,o=M[k]=M[k]||{a:0,b:0,n:0,mx:0};o.a+=src.length;o.b+=out.length;o.n++;o.mx=Math.max(o.mx,out.length)}
+  /* 판정 카드는 접혀도 남는다 */T(A.flatMap(p=>E.partsOf(p)).filter(p=>p.jd).length===R.filter(p=>p.jd).length,`${id} 판정 카드`)}}
+Object.entries(M).forEach(([k,o])=>console.log(k.padEnd(8),`평균 ${(o.a/o.n).toFixed(0)}쪽 → ${(o.b/o.n).toFixed(0)}쪽, 가장 긴 사람 ${o.mx}쪽 (${o.n}명)`));T(M['saju전체'].mx<=40,'사주 전체가 40쪽을 넘는다');if(bad){console.log('어긋난 것',bad);process.exit(1)}console.log('다 맞음');
