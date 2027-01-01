@@ -1,6 +1,6 @@
 // v110에서 더한 깊이 보기를 따로 짠 셈으로 맞댄다: 특수격 조건이 앱 판정과 같은가, 뿌리의 깊이가 글자 쪽과 같은가, 여덟 조각의 비율, 새 글이 깨지지 않는가.  node test/deep.js [사람 수]
 const {E,births}=require('./engine.js');const N=+process.argv[2]||4000,m=(x,n)=>((x%n)+n)%n,SE=x=>x>>1,BE=[4,2,0,0,2,1,1,2,3,3,2,4];
-const bad={},no=(k,x)=>{(bad[k]=bad[k]||[]).push(x)};let c=0,n=0;const seen={},ax=Array.from({length:8},()=>Array(10).fill(0));const st=x=>String(x).replace(/<\/(p|div)>/g,'\n').replace(/<[^>]+>/g,'');
+const bad={},no=(k,x)=>{(bad[k]=bad[k]||[]).push(x)};let c=0,n=0;const seen={},ax=Array.from({length:10},()=>Array(10).fill(0));const st=x=>String(x).replace(/<\/(p|div)>/g,'\n').replace(/<[^>]+>/g,'');
 const CHUNG=(a,b)=>m(a-b,12)===6,JS={0:11,2:2,6:5,8:8};// 양간의 장생: 갑해 병인 경사 임신. 흙은 사·오를 깊은 뿌리로 본다
 births(20270110,N).forEach(b=>{const S=E.compute(b);E.gradeOf(S);n++;const id=[b.gender,b.y,b.m,b.d,b.h].join('/'),de=SE(S.dm),P=S.P,g=e=>m(e-de,5);
  // 특수격 여덟
